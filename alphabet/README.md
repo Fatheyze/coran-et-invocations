@@ -1,4 +1,4 @@
-# Harfi (provisoire) · Apprends à lire l'arabe
+# Iqra · Apprends à lire l'arabe
 
 App web (PWA) distincte de l'app Coran : alphabet, prononciation et lecture en 16 étapes.
 

@@ -1,4 +1,4 @@
-/* Harfi · Grammaire et conjugaison : écrans, conjugueur et exercices.
+/* Iqra · Grammaire et conjugaison : écrans, conjugueur et exercices.
    Ce module est autonome : il utilise les outils de app.js (h, put, icon, go, toast…),
    Store pour les étoiles et Sound pour la voix. Routes : #/gram, #/gram/L/<n>/<onglet>,
    #/gram/conj, #/gram/conj/<racine>/<temps>. */
@@ -151,7 +151,7 @@ const Gram = (() => {
     window.scrollTo(0, 0);
   }
 
-  /* ---------- Cartes de l'accueil (aussi intégrées à l'accueil de Harfi) ---------- */
+  /* ---------- Cartes de l'accueil (aussi intégrées à l'accueil de Iqra) ---------- */
   function lessonCards() {
     return h('div', { class: 'steps-grid g-grid' },
       h('button', { class: 'step-card g-conj-card', style: { '--c': '#12A38C' }, onclick: () => go('#/gram/conj') },
@@ -197,7 +197,7 @@ const Gram = (() => {
           h('div', { class: 'logo g-logo' }, h('span', { class: 'ar' }, 'ن')),
           h('div', null, h('h1', null, 'Grammaire'), h('p', null, 'Construis tes phrases en arabe, leçon après leçon'))),
         h('div', { class: 'top-icons' },
-          h('button', { class: 'icon-btn', 'aria-label': 'Accueil de Harfi', title: 'Accueil de Harfi', onclick: () => go('#/'), html: ICON.home }),
+          h('button', { class: 'icon-btn', 'aria-label': 'Accueil de Iqra', title: 'Accueil de Iqra', onclick: () => go('#/'), html: ICON.home }),
           h('button', { class: 'icon-btn', 'aria-label': 'Tester le son', title: 'Tester le son', onclick: soundHelp, html: ICON.sound }))),
       h('section', { class: 'hero card' },
         h('div', { class: 'hero-ring', style: { '--p': done / 20 } }, h('b', null, done), h('small', null, '/20')),
@@ -207,7 +207,7 @@ const Gram = (() => {
           h('button', { class: 'btn btn-primary', onclick: () => go('#/gram/L/' + (lessonUnlocked(gstate().last || 1) ? gstate().last || 1 : 1)) }, done ? 'Continuer' : 'Commencer la leçon 1', icon('arrowR')))),
       h('h2', { class: 'section-title' }, 'Les 20 leçons'),
       homeSection().slice(1),
-      h('p', { class: 'foot muted' }, 'Harfi · grammaire et conjugaison'));
+      h('p', { class: 'foot muted' }, 'Iqra · grammaire et conjugaison'));
   }
 
   /* ---------- Écran d'une leçon ---------- */
@@ -240,7 +240,7 @@ const Gram = (() => {
       h('main', { class: 'card panel', id: 'panel' }),
       h('nav', { class: 'bottom-nav' },
         h('button', { class: 'round', 'aria-label': 'Leçon précédente', title: 'Leçon précédente', disabled: L.n === 1, onclick: () => go('#/gram/L/' + (L.n - 1)), html: ICON.arrowL }),
-        h('button', { class: 'round', 'aria-label': 'Accueil', title: 'Accueil de Harfi', onclick: () => go('#/'), html: ICON.home }),
+        h('button', { class: 'round', 'aria-label': 'Accueil', title: 'Accueil de Iqra', onclick: () => go('#/'), html: ICON.home }),
         h('button', { class: 'round', 'aria-label': 'Toutes les leçons', title: 'Toutes les leçons', onclick: () => go('#/gram'), html: ICON.grid }),
         h('button', { class: 'round' + (lessonUnlocked(L.n + 1) ? '' : ' dim'), 'aria-label': 'Leçon suivante', title: 'Leçon suivante', disabled: L.n === 20, onclick: () => go('#/gram/L/' + (L.n + 1)), html: ICON.arrowR })));
     const panel = $('#panel');
@@ -339,7 +339,7 @@ const Gram = (() => {
         h('button', { class: 'tab' + (G.conjTab === 'exos' ? ' on' : ''), onclick: () => { G.conjTab = 'exos'; render(); } }, icon('trophy'), 'Exercices', h('span', { class: 'tab-stars', html: ICON.star + ' ' + Store.stepStars('conj') }))),
       h('main', { class: 'card panel', id: 'panel' }),
       h('nav', { class: 'bottom-nav' },
-        h('button', { class: 'round', 'aria-label': 'Accueil', title: 'Accueil de Harfi', onclick: () => go('#/'), html: ICON.home }),
+        h('button', { class: 'round', 'aria-label': 'Accueil', title: 'Accueil de Iqra', onclick: () => go('#/'), html: ICON.home }),
         h('button', { class: 'round', 'aria-label': 'Toutes les leçons', title: 'Toutes les leçons', onclick: () => go('#/gram'), html: ICON.grid })));
     const panel = $('#panel');
     if (G.conjTab === 'exos') return renderLevels(panel, { key: 'conj', name: 'Conjugaison', levels: CONJ_LEVELS, gen: genConj, back: () => { G.conjTab = 'exos'; render(); } });

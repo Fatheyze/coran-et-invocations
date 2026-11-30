@@ -1,4 +1,4 @@
-/* Harfi · Vocabulaire : thèmes, cartes à écouter et exercices à étoiles.
+/* Iqra · Vocabulaire : thèmes, cartes à écouter et exercices à étoiles.
    Les mots sont dans vocab-data.js. Ce fichier s'appuie sur les outils de app.js
    (h, put, ICON, Sound, Store, toast, confetti...) qui sont chargés avant d'être utilisés.
 
@@ -17,7 +17,7 @@ const Vocab = (() => {
   const starKey = t => 'vocab:' + t.id;
   const S = { theme: null, tab: 'decouvrir', quiz: null, playAll: null };
 
-  /* ---------- Progression (dans le même Store que le reste de Harfi) ---------- */
+  /* ---------- Progression (dans le même Store que le reste de Iqra) ---------- */
   const seenMap = () => Store.state.vocabSeen || {};
   const isSeen = w => !!seenMap()[w.ar];
   function markSeen(w) {
@@ -54,7 +54,7 @@ const Vocab = (() => {
   function bottomNav(back) {
     return h('nav', { class: 'bottom-nav' },
       h('button', { class: 'round', 'aria-label': 'Retour', onclick: () => go(back), html: ICON.arrowL }),
-      h('button', { class: 'round', 'aria-label': 'Accueil de Harfi', onclick: () => go('#/'), html: ICON.home }),
+      h('button', { class: 'round', 'aria-label': 'Accueil de Iqra', onclick: () => go('#/'), html: ICON.home }),
       h('button', { class: 'round', 'aria-label': 'Tous les thèmes', onclick: () => go('#/vocab'), html: ICON.grid }),
       h('button', { class: 'round sound-btn', 'aria-label': 'Tester le son', onclick: soundHelp, html: ICON.sound }));
   }
@@ -67,7 +67,7 @@ const Vocab = (() => {
     const seen = VOCAB_THEMES.reduce((a, t) => a + seenCount(t), 0);
     put(app,
       h('header', { class: 'vb-head' },
-        h('button', { class: 'vb-back', onclick: () => go('#/') }, icon('arrowL'), 'Harfi'),
+        h('button', { class: 'vb-back', onclick: () => go('#/') }, icon('arrowL'), 'Iqra'),
         h('button', { class: 'icon-btn', 'aria-label': 'Tester le son', onclick: soundHelp, html: ICON.sound })),
       h('section', { class: 'hero card vb-hero' },
         h('div', { class: 'hero-ring vb-ring', style: { '--p': total ? seen / total : 0 } }, h('b', null, seen), h('small', null, '/' + total)),
@@ -88,7 +88,7 @@ const Vocab = (() => {
               h('small', null, n + '/' + t.words.length + ' mots · ', h('span', { class: 'mini-stars', html: ICON.star + ' ' + st + '/9' }))));
         })),
       ]),
-      h('p', { class: 'foot muted' }, 'Harfi · vocabulaire'),
+      h('p', { class: 'foot muted' }, 'Iqra · vocabulaire'),
       bottomNav('#/'));
   }
 
@@ -409,7 +409,7 @@ const Vocab = (() => {
         h('button', { class: 'btn btn-dark', onclick: () => { S.quiz = null; document.body.classList.remove('quiz-on'); renderTheme(); } }, 'Voir les jeux'))));
   }
 
-  /* ---------- Carte sur l'accueil de Harfi ---------- */
+  /* ---------- Carte sur l'accueil de Iqra ---------- */
   function homeCard() {
     const total = VOCAB_THEMES.reduce((a, t) => a + t.words.length, 0);
     const seen = VOCAB_THEMES.reduce((a, t) => a + seenCount(t), 0);

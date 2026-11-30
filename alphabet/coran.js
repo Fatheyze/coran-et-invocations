@@ -1,4 +1,4 @@
-/* Harfi : « Le Coran mot à mot »
+/* Iqra : « Le Coran mot à mot »
    Données : coran/NNN.json (générées par outils/construire_coran.py) et coran/sourates.js.
    Audio des versets : everyayah.com. Audio mot à mot : audio.qurancdn.com (quran.com). */
 'use strict';

@@ -1,4 +1,4 @@
-/* Harfi · Vocabulaire : les mots, rangés par grandes parties et par thèmes.
+/* Iqra · Vocabulaire : les mots, rangés par grandes parties et par thèmes.
 
    Pour ajouter un mot : ajoute une ligne dans le thème voulu, au format
      emoji | mot arabe voyellé | phonétique | traduction

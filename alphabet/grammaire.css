@@ -1,4 +1,4 @@
-/* Harfi · Grammaire et conjugaison */
+/* Iqra · Grammaire et conjugaison */
 .g-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 .g-card .step-title, .g-conj-card .step-title { font-size: 15px; }
 .g-card-ar { font-size: 19px; line-height: 1.7; color: var(--c); text-align: right; margin-top: auto; }
