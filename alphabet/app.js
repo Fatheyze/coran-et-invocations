@@ -134,7 +134,9 @@ function parseHash() {
 window.addEventListener('hashchange', render);
 
 function render() {
+  document.body.classList.remove('g-mode');
   if (typeof Vocab !== 'undefined' && Vocab.route()) return; // partie Vocabulaire (vocab.js)
+  if (typeof Gram !== 'undefined' && Gram.handles(location.hash)) { UI.view = 'gram'; Sound.stop(); if (typeof Coran !== 'undefined') Coran.stop(); endTuto(false); return Gram.render(); }
   const r = parseHash();
   const stepChanged = r.step !== UI.step || UI.view !== 'step';
   Object.assign(UI, r);
@@ -208,6 +210,8 @@ function renderHome() {
         h('b', null, 'Le vocabulaire'),
         h('small', null, typeof VOCAB_THEMES !== 'undefined' ? VOCAB_THEMES.reduce((a, t) => a + t.words.length, 0) + ' mots du quotidien en ' + VOCAB_THEMES.length + ' thèmes, en images et avec le son, et des jeux à étoiles.' : 'Des mots du quotidien en images, avec le son.'),
         h('span', { class: 'bl-emo' }, '🍎 🏠 🐪'))),
+
+    typeof Gram !== 'undefined' ? Gram.homeSection() : null,
 
     h('a', { class: 'card link-card', href: '../index.html' },
       h('span', { class: 'emoji' }, '📖'),

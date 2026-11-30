@@ -29,3 +29,14 @@ App web (PWA) distincte de l'app Coran : alphabet, prononciation et lecture en 1
   aide à la lecture) et trois jeux à étoiles : écoute et trouve, les paires, construis le mot.
   Les étoiles et les mots écoutés sont gardés dans `store.js`, comme le reste. Au clavier : 1 à 4 pour répondre,
   R pour réécouter, Échap pour quitter un jeu.
+
+## Grammaire et conjugaison
+
+- `gram-data.js` : le contenu des 20 leçons (écrans, exemples) et le vocabulaire des exercices
+  (noms, adjectifs, personnes, verbes). Pour ajouter un verbe régulier, une ligne dans `G_VERBS` suffit :
+  il apparaît dans l'atelier de conjugaison et dans les exercices.
+- `grammaire.js` : les écrans (cours écran par écran, exercices à 3 niveaux), le conjugueur
+  (passé, présent, impératif à partir des 3 lettres de la racine) et les générateurs de questions.
+- `grammaire.css` : le style de cette partie.
+- Accès direct : `alphabet/#/gram` (toutes les leçons) et `alphabet/#/gram/conj` (atelier de conjugaison).
+- Les étoiles sont rangées dans la même progression que l'alphabet (`Store`), sous les clés `g1` à `g20` et `conj`.
