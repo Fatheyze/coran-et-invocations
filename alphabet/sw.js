@@ -1,7 +1,7 @@
 /* Service worker : met l'app en cache pour qu'elle marche hors ligne.
    Change VERSION à chaque mise à jour des fichiers. */
-const VERSION = 'harfi-v1';
-const CORE = ['./', 'index.html', 'app.css', 'app.js', 'data.js', 'store.js', 'audio.js', 'manifest.webmanifest',
+const VERSION = 'harfi-v2';
+const CORE = ['./', 'index.html', 'app.css', 'app.js', 'data.js', 'store.js', 'audio.js', 'gram-data.js', 'grammaire.js', 'grammaire.css', 'manifest.webmanifest',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

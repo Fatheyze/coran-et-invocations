@@ -132,6 +132,8 @@ function parseHash() {
 window.addEventListener('hashchange', render);
 
 function render() {
+  document.body.classList.remove('g-mode');
+  if (typeof Gram !== 'undefined' && Gram.handles(location.hash)) { Sound.stop(); endTuto(false); return Gram.render(); }
   const r = parseHash();
   const stepChanged = r.step !== UI.step || UI.view !== 'step';
   Object.assign(UI, r);
@@ -188,6 +190,8 @@ function renderHome() {
           unlocked ? h('span', { class: 'mini-stars', html: ICON.star + ' ' + stars }) : h('span', { class: 'ic lock', html: ICON.lock }),
           Store.defiDone(st.n) ? h('span', { class: 'check' }, '✓') : null));
     })),
+
+    typeof Gram !== 'undefined' ? Gram.homeSection() : null,
 
     h('a', { class: 'card link-card', href: '../index.html' },
       h('span', { class: 'emoji' }, '📖'),
