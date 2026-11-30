@@ -1,4 +1,4 @@
-/* Harfi · Grammaire et conjugaison : le contenu.
+/* Iqra · Grammaire et conjugaison : le contenu.
    Tout le texte des leçons et le vocabulaire des exercices sont ici.
    Pour ajouter un mot ou un verbe, complète simplement les listes. */
 'use strict';

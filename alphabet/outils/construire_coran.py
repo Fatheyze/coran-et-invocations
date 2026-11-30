@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Construit les données du « Coran mot à mot » de Harfi (dossier alphabet/coran/).
+"""Construit les données du « Coran mot à mot » de Iqra (dossier alphabet/coran/).
 
 Sources libres :
 - Découpage en mots, segments et nature des mots : Quranic Arabic Corpus v0.4
   (corpus.quran.com, GNU GPL), via la version corrigée github.com/mustafa0x/quran-morphology.
 - Traduction du sens : Muhammad Hamidullah, via github.com/fawazahmed0/quran-api.
 - Noms arabes des sourates et juz : même dépôt (info.json).
-- Sens des mots en français : alphabet/outils/lexique.tsv (écrit pour Harfi, une ligne par lemme).
+- Sens des mots en français : alphabet/outils/lexique.tsv (écrit pour Iqra, une ligne par lemme).
 
 Usage : python3 alphabet/outils/construire_coran.py
 Pour ajouter un sens manquant : ajoute une ligne « clé<TAB>sens » dans lexique.tsv,

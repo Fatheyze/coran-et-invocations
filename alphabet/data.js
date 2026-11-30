@@ -1,4 +1,4 @@
-/* Harfi : données de l'app (lettres, étapes, mots).
+/* Iqra : données de l'app (lettres, étapes, mots).
    Pour ajouter des mots ou modifier un texte, c'est ici. */
 
 // Voyelles et signes

@@ -1,4 +1,4 @@
-/* Harfi : logique de l'app */
+/* Iqra : logique de l'app */
 'use strict';
 
 /* ---------- Outils ---------- */
@@ -171,7 +171,7 @@ function renderHome() {
     h('header', { class: 'home-head' },
       h('div', { class: 'brand' },
         h('div', { class: 'logo' }, h('span', { class: 'ar' }, 'ح')),
-        h('div', null, h('h1', null, 'Harfi'), h('p', null, 'Apprends à lire l\'arabe, lettre après lettre'))),
+        h('div', null, h('h1', null, 'Iqra'), h('p', null, 'Apprends à lire l\'arabe, lettre après lettre'))),
       h('button', { class: 'icon-btn', 'aria-label': 'Tester le son', onclick: soundHelp, html: ICON.sound })),
 
     h('section', { class: 'hero card' },
@@ -231,7 +231,7 @@ function renderHome() {
         h('input', { type: 'checkbox', checked: Store.state.unlockAll, onchange: e => { Store.set({ unlockAll: e.target.checked }); renderHome(); } }),
         h('span', null, 'Ouvrir toutes les étapes (sans passer les défis)')),
       h('button', { class: 'btn btn-ghost small', onclick: () => { if (confirm('Effacer toute ta progression ?')) { Store.reset(); renderHome(); } } }, 'Remettre ma progression à zéro')),
-    h('p', { class: 'foot muted' }, 'Harfi · partie 1 : alphabet, prononciation, lecture'),
+    h('p', { class: 'foot muted' }, 'Iqra · partie 1 : alphabet, prononciation, lecture'),
   );
 }
 
