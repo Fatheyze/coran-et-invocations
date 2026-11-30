@@ -23,5 +23,9 @@ App web (PWA) distincte de l'app Coran : alphabet, prononciation et lecture en 1
 
 ## Le vocabulaire (`#/vocab`)
 
-- `vocab.js` : les thèmes et les mots ([emoji, arabe, phonétique, français]). Ajoute une ligne pour un nouveau mot.
-- `vocabulaire.js` : écran Découvrir et les jeux (paires, écoute, lecture), avec étoiles.
+- `vocab-data.js` : les mots (625 mots, 28 thèmes en 7 parties). Une ligne par mot :
+  `emoji | mot arabe voyellé | phonétique | traduction`. C'est ici qu'on ajoute des mots ou des thèmes.
+- `vocab.js` et `vocab.css` : écran des thèmes, onglet Découvrir (cartes à toucher, « Écouter tous les mots »,
+  aide à la lecture) et trois jeux à étoiles : écoute et trouve, les paires, construis le mot.
+  Les étoiles et les mots écoutés sont gardés dans `store.js`, comme le reste. Au clavier : 1 à 4 pour répondre,
+  R pour réécouter, Échap pour quitter un jeu.
