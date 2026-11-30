@@ -76,7 +76,9 @@ const lastBase = s => { const t = stripMarks(s); return t[t.length - 1]; };
 const joinsNext = s => !NON_JOINING.has(lastBase(s));
 
 // Nom de la lettre à prononcer, ou syllabe
-const sayName = ch => Sound.say(LETTERS[ch].ar, { rate: 0.8 });
+// Alif : la voix arabe lit mal le nom « ألف » (« li oumi »). On prononce le son « a » (أَ) à la place.
+const nameAr = ch => ch === 'ا' ? 'أَ' : LETTERS[ch].ar;
+const sayName = ch => Sound.say(nameAr(ch), { rate: 0.8 });
 const saySyl = s => Sound.say(sylAr(s), { rate: 0.7 });
 
 /* ---------- Schéma de la bouche (dessin original, profil) ---------- */
@@ -882,7 +884,7 @@ function makeQuestion(st, level) {
   switch (level) {
     case 'noms': {
       const t = pick(main);
-      return { tag: 'Les lettres', prompt: 'Écoute le nom et trouve la lettre', say: LETTERS[t].ar, rate: 0.8, answer: t,
+      return { tag: 'Les lettres', prompt: 'Écoute le nom et trouve la lettre', say: nameAr(t), rate: 0.8, answer: t,
         options: shuffle([t, ...others(t, 2)]).map(letterOpt) };
     }
     case 'voyelles': {
