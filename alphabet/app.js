@@ -77,7 +77,8 @@ const joinsNext = s => !NON_JOINING.has(lastBase(s));
 
 // Nom de la lettre à prononcer, ou syllabe
 // Alif : la voix arabe lit mal le nom « ألف » (« li oumi »). On prononce le son « a » (أَ) à la place.
-const nameAr = ch => ch === 'ا' ? 'أَ' : LETTERS[ch].ar;
+// Lam : allongé à la demande (« laaam »), on écrit la voyelle longue dans le texte.
+const nameAr = ch => ch === 'ا' ? 'أَ' : ch === 'ل' ? 'لَامْ' : LETTERS[ch].ar;
 const sayName = ch => Sound.say(nameAr(ch), { rate: 0.8 });
 const saySyl = s => Sound.say(sylAr(s), { rate: 0.7 });
 
