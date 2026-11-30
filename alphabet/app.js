@@ -225,6 +225,10 @@ function renderHome() {
       h('p', null, h('b', null, 'Android : '), 'menu ⋮ puis « Installer l\'application ».'),
       h('p', { class: 'muted' }, 'L\'app marche ensuite hors ligne. Ta progression est gardée sur chaque appareil.')),
 
+    Account.enabled ? h('details', { class: 'card install', open: true },
+      h('summary', null, '☁️ Compte et sauvegarde'),
+      accountSection()) : null,
+
     h('details', { class: 'card install' },
       h('summary', null, '⚙️ Réglages'),
       h('label', { class: 'switch-row' },
@@ -233,6 +237,33 @@ function renderHome() {
       h('button', { class: 'btn btn-ghost small', onclick: () => { if (confirm('Effacer toute ta progression ?')) { Store.reset(); renderHome(); } } }, 'Remettre ma progression à zéro')),
     h('p', { class: 'foot muted' }, 'Iqra · partie 1 : alphabet, prononciation, lecture'),
   );
+}
+
+/* Compte email : connexion par code, déconnexion, suppression (account.js) */
+function accountSection() {
+  const A = Account, busy = A.loading;
+  if (A.user) {
+    return h('div', { class: 'acc' },
+      h('p', null, h('b', null, 'Connecté : '), A.user.email, ' · ', A.ready ? 'progression sauvegardée' : 'sauvegarde en attente'),
+      h('div', { class: 'acc-row' },
+        h('button', { class: 'btn btn-ghost small', disabled: busy, onclick: () => { if (confirm('Se déconnecter ? La progression reste sur ton compte et sera effacée de cet appareil.')) A.signOut(); } }, 'Se déconnecter'),
+        h('button', { class: 'btn btn-ghost small', disabled: busy, onclick: () => { if (confirm('Supprimer ton compte et toute ta progression en ligne ? C\'est définitif.')) A.deleteAccount(); } }, 'Supprimer mon compte')),
+      A.msg ? h('p', { class: 'muted' }, A.msg) : null);
+  }
+  if (A.step === 'code') {
+    return h('div', { class: 'acc' },
+      h('p', { class: 'muted' }, A.msg),
+      h('form', { class: 'acc-row', onsubmit: e => { e.preventDefault(); A.verifyCode(new FormData(e.target).get('code')); } },
+        h('input', { name: 'code', inputmode: 'numeric', autocomplete: 'one-time-code', placeholder: 'Code à 6 chiffres', maxlength: '8', required: true }),
+        h('button', { class: 'btn btn-primary small', type: 'submit', disabled: busy }, busy ? '…' : 'Valider')),
+      h('button', { class: 'btn btn-ghost small', onclick: () => { A.step = 'email'; A.msg = ''; A._changed(); } }, 'Changer d\'adresse'));
+  }
+  return h('div', { class: 'acc' },
+    h('p', { class: 'muted' }, 'Entre une adresse email pour retrouver ta progression sur ton téléphone et ton Mac. Pour un enfant, utilise l\'email d\'un parent. L\'app marche aussi sans compte.'),
+    h('form', { class: 'acc-row', onsubmit: e => { e.preventDefault(); A.sendCode(new FormData(e.target).get('email')); } },
+      h('input', { name: 'email', type: 'email', inputmode: 'email', autocomplete: 'email', placeholder: 'ton.email@exemple.fr', value: A.pendingEmail, required: true }),
+      h('button', { class: 'btn btn-primary small', type: 'submit', disabled: busy }, busy ? '…' : 'Recevoir le code')),
+    A.msg ? h('p', { class: 'muted' }, A.msg) : null);
 }
 
 /* ---------- Écran d'étape ---------- */
@@ -1154,6 +1185,9 @@ function showVoiceHelp() {
 
 /* ---------- Démarrage ---------- */
 Store.init();
+Account.init();
+window.addEventListener('account-change', () => { if (UI.view === 'home') renderHome(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) Account.refresh(); });
 Sound.onStatus = updateSoundBanner;
 $('#sound-banner').addEventListener('click', () => {
   if (Sound.current === 'novoice') return showVoiceHelp();

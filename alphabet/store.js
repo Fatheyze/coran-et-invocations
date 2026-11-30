@@ -41,6 +41,31 @@ const Store = {
   },
   onChange(fn) { this.listeners.push(fn); },
 
+  // Fusion avec une progression venue du compte : on ne perd jamais une étoile ni un progrès
+  merge(remote) {
+    if (!remote || typeof remote !== 'object') return;
+    const local = this.state;
+    const stars = {};
+    const ls = local.stars || {}, rs = remote.stars || {};
+    new Set([...Object.keys(ls), ...Object.keys(rs)]).forEach(step => {
+      stars[step] = {};
+      const a = ls[step] || {}, b = rs[step] || {};
+      new Set([...Object.keys(a), ...Object.keys(b)]).forEach(lvl => {
+        stars[step][lvl] = Math.max(a[lvl] || 0, b[lvl] || 0);
+      });
+    });
+    this.state = Object.assign(DEFAULT_STATE(), local, {
+      stars,
+      heard: Object.assign({}, remote.heard, local.heard),
+      currentStep: Math.max(local.currentStep || 1, remote.currentStep || 1),
+      tutoDone: !!(local.tutoDone || remote.tutoDone),
+      unlockAll: !!(local.unlockAll || remote.unlockAll),
+      updatedAt: Date.now(),
+    });
+    this.adapter.save(this.state);
+    this.listeners.forEach(fn => fn(this.state));
+  },
+
   getStars(step, level) { return (this.state.stars[step] || {})[level] || 0; },
   setStars(step, level, n) {
     const stars = Object.assign({}, this.state.stars);
