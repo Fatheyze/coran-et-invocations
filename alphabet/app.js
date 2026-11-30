@@ -121,6 +121,8 @@ function stepMarks(st) { return st.marks || ['a', 'i', 'u']; }
 /* ---------- Routeur ---------- */
 function go(hash) { if (location.hash !== hash) location.hash = hash; else render(); }
 function parseHash() {
+  let c = location.hash.match(/^#\/coran(?:\/(\d+)(?:\/(\d+))?)?/);
+  if (c) return c[1] ? { view: 'sourate', sourate: Math.max(1, Math.min(114, +c[1])), page: +c[2] || 1 } : { view: 'coran' };
   const m = location.hash.match(/^#\/step\/(\d+)(?:\/(\w+))?/);
   if (m) {
     const n = Math.max(1, Math.min(16, +m[1]));
@@ -133,14 +135,20 @@ window.addEventListener('hashchange', render);
 
 function render() {
   document.body.classList.remove('g-mode');
-  if (typeof Gram !== 'undefined' && Gram.handles(location.hash)) { Sound.stop(); endTuto(false); return Gram.render(); }
+  if (typeof Vocab !== 'undefined' && Vocab.route()) return; // partie Vocabulaire (vocab.js)
+  if (typeof Gram !== 'undefined' && Gram.handles(location.hash)) { UI.view = 'gram'; Sound.stop(); if (typeof Coran !== 'undefined') Coran.stop(); endTuto(false); return Gram.render(); }
   const r = parseHash();
   const stepChanged = r.step !== UI.step || UI.view !== 'step';
   Object.assign(UI, r);
   Sound.stop();
+  if (typeof Coran !== 'undefined') Coran.stop();
   endTuto(false);
   document.body.classList.remove('quiz-on');
-  if (UI.view === 'step') {
+  document.body.classList.toggle('wide', ['coran', 'sourate'].includes(UI.view));
+  updateSoundBanner(Sound.current);
+  if (UI.view === 'coran') renderCoranHome();
+  else if (UI.view === 'sourate') renderSourate();
+  else if (UI.view === 'step') {
     if (stepChanged || !UI.atelier) UI.atelier = newAtelier();
     if (Store.state.currentStep !== UI.step) Store.set({ currentStep: UI.step });
     if (UI.tab !== 'exos') UI.quiz = null;
@@ -190,6 +198,18 @@ function renderHome() {
           unlocked ? h('span', { class: 'mini-stars', html: ICON.star + ' ' + stars }) : h('span', { class: 'ic lock', html: ICON.lock }),
           Store.defiDone(st.n) ? h('span', { class: 'check' }, '✓') : null));
     })),
+
+    h('h2', { class: 'section-title' }, 'Aller plus loin'),
+    h('div', { class: 'big-links' },
+      h('a', { class: 'big-link coran', href: '#/coran' },
+        h('span', { class: 'bl-tag' }, 'Nouveau'),
+        h('b', null, 'Le Coran mot à mot'),
+        h('small', null, 'Les 114 sourates : écoute chaque verset, touche un mot pour l\'entendre, vois sa nature, son sens et sa décomposition.'),
+        h('span', { class: 'bl-ar ar' }, 'بِسْمِ ٱللَّهِ')),
+      h('a', { class: 'big-link vocab', href: '#/vocab' },
+        h('b', null, 'Le vocabulaire'),
+        h('small', null, typeof VOCAB_THEMES !== 'undefined' ? VOCAB_THEMES.reduce((a, t) => a + t.words.length, 0) + ' mots du quotidien en ' + VOCAB_THEMES.length + ' thèmes, en images et avec le son, et des jeux à étoiles.' : 'Des mots du quotidien en images, avec le son.'),
+        h('span', { class: 'bl-emo' }, '🍎 🏠 🐪'))),
 
     typeof Gram !== 'undefined' ? Gram.homeSection() : null,
 
@@ -1101,7 +1121,7 @@ function updateSoundBanner(status) {
   if (status === 'locked') {
     b.innerHTML = '🔇 Son bloqué : touche ici pour l\'activer';
     b.hidden = false;
-  } else if (status === 'novoice' && !UI._noVoiceDismissed) {
+  } else if (status === 'novoice' && !UI._noVoiceDismissed && !['coran', 'sourate'].includes(UI.view)) {
     b.classList.add('warn');
     b.innerHTML = '🗣️ Pas de voix arabe trouvée. Touche ici pour savoir l\'installer';
     b.hidden = false;
@@ -1142,4 +1162,4 @@ $('#sound-banner').addEventListener('click', () => {
 // Le premier geste, n'importe où, débloque le son (obligatoire sur iPhone)
 document.addEventListener('pointerdown', () => Sound.unlock(), { once: true, capture: true });
 Sound.init();
-render();
+window.addEventListener("DOMContentLoaded", render);

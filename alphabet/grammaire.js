@@ -141,6 +141,7 @@ const Gram = (() => {
     if (!(same && prev.tab === r.tab)) G.quiz = null;
     G.route = r;
     document.body.classList.toggle('quiz-on', !!G.quiz);
+    document.body.classList.remove('wide', 'vb-page');
     document.body.classList.add('g-mode');
     const app = $('#app'); app.innerHTML = '';
     if (r.view === 'lesson') renderLesson(app, r);

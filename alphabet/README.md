@@ -11,6 +11,25 @@ App web (PWA) distincte de l'app Coran : alphabet, prononciation et lecture en 1
   écrire un adaptateur (par ex. Supabase) avec les mêmes méthodes `load()` et `save(state)`.
 - `sw.js` : cache hors ligne. Change `VERSION` à chaque mise à jour.
 
+## Le Coran mot à mot (`#/coran`)
+
+- `coran.js` : liste des sourates, lecture verset par verset, tuiles des mots, mots composés, audio.
+- `coran/NNN.json` et `coran/sourates.js` : données générées, ne pas modifier à la main.
+- `outils/construire_coran.py` : régénère les données. Sources : Quranic Arabic Corpus (découpage et nature
+  des mots), traduction de Muhammad Hamidullah, `outils/lexique.tsv` (sens français des mots, un lemme par ligne).
+  Pour compléter un sens manquant : ajoute la ligne dans `lexique.tsv` (les clés à faire sont dans
+  `outils/manquants.tsv`), puis lance `python3 alphabet/outils/construire_coran.py`.
+- Audio : versets sur everyayah.com (choix du récitateur), mots seuls sur audio.qurancdn.com (quran.com).
+
+## Le vocabulaire (`#/vocab`)
+
+- `vocab-data.js` : les mots (625 mots, 28 thèmes en 7 parties). Une ligne par mot :
+  `emoji | mot arabe voyellé | phonétique | traduction`. C'est ici qu'on ajoute des mots ou des thèmes.
+- `vocab.js` et `vocab.css` : écran des thèmes, onglet Découvrir (cartes à toucher, « Écouter tous les mots »,
+  aide à la lecture) et trois jeux à étoiles : écoute et trouve, les paires, construis le mot.
+  Les étoiles et les mots écoutés sont gardés dans `store.js`, comme le reste. Au clavier : 1 à 4 pour répondre,
+  R pour réécouter, Échap pour quitter un jeu.
+
 ## Grammaire et conjugaison
 
 - `gram-data.js` : le contenu des 20 leçons (écrans, exemples) et le vocabulaire des exercices
