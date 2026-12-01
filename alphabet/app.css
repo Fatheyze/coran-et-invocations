@@ -522,3 +522,29 @@ body.sans-trad .v-trad, body.sans-mots .v-mots, body.sans-compo .v-compo { displ
   .compo { display: flex; flex-direction: column; align-items: center; }
   .eq { max-width: 100%; }
 }
+
+/* ---------- Atelier : lettres posées déplaçables, survol à la souris ---------- */
+.case.full, .tile { -webkit-touch-callout: none; }
+.case.full { touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+.case.full.leaving { opacity: .35; transform: scale(.94); }
+.tile { cursor: grab; }
+.tile.lifting, .case.lifting { cursor: grabbing; }
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover:not(.lifting) { transform: translateY(-3px); box-shadow: 0 9px 0 var(--c); }
+}
+
+/* ---------- Exercices : +1, confettis et encouragement ---------- */
+.opt, .build-slots { position: relative; }
+.plus-one { position: absolute; top: 2px; left: 50%; transform: translateX(-50%); font: 700 20px var(--title); color: var(--good); pointer-events: none; animation: plusone 1s ease-out forwards; }
+@keyframes plusone { from { opacity: 0; transform: translate(-50%, 8px) scale(.6); } 25% { opacity: 1; transform: translate(-50%, -14px) scale(1.15); } to { opacity: 0; transform: translate(-50%, -38px) scale(1); } }
+.burst { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
+.burst i { position: absolute; width: 7px; height: 11px; border-radius: 2px; animation: burst .8s cubic-bezier(.2, .7, .4, 1) forwards; }
+@keyframes burst { from { transform: translate(0, 0) rotate(0); opacity: 1; } to { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; } }
+.praise { margin-top: 14px; font: 600 18px var(--title); animation: popin .3s cubic-bezier(.3, 1.5, .6, 1); }
+.praise.ok { color: #179652; }
+.praise.ko { color: #B0263A; font-size: 15px; }
+@media (prefers-reduced-motion: reduce) { .burst, .plus-one { display: none; } }
+/* La bulle de la bouche ne bloque pas les cases en dessous (toucher lettre puis case) */
+.mouth-pop { pointer-events: none; }
+.mouth-pop .mp-close { pointer-events: auto; }
+.mouth-pop { width: min(340px, calc(100% - 24px)); }

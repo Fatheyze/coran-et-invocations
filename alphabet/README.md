@@ -5,6 +5,11 @@ App web (PWA) distincte de l'app Coran : alphabet, prononciation et lecture en 1
 - `index.html` : page de l'app. Ouvre `alphabet/` sur le site pour l'utiliser.
 - `data.js` : lettres, étapes, mots d'exemple, textes des cours. C'est ici qu'on ajoute du contenu.
 - `app.js` : atelier, tuto, cours en bref, exercices.
+  - Atelier : glisser une lettre dans une case (doigt ou souris), ou toucher la lettre puis la case.
+    Une lettre déjà posée se glisse vers une autre case (échange) ou hors des cases (retirée).
+    À la souris, survoler une lettre montre d'où sort le son (schéma de la bouche).
+  - Exercices : « +1 », confettis et mot d'encouragement à chaque bonne réponse.
+    Au clavier : 1 à 4 pour répondre, R pour réécouter, Retour arrière pour la dictée, Échap pour quitter.
 - `audio.js` : le son. Par défaut la voix arabe de l'appareil. Pour mettre un vrai enregistrement,
   ajoute une entrée dans `AUDIO_FILES` (clé = texte arabe exact, valeur = chemin du fichier).
 - `store.js` : la progression (localStorage). Pour synchroniser téléphone et Mac plus tard,
