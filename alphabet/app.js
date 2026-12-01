@@ -76,7 +76,10 @@ const lastBase = s => { const t = stripMarks(s); return t[t.length - 1]; };
 const joinsNext = s => !NON_JOINING.has(lastBase(s));
 
 // Nom de la lettre à prononcer, ou syllabe
-const sayName = ch => Sound.say(LETTERS[ch].ar, { rate: 0.8 });
+// Alif : la voix arabe lit mal le nom « ألف » (« li oumi »). On prononce le son « a » (أَ) à la place.
+// Lam : allongé à la demande (« laaam »), on écrit la voyelle longue dans le texte.
+const nameAr = ch => ch === 'ا' ? 'أَ' : ch === 'ل' ? 'لَامْ' : LETTERS[ch].ar;
+const sayName = ch => Sound.say(nameAr(ch), { rate: 0.8 });
 const saySyl = s => Sound.say(sylAr(s), { rate: 0.7 });
 
 /* ---------- Schéma de la bouche (dessin original, profil) ---------- */
@@ -135,6 +138,7 @@ window.addEventListener('hashchange', render);
 
 function render() {
   document.body.classList.remove('g-mode');
+  if (typeof Phrases !== 'undefined' && Phrases.route()) return; // Une phrase en arabe (phrases.js)
   if (typeof Vocab !== 'undefined' && Vocab.route()) return; // partie Vocabulaire (vocab.js)
   if (typeof Gram !== 'undefined' && Gram.handles(location.hash)) { UI.view = 'gram'; Sound.stop(); if (typeof Coran !== 'undefined') Coran.stop(); endTuto(false); return Gram.render(); }
   const r = parseHash();
@@ -202,14 +206,14 @@ function renderHome() {
     h('h2', { class: 'section-title' }, 'Aller plus loin'),
     h('div', { class: 'big-links' },
       h('a', { class: 'big-link coran', href: '#/coran' },
-        h('span', { class: 'bl-tag' }, 'Nouveau'),
         h('b', null, 'Le Coran mot à mot'),
         h('small', null, 'Les 114 sourates : écoute chaque verset, touche un mot pour l\'entendre, vois sa nature, son sens et sa décomposition.'),
         h('span', { class: 'bl-ar ar' }, 'بِسْمِ ٱللَّهِ')),
       h('a', { class: 'big-link vocab', href: '#/vocab' },
         h('b', null, 'Le vocabulaire'),
         h('small', null, typeof VOCAB_THEMES !== 'undefined' ? VOCAB_THEMES.reduce((a, t) => a + t.words.length, 0) + ' mots du quotidien en ' + VOCAB_THEMES.length + ' thèmes, en images et avec le son, et des jeux à étoiles.' : 'Des mots du quotidien en images, avec le son.'),
-        h('span', { class: 'bl-emo' }, '🍎 🏠 🐪'))),
+        h('span', { class: 'bl-emo' }, '🍎 🏠 🐪')),
+      typeof Phrases !== 'undefined' ? Phrases.homeLink() : null),
 
     typeof Gram !== 'undefined' ? Gram.homeSection() : null,
 
@@ -373,6 +377,7 @@ function renderAtelier(panel, st) {
       const prev = filled[i - 1], next = filled[i + 1];
       const s = sylAr(c);
       const txt = (prev && joinsNext(sylAr(prev)) ? ZWJ : '') + s + (next && joinsNext(s) ? ZWJ : '');
+      attachCaseDrag(box, i, st);
       box.append(h('span', { class: 'ar case-letter' }, txt),
         h('button', { class: 'case-x', 'aria-label': 'Retirer', onclick: e => { e.stopPropagation(); A.cases[i] = null; Sound.fx('pop'); renderAtelier(panel, st); }, html: ICON.close }));
     } else {
@@ -455,6 +460,7 @@ function onTileTap(ch, st, el) {
 
 function onCaseTap(i, st) {
   const A = UI.atelier;
+  if (Date.now() - (UI._dragEnd || 0) < 350) return;
   if (A.selected && !A.cases[i]) {
     placeLetter(i, A.selected, st);
   } else if (A.cases[i]) {
@@ -540,27 +546,31 @@ function genWord(st, len, letters) {
 }
 
 /* ---------- Glisser-déposer (doigt et souris) ---------- */
-function attachDrag(tile, ch, st) {
+// Rend un élément déplaçable vers les cases. Marche au doigt (iPhone) et à la souris (Mac).
+// opts : ghost() -> élément fantôme, onDrop(index de case ou null), onTap(), onStart(), onCancel(), ignore (sélecteur)
+function makeDraggable(el, opts) {
   let sx, sy, dragging = false, ghost = null, overIdx = null, pid = null;
-  tile.addEventListener('pointerdown', e => {
-    if (e.button > 0) return;
+  el.addEventListener('pointerdown', e => {
+    if (e.button > 0 || (opts.ignore && e.target.closest(opts.ignore))) return;
     sx = e.clientX; sy = e.clientY; dragging = false; pid = e.pointerId;
-    try { tile.setPointerCapture(pid); } catch (er) {}
+    try { el.setPointerCapture(pid); } catch (er) {}
   });
-  tile.addEventListener('pointermove', e => {
+  el.addEventListener('pointermove', e => {
     if (pid !== e.pointerId || sx == null) return;
     if (!dragging && Math.hypot(e.clientX - sx, e.clientY - sy) > 8) {
       dragging = true;
       Sound.unlock();
       hideMouth();
-      ghost = h('div', { class: 'ghost', style: { '--c': LETTERS[ch].color } }, h('span', { class: 'ar' }, UI.atelier.tileMark ? sylAr({ ch, mark: UI.atelier.tileMark }) : ch));
+      ghost = opts.ghost();
       document.body.append(ghost);
-      tile.classList.add('lifting');
+      el.classList.add('lifting');
+      if (opts.onStart) opts.onStart();
     }
     if (dragging) {
+      e.preventDefault();
       ghost.style.transform = `translate(${e.clientX - 34}px, ${e.clientY - 34}px) rotate(-6deg)`;
-      const el = document.elementFromPoint(e.clientX, e.clientY);
-      const box = el && el.closest('.case');
+      const hit = document.elementFromPoint(e.clientX, e.clientY);
+      const box = hit && hit.closest('.case');
       const idx = box ? +box.dataset.i : null;
       if (idx !== overIdx) { $$('.case').forEach(c => c.classList.toggle('over', +c.dataset.i === idx)); overIdx = idx; }
     }
@@ -569,22 +579,67 @@ function attachDrag(tile, ch, st) {
     if (pid !== e.pointerId) return;
     pid = null;
     if (dragging) {
-      ghost && ghost.remove();
-      tile.classList.remove('lifting');
+      if (ghost) ghost.remove();
+      el.classList.remove('lifting');
       $$('.case').forEach(c => c.classList.remove('over'));
-      if (overIdx != null) placeLetter(overIdx, ch, st);
-    } else if (e.type === 'pointerup' && sx != null) {
-      onTileTap(ch, st, tile);
+      UI._dragEnd = Date.now();
+      if (e.type === 'pointerup') opts.onDrop(overIdx);
+      else if (opts.onCancel) opts.onCancel();
+    } else if (e.type === 'pointerup' && sx != null && opts.onTap) {
+      opts.onTap();
     }
     sx = null; dragging = false; overIdx = null; ghost = null;
   };
-  tile.addEventListener('pointerup', end);
-  tile.addEventListener('pointercancel', end);
+  el.addEventListener('pointerup', end);
+  el.addEventListener('pointercancel', end);
+}
+
+const ghostOf = (label, ch) => h('div', { class: 'ghost', style: { '--c': LETTERS[ch].color } }, h('span', { class: 'ar' }, label));
+
+// Tuiles du haut : glisser vers une case, ou toucher pour écouter.
+// À la souris (Mac), survoler une lettre montre aussi d'où sort le son.
+function attachDrag(tile, ch, st) {
+  makeDraggable(tile, {
+    ghost: () => ghostOf(UI.atelier.tileMark ? sylAr({ ch, mark: UI.atelier.tileMark }) : ch, ch),
+    onDrop: idx => { if (idx != null) placeLetter(idx, ch, st); },
+    onTap: () => onTileTap(ch, st, tile),
+  });
+  let hoverTimer;
+  tile.addEventListener('pointerenter', e => {
+    if (e.pointerType !== 'mouse' || e.buttons) return;
+    clearTimeout(hoverTimer);
+    hoverTimer = setTimeout(() => showMouth(ch, tile, true), 220);
+  });
+  tile.addEventListener('pointerleave', e => {
+    if (e.pointerType !== 'mouse') return;
+    clearTimeout(hoverTimer);
+    if (UI._mouthHover === ch) hideMouth();
+  });
+  tile.addEventListener('pointerdown', () => clearTimeout(hoverTimer));
+}
+
+// Lettre déjà posée : la glisser vers une autre case échange les deux, la glisser hors des cases la retire.
+function attachCaseDrag(box, i, st) {
+  const A = UI.atelier;
+  makeDraggable(box, {
+    ignore: '.case-x',
+    ghost: () => ghostOf(sylAr(A.cases[i]), A.cases[i].ch),
+    onStart: () => box.classList.add('leaving'),
+    onCancel: () => box.classList.remove('leaving'),
+    onDrop: idx => {
+      if (idx === i) { box.classList.remove('leaving'); return; }
+      if (idx == null) A.cases[i] = null;
+      else [A.cases[i], A.cases[idx]] = [A.cases[idx], A.cases[i]];
+      Sound.fx('pop');
+      renderAtelier($('#panel'), st);
+      if (idx != null) { const b = $(`.case[data-i="${idx}"]`); if (b) b.classList.add('drop-in'); }
+    },
+  });
 }
 
 /* ---------- Bulle « schéma de la bouche » ---------- */
 let mouthTimer;
-function showMouth(ch, tileEl) {
+function showMouth(ch, tileEl, hover) {
   const pop = $('#mouth-pop');
   if (!pop) return;
   const L = LETTERS[ch];
@@ -601,11 +656,17 @@ function showMouth(ch, tileEl) {
     h('button', { class: 'mp-close', 'aria-label': 'Fermer', onclick: hideMouth, html: ICON.close }));
   pop.style.top = (tr.bottom - pr.top + 12) + 'px';
   pop.hidden = false;
+  // Bulle centrée sous la lettre (sans sortir du cadre), flèche pointée sur la lettre
+  const w = pop.offsetWidth, mid = tr.left + tr.width / 2 - pr.left;
+  const left = Math.max(12, Math.min(pr.width - w - 12, mid - w / 2));
+  pop.style.left = left + 'px'; pop.style.right = 'auto'; pop.style.margin = '0';
+  pop.querySelector('.mp-arrow').style.left = (mid - left) + 'px';
   pop.classList.remove('show'); void pop.offsetWidth; pop.classList.add('show');
   clearTimeout(mouthTimer);
-  mouthTimer = setTimeout(hideMouth, 4200);
+  UI._mouthHover = hover ? ch : null;
+  if (!hover) mouthTimer = setTimeout(hideMouth, 4200);
 }
-function hideMouth() { const p = $('#mouth-pop'); if (p) p.hidden = true; }
+function hideMouth() { UI._mouthHover = null; clearTimeout(mouthTimer); const p = $('#mouth-pop'); if (p) p.hidden = true; }
 
 /* ---------- Atelier des étapes 14 et 15 (article) ---------- */
 function renderArticleAtelier(panel, st) {
@@ -913,7 +974,7 @@ function makeQuestion(st, level) {
   switch (level) {
     case 'noms': {
       const t = pick(main);
-      return { tag: 'Les lettres', prompt: 'Écoute le nom et trouve la lettre', say: LETTERS[t].ar, rate: 0.8, answer: t,
+      return { tag: 'Les lettres', prompt: 'Écoute le nom et trouve la lettre', say: nameAr(t), rate: 0.8, answer: t,
         options: shuffle([t, ...others(t, 2)]).map(letterOpt) };
     }
     case 'voyelles': {
@@ -1078,6 +1139,7 @@ function checkBuild(q) {
   $('#slots').classList.add(ok ? 'good' : 'bad');
   if (!ok) $('#slots').after(h('div', { class: 'correction' }, 'La bonne réponse : ', h('span', { class: 'ar' }, q.answer)));
   scoreAnswer(ok, q);
+  if (ok) cheer(true, $('#slots'), $('.build-pieces'));
 }
 
 function answer(q, o, el) {
@@ -1087,6 +1149,26 @@ function answer(q, o, el) {
   el.classList.add(ok ? 'good' : 'bad');
   if (!ok) $$('.opt').forEach(b => { if (b.dataset.key === q.answer) b.classList.add('good', 'reveal'); });
   scoreAnswer(ok, q);
+  cheer(ok, ok ? el : $('.opt.reveal'), $('.options'));
+}
+
+const PRAISE = ['Génial !', 'Bravo !', 'Super !', 'Excellent !', 'Parfait !', 'Bien joué !'];
+// +1 qui s'envole, confettis sur la bonne réponse, et un mot sous les réponses
+function cheer(ok, target, after) {
+  if (!after) return;
+  const Q = UI.quiz;
+  const msg = ok ? (Q && Q.streak >= 3 ? Q.streak + ' de suite, ' + pick(PRAISE).toLowerCase() : pick(PRAISE)) : 'Presque ! Écoute bien la bonne réponse';
+  const old = $('.praise'); if (old) old.remove();
+  after.after(h('div', { class: 'praise ' + (ok ? 'ok' : 'ko') }, msg));
+  if (!ok || !target) return;
+  target.append(h('b', { class: 'plus-one' }, '+1'));
+  const colors = ['#FF6B4A', '#12B39A', '#4A6CFF', '#F5A300', '#B657F2', '#FF4F8B'];
+  const burst = h('span', { class: 'burst', 'aria-hidden': 'true' });
+  for (let i = 0; i < 16; i++) {
+    const a = Math.random() * Math.PI * 2, d = 40 + Math.random() * 46;
+    burst.append(h('i', { style: { background: pick(colors), '--x': Math.cos(a) * d + 'px', '--y': Math.sin(a) * d - 20 + 'px', '--r': Math.random() * 360 + 'deg' } }));
+  }
+  target.append(burst);
 }
 
 function scoreAnswer(ok, q) {
@@ -1124,6 +1206,20 @@ function renderBravo(panel, st) {
   const ts = $('.tab-stars'); if (ts) ts.innerHTML = ICON.star + ' ' + Store.stepStars(st.n);
   const dot = $('.tab .dot'); if (dot && Store.defiDone(st.n)) dot.remove();
 }
+
+/* ---------- Clavier (Mac) : 1 à 4 = répondre, R = réécouter, Retour = effacer, Échap = quitter ---------- */
+document.addEventListener('keydown', e => {
+  if (UI.view !== 'step' || UI.tab !== 'exos' || !UI.quiz || e.metaKey || e.ctrlKey || e.altKey) return;
+  const Q = UI.quiz, q = Q.qs[Q.i];
+  if (e.key === 'Escape') { UI.quiz = null; renderExercises($('#panel'), stepDef(Q.step)); return; }
+  if (!q || Q.answered) return;
+  if (e.key === 'r' || e.key === 'R') { e.preventDefault(); Sound.say(q.say, { rate: q.rate || 0.7 }); return; }
+  if (/^[1-9]$/.test(e.key)) {
+    const b = q.kind === 'build' ? $$('.piece')[+e.key - 1] : $$('.opt')[+e.key - 1];
+    if (b) { e.preventDefault(); b.click(); }
+  }
+  if (q.kind === 'build' && e.key === 'Backspace') { e.preventDefault(); const last = $$('#slots .slot.full').pop(); if (last) last.click(); }
+});
 
 /* ---------- Petits effets ---------- */
 let toastTimer;
