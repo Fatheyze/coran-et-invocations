@@ -10,8 +10,8 @@ App web (PWA) distincte de l'app Coran : alphabet, prononciation et lecture en 1
     À la souris, survoler une lettre montre d'où sort le son (schéma de la bouche).
   - Exercices : « +1 », confettis et mot d'encouragement à chaque bonne réponse.
     Au clavier : 1 à 4 pour répondre, R pour réécouter, Retour arrière pour la dictée, Échap pour quitter.
-- `audio.js` : le son. Par défaut la voix arabe de l'appareil. Pour mettre un vrai enregistrement,
-  ajoute une entrée dans `AUDIO_FILES` (clé = texte arabe exact, valeur = chemin du fichier).
+- `audio.js` : le son. Chaque texte arabe a son enregistrement, en voix homme (`audio/homme/`) ou femme (`audio/femme/`), au choix dans Réglages. `AUDIO_FILES` relie le texte exact à son fichier. Si un fichier manque, la voix du téléphone prend le relais.
+  Régénérer les sons (Azure, clé dans `AZURE_SPEECH_KEY`) : `outils/generer_audio.py`, avec les listes `outils/audio/textes.txt` (tout) et `outils/audio/syllabes.txt` (version lente, argument `lent`). Les fichiers sortent dans `audio_iqra/` et `audio_iqra_femme/`, à copier dans `audio/homme/` et `audio/femme/`.
 - `store.js` : la progression (localStorage). `Store.merge()` fusionne une progression venue du serveur
   sans rien perdre (le meilleur score gagne).
 - `account.js` : compte email (connexion par code) et sauvegarde de la progression dans Supabase.
@@ -31,7 +31,7 @@ App web (PWA) distincte de l'app Coran : alphabet, prononciation et lecture en 1
 
 ## Le vocabulaire (`#/vocab`)
 
-- `vocab-data.js` : les mots (625 mots, 28 thèmes en 7 parties). Une ligne par mot :
+- `vocab-data.js` : les mots (876 mots, 38 thèmes en 8 parties). Une ligne par mot :
   `emoji | mot arabe voyellé | phonétique | traduction`. C'est ici qu'on ajoute des mots ou des thèmes.
 - `vocab.js` et `vocab.css` : écran des thèmes, onglet Découvrir (cartes à toucher, « Écouter tous les mots »,
   aide à la lecture) et trois jeux à étoiles : écoute et trouve, les paires, construis le mot.
