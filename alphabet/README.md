@@ -45,3 +45,13 @@ App web (PWA) distincte de l'app Coran : alphabet, prononciation et lecture en 1
 - `grammaire.css` : le style de cette partie.
 - Accès direct : `alphabet/#/gram` (toutes les leçons) et `alphabet/#/gram/conj` (atelier de conjugaison).
 - Les étoiles sont rangées dans la même progression que l'alphabet (`Store`), sous les clés `g1` à `g20` et `conj`.
+
+## Une phrase en arabe (`#/phrases`)
+
+- `phrases-data.js` : les phrases (21, en 4 groupes, jusqu'aux versets du Coran). Le format est expliqué en tête du fichier :
+  chaque mot est rangé en vocabulaire, grammaire ou conjugaison, avec sa carte, sa règle (« petit » → « petite ») et la leçon liée.
+- `phrases.js` et `phrases.css` : on touche chaque mot pour le découvrir (« ? » → sens + étiquette de couleur),
+  le compteur « mots compris » avance, puis « Phrase comprise » montre la traduction en couleurs.
+  Trois jeux à étoiles : que veut dire la phrase, le sens d'un mot, remets la phrase en ordre.
+  Au clavier : Espace = mot suivant, R = écouter la phrase ; dans les jeux 1 à 4, R, Retour arrière, Échap.
+- La progression (`phrDone`, étoiles sous `phrases`) est dans le même `Store` que le reste.
