@@ -59,6 +59,35 @@ const VOCAB_GROUPS = [
 🔢 | رَقْم | raqm | un chiffre, un numéro
 🥇 | أَوَّل | awwal | premier
 ` },
+      { id: 'formes', titre: 'Les formes et les tailles', ar: 'الْأَشْكَال وَالْأَحْجَام', emoji: '🔺', mots: `
+🔷 | شَكْل | chakl | une forme
+⚪ | دَائِرَة | dâ’ira | un cercle
+🟥 | مُرَبَّع | mourabba‘ | un carré
+🔺 | مُثَلَّث | mouthallath | un triangle
+▬ | مُسْتَطِيل | moustaṭîl | un rectangle
+🔶 | مُعَيَّن | mou‘ayyan | un losange
+🥚 | بَيْضَوِيّ | bayḍawî | ovale
+🧊 | مُكَعَّب | mouka‘‘ab | un cube
+🍦 | مَخْرُوط | makhroûṭ | un cône
+🥫 | أُسْطُوَانَة | ousṭouwâna | un cylindre
+✏️ | خَطّ | khaṭṭ | une ligne, un trait
+➖ | مُسْتَقِيم | moustaqîm | droit (en ligne droite)
+🟢 | مُسْتَدِير | moustadîr | rond
+📦 | حَجْم | ḥadjm | la taille, le volume
+↕️ | طُول | ṭoûl | la longueur
+↔️ | عَرْض | ‘arḍ | la largeur
+🏔️ | اِرْتِفَاع | irtifâ‘ | la hauteur
+🛣️ | عَرِيض | ‘arîḍ | large
+🚪 | ضَيِّق | ḍayyiq | étroit
+📚 | سَمِيك | samîk | épais
+📄 | رَقِيق | raqîq | fin, mince
+🌊 | عَمِيق | ‘amîq | profond
+🏞️ | وَاسِع | wâsi‘ | vaste, spacieux
+🐳 | ضَخْم | ḍakhm | énorme
+🍔 | سَمِين | samîn | gros (corpulent)
+🧍 | نَحِيف | naḥîf | maigre
+📏 | مِتْر | mitr | un mètre
+` },
       { id: 'jours', titre: 'Les jours et le temps', ar: 'الْأَيَّام وَالْوَقْت', emoji: '📅', mots: `
 📅 | يَوْم | yawm | un jour
 ☀️ | الْأَحَد | al-aḥad | dimanche
@@ -82,6 +111,33 @@ const VOCAB_GROUPS = [
 🌃 | لَيْل | layl | la nuit
 ⏰ | وَقْت | waqt | le temps, le moment
 🔜 | الْآن | al-âna | maintenant
+` },
+      { id: 'routine', titre: 'L\'heure et la routine', ar: 'السَّاعَة وَالْيَوْمِيَّات', emoji: '⏰', mots: `
+❓ | كَمِ السَّاعَةُ؟ | kami s-sâ‘a ? | quelle heure est-il ?
+🕧 | وَالنِّصْف | wa n-niṣf | et demie
+🕒 | وَالرُّبْع | wa r-roub‘ | et quart
+🕤 | إِلَّا رُبْعًا | illâ roub‘an | moins le quart
+⏲️ | ثَانِيَة | thâniya | une seconde
+🌤️ | بَعْدَ الظُّهْر | ba‘da ẓ-ẓouhr | l'après-midi
+🌑 | مُنْتَصَفُ اللَّيْل | mountaṣafou l-layl | minuit
+⏰ | اِسْتَيْقَظَ | istayqaẓa | se réveiller
+🚿 | اِسْتَحَمَّ | istaḥamma | se doucher
+🪥 | نَظَّفَ أَسْنَانَهُ | naẓẓafa asnânahou | se brosser les dents
+💇 | مَشَّطَ شَعْرَهُ | machchaṭa cha‘rahou | se coiffer
+👕 | لَبِسَ | labisa | s'habiller, mettre (un vêtement)
+🥐 | تَنَاوَلَ الْفَطُور | tanâwala l-faṭoûr | prendre le petit-déjeuner
+🧹 | رَتَّبَ | rattaba | ranger
+🛋️ | اِسْتَرَاحَ | istarâḥa | se reposer
+🐓 | مُبَكِّرًا | moubakkiran | tôt
+🦉 | مُتَأَخِّرًا | mouta’akhkhiran | tard
+📌 | مَوْعِد | maw‘id | un rendez-vous
+🔁 | كُلَّ يَوْمٍ | koulla yawm | chaque jour
+♾️ | دَائِمًا | dâ’iman | toujours
+🎲 | أَحْيَانًا | aḥyânan | parfois
+🚫 | أَبَدًا | abadan | jamais
+⏪ | قَبْلَ | qabla | avant
+⏩ | بَعْدَ | ba‘da | après
+🗓️ | عَادَة | ‘âda | une habitude
 ` },
       { id: 'saisons', titre: 'Les saisons et la météo', ar: 'الْفُصُول وَالطَّقْس', emoji: '🌦️', mots: `
 🍃 | فَصْل | faṣl | une saison
@@ -539,6 +595,33 @@ const VOCAB_GROUPS = [
 💶 | نُقُود | nouqoûd | l'argent (monnaie)
 🏷️ | ثَمَن | thaman | le prix
 ` },
+      { id: 'courses', titre: 'Les courses et l\'argent', ar: 'التَّسَوُّق وَالْمَال', emoji: '🛒', mots: `
+🛍️ | تَسَوُّق | tasawwouq | les courses, le shopping
+💰 | مَال | mâl | l'argent, la richesse
+🪙 | عُمْلَة | ‘oumla | une monnaie (devise)
+💵 | وَرَقَةٌ نَقْدِيَّة | waraqatoun naqdiyya | un billet de banque
+💳 | بِطَاقَةٌ بَنْكِيَّة | biṭâqatoun bankiyya | une carte bancaire
+🏧 | صَرَّافٌ آلِيّ | ṣarrâfoun âlî | un distributeur de billets
+❓ | بِكَمْ هَذَا؟ | bikam hâdhâ ? | combien ça coûte ?
+💎 | غَالٍ | ghâlin | cher
+👌 | رَخِيص | rakhîṣ | bon marché, pas cher
+🔖 | تَخْفِيض | takhfîḍ | une réduction, des soldes
+🧑 | زَبُون | zaboûn | un client
+🛒 | عَرَبَةُ التَّسَوُّق | ‘arabatou t-tasawwouq | un chariot de courses
+👜 | كِيس | kîs | un sac (de courses)
+📝 | قَائِمَةُ الْمُشْتَرَيَات | qâ’imatou l-mouchtarayât | la liste de courses
+⚖️ | مِيزَان | mîzân | une balance
+🥖 | كِيلُو | kîloû | un kilo
+🗃️ | صُنْدُوق | ṣoundoûq | la caisse
+🧾 | فَاتُورَة | fâtoûra | une facture
+🔁 | الْبَاقِي | al-bâqî | la monnaie rendue
+💶 | دَفَعَ | dafa‘a | payer
+💸 | صَرَفَ | ṣarafa | dépenser
+🐷 | اِدَّخَرَ | iddakhara | économiser
+📉 | دَيْن | dayn | une dette
+🤝 | قَرْض | qarḍ | un prêt
+📈 | رِبْح | ribḥ | un bénéfice
+` },
       { id: 'ecole', titre: 'L\'école', ar: 'الْمَدْرَسَة', emoji: '🏫', mots: `
 🏫 | مَدْرَسَة | madrasa | une école
 🎓 | جَامِعَة | djâmi‘a | une université
@@ -567,6 +650,34 @@ const VOCAB_GROUPS = [
 📖 | قِرَاءَة | qirâ’a | la lecture
 ✍️ | كِتَابَة | kitâba | l'écriture
 ` },
+      { id: 'sports', titre: 'Les sports et les jeux', ar: 'الرِّيَاضَة وَالْأَلْعَاب', emoji: '⚽', mots: `
+⚽ | كُرَةُ الْقَدَم | kouratou l-qadam | le football
+🏀 | كُرَةُ السَّلَّة | kouratou s-salla | le basket
+🏐 | كُرَةُ الطَّائِرَة | kouratou ṭ-ṭâ’ira | le volley
+🎾 | كُرَةُ الْمِضْرَب | kouratou l-miḍrab | le tennis
+🤾 | كُرَةُ الْيَد | kouratou l-yad | le handball
+🏊 | سِبَاحَة | sibâḥa | la natation
+🏃 | جَرْي | djary | la course à pied
+🚴 | رُكُوبُ الدَّرَّاجَات | roukoûbou d-darrâdjât | le cyclisme
+🏇 | فُرُوسِيَّة | fouroûsiyya | l'équitation
+🏹 | رِمَايَة | rimâya | le tir (à l'arc)
+🤼 | مُصَارَعَة | mouṣâra‘a | la lutte
+🏋️ | تَمْرِين | tamrîn | un entraînement, un exercice
+⚾ | كُرَة | koura | une balle, un ballon
+🥅 | هَدَف | hadaf | un but
+👥 | فَرِيق | farîq | une équipe
+🏃‍♂️ | لَاعِب | lâ‘ib | un joueur
+🧑‍⚖️ | حَكَم | ḥakam | un arbitre
+🆚 | مُبَارَاة | moubârât | un match
+🏆 | بُطُولَة | bouṭoûla | un championnat
+🥇 | مِيدَالِيَّة | mîdâliyya | une médaille
+🎉 | فَوْز | fawz | la victoire
+😞 | خَسَارَة | khasâra | la défaite
+🤝 | تَعَادُل | ta‘âdoul | un match nul
+♟️ | شِطْرَنْج | chiṭrandj | les échecs
+🎲 | نَرْد | nard | un dé
+🪁 | طَائِرَةٌ وَرَقِيَّة | ṭâ’iratoun waraqiyya | un cerf-volant
+` },
       { id: 'voyages', titre: 'Les voyages', ar: 'السَّفَر', emoji: '✈️', mots: `
 🌍 | سَفَر | safar | le voyage
 ✈️ | طَائِرَة | ṭâ’ira | un avion
@@ -588,13 +699,66 @@ const VOCAB_GROUPS = [
 🚶 | مُسَافِر | mousâfir | un voyageur
 🥾 | مَشْي | machy | la marche
 🛫 | رِحْلَة | riḥla | un trajet, un vol
-⬅️ | يَسَار | yasâr | à gauche
+` },
+      { id: 'transports', titre: 'Les transports', ar: 'الْمُوَاصَلَات', emoji: '🚗', mots: `
+🚚 | شَاحِنَة | châḥina | un camion
+🚇 | مِتْرُو | mitroû | le métro
+🚊 | تِرَام | tirâm | un tramway
+🚁 | مِرْوَحِيَّة | mirwaḥiyya | un hélicoptère
+🚀 | صَارُوخ | ṣâroûkh | une fusée
+🛶 | قَارِب | qârib | une barque
+🚜 | جَرَّار | djarrâr | un tracteur
+🚒 | سَيَّارَةُ إِطْفَاء | sayyâratou iṭfâ’ | un camion de pompiers
+🚓 | سَيَّارَةُ شُرْطَة | sayyâratou chourṭa | une voiture de police
+🧑 | رَاكِب | râkib | un passager
+🚘 | قَادَ | qâda | conduire
+🧍 | رَكِبَ | rakiba | monter (dans un véhicule)
+⤵️ | نَزَلَ | nazala | descendre
+🅿️ | رَكَنَ | rakana | se garer
+🛫 | أَقْلَعَ | aqla‘a | décoller
+🛬 | هَبَطَ | habaṭa | atterrir
+⭕ | عَجَلَة | ‘adjala | une roue
+🕹️ | مِقْوَد | miqwad | un volant
+🔒 | حِزَامُ الْأَمَان | ḥizâmou l-amân | la ceinture de sécurité
+⛽ | وَقُود | waqoûd | le carburant
+📇 | رُخْصَةُ قِيَادَة | roukhṣatou qiyâda | le permis de conduire
+🛣️ | طَرِيقٌ سَرِيع | ṭarîqoun sarî‘ | une autoroute
+🚸 | مَمَرُّ الْمُشَاة | mamarrou l-mouchât | un passage piéton
+🚧 | زَحْمَة | zaḥma | un embouteillage
+💥 | حَادِث | ḥâdith | un accident
+🏎️ | سُرْعَة | sour‘a | la vitesse
+` },
+      { id: 'directions', titre: 'Les directions et les lieux', ar: 'الِاتِّجَاهَات وَالْأَمَاكِن', emoji: '🧭', mots: `
 ➡️ | يَمِين | yamîn | à droite
-⬆️ | أَمَام | amâm | devant
-⬇️ | خَلْف | khalf | derrière
+⬅️ | يَسَار | yasâr | à gauche
+🚶 | أَمَام | amâm | devant
+🔙 | خَلْف | khalf | derrière
+🔼 | فَوْق | fawq | au-dessus, sur
+🔽 | تَحْت | taḥt | en dessous, sous
+↔️ | بَيْنَ | bayna | entre
+🏠 | دَاخِل | dâkhil | dedans, à l'intérieur
+🌳 | خَارِج | khâridj | dehors, à l'extérieur
+🎯 | وَسَط | wasaṭ | le milieu
+👫 | جَانِب | djânib | à côté, un côté
+🪞 | مُقَابِل | mouqâbil | en face de
 📍 | قَرِيب | qarîb | proche
 🔭 | بَعِيد | ba‘îd | loin
+👇 | هُنَا | hounâ | ici
+👉 | هُنَاكَ | hounâka | là-bas
+⬆️ | شَمَال | chamâl | le nord
+⬇️ | جَنُوب | djanoûb | le sud
+🌅 | شَرْق | charq | l'est
+🌇 | غَرْب | gharb | l'ouest
+🧭 | بُوصْلَة | boûṣla | une boussole
+🏞️ | مَكَان | makân | un lieu, un endroit
+🪧 | اِتِّجَاه | ittidjâh | une direction
+📐 | زَاوِيَة | zâwiya | un coin, un angle
 ` },
+    ],
+  },
+  {
+    id: 'islam', titre: 'La foi et l\'islam', emoji: '🕋', color: '#C9971C',
+    themes: [
       { id: 'mosquee', titre: 'La mosquée', ar: 'الْمَسْجِد', emoji: '🕌', mots: `
 🕌 | مَسْجِد | masdjid | une mosquée
 📖 | مُصْحَف | mouṣḥaf | un Coran (le livre)
@@ -613,6 +777,118 @@ const VOCAB_GROUPS = [
 🍽️ | صِيَام | ṣiyâm | le jeûne
 🪙 | زَكَاة | zakât | l'aumône (zakât)
 🕋 | حَجّ | ḥadjdj | le pèlerinage
+` },
+      { id: 'priere', titre: 'La prière et les ablutions', ar: 'الصَّلَاة وَالطَّهَارَة', emoji: '🤲', mots: `
+🧼 | طَهَارَة | ṭahâra | la pureté rituelle
+✨ | طَاهِر | ṭâhir | pur
+🛁 | غُسْل | ghousl | le grand lavage (ghousl)
+🪨 | تَيَمُّم | tayammoum | les ablutions sèches
+👄 | مَضْمَضَة | maḍmaḍa | se rincer la bouche
+👃 | اِسْتِنْشَاق | istinchâq | aspirer l'eau par le nez
+💦 | مَسْح | masḥ | le passage des mains mouillées
+💭 | نِيَّة | niyya | l'intention
+🔔 | إِقَامَة | iqâma | le second appel (iqâma)
+🗣️ | تَكْبِير | takbîr | dire « Allâhou akbar »
+🧍 | قِيَام | qiyâm | la station debout
+🙇 | رُكُوع | roukoû‘ | l'inclinaison
+🧎 | سُجُود | soudjoûd | la prosternation
+🪑 | جُلُوس | djouloûs | la position assise
+☝️ | تَشَهُّد | tachahhoud | l'attestation (tachahhoud)
+👋 | تَسْلِيم | taslîm | la salutation finale
+🔢 | رَكْعَة | rak‘a | une unité de prière (rak‘a)
+👥 | جَمَاعَة | djamâ‘a | la prière en groupe
+📌 | فَرْض | farḍ | une obligation
+🌟 | سُنَّة | sounna | la sounna (acte recommandé)
+🌄 | الْفَجْر | al-fadjr | la prière de l'aube
+☀️ | الظُّهْر | aẓ-ẓouhr | la prière de midi
+🌤️ | الْعَصْر | al-‘aṣr | la prière de l'après-midi
+🌇 | الْمَغْرِب | al-maghrib | la prière du coucher du soleil
+🌃 | الْعِشَاء | al-‘ichâ’ | la prière de la nuit
+🎙️ | خُطْبَة | khouṭba | le sermon (khoutba)
+📿 | ذِكْر | dhikr | le rappel de Dieu (dhikr)
+` },
+      { id: 'ramadan', titre: 'Ramadan et les fêtes', ar: 'رَمَضَان وَالْأَعْيَاد', emoji: '🌙', mots: `
+🌙 | رَمَضَان | ramaḍân | le mois de Ramadan
+🤐 | صَائِم | ṣâ’im | qui jeûne
+🌅 | إِفْطَار | ifṭâr | la rupture du jeûne
+🌌 | سَحُور | saḥoûr | le repas avant l'aube (souhoûr)
+🕌 | تَرَاوِيح | tarâwîḥ | les prières de nuit du Ramadan
+✨ | لَيْلَةُ الْقَدْر | laylatou l-qadr | la Nuit du destin
+📖 | خَتْمَة | khatma | la lecture complète du Coran
+🛖 | اِعْتِكَاف | i‘tikâf | la retraite à la mosquée
+🎉 | عِيد | ‘îd | une fête, l'Aïd
+🍬 | عِيدُ الْفِطْر | ‘îdou l-fiṭr | la fête de la rupture du jeûne
+🐑 | عِيدُ الْأَضْحَى | ‘îdou l-aḍḥâ | la fête du sacrifice
+🐏 | أُضْحِيَة | ouḍḥiya | la bête du sacrifice
+🍚 | زَكَاةُ الْفِطْر | zakâtou l-fiṭr | l'aumône de la fin du Ramadan
+🥳 | عِيدٌ مُبَارَك | ‘îdoun moubârak | bonne fête ! (Aïd moubârak)
+🏮 | رَمَضَانُ كَرِيم | ramaḍânou karîm | Ramadan généreux (vœux)
+🤲 | تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ | taqabbala llâhou minnâ wa minkoum | que Dieu accepte de nous et de vous
+🎁 | هَدِيَّة | hadiyya | un cadeau
+🍮 | حَلْوَى | ḥalwâ | des douceurs, des pâtisseries
+🗓️ | شَعْبَان | cha‘bân | le mois de Cha‘bân
+📅 | شَوَّال | chawwâl | le mois de Chawwâl
+🕋 | ذُو الْحِجَّة | dhoû l-ḥidjdja | le mois du pèlerinage
+🧳 | عُمْرَة | ‘oumra | le petit pèlerinage (‘oumra)
+` },
+      { id: 'prophetes', titre: 'Les prophètes et l\'histoire', ar: 'الْأَنْبِيَاء وَالْقَصَص', emoji: '📜', mots: `
+🌟 | نَبِيّ | nabî | un prophète
+📨 | رَسُول | rasoûl | un messager
+😇 | مَلَك | malak | un ange
+🌱 | آدَم | âdam | Adam
+🚢 | نُوح | noûḥ | Noé
+🛶 | الْفُلْك | al-foulk | l'arche
+🌪️ | هُود | hoûd | Houd
+🐪 | صَالِح | ṣâliḥ | Ṣâliḥ
+🔥 | إِبْرَاهِيم | ibrâhîm | Abraham
+🕋 | إِسْمَاعِيل | ismâ‘îl | Ismaël
+⭐ | إِسْحَاق | isḥâq | Isaac
+👁️ | يَعْقُوب | ya‘qoûb | Jacob
+🪣 | يُوسُف | yoûsouf | Joseph
+⏳ | أَيُّوب | ayyoûb | Job
+🐋 | يُونُس | yoûnous | Jonas
+🌊 | مُوسَى | moûsâ | Moïse
+👑 | فِرْعَوْن | fir‘awn | Pharaon
+🛡️ | دَاوُد | dâwoûd | David
+🐜 | سُلَيْمَان | soulaymân | Salomon
+🌴 | مَرْيَم | maryam | Marie
+🕊️ | عِيسَى | ‘îsâ | Jésus
+🌙 | مُحَمَّد | mouḥammad | Mohammed ﷺ
+📜 | قِصَّة | qiṣṣa | une histoire, un récit
+👥 | قَوْم | qawm | un peuple
+🗿 | صَنَم | ṣanam | une idole
+💫 | مُعْجِزَة | mou‘djiza | un miracle
+` },
+      { id: 'coran', titre: 'Les mots du Coran', ar: 'كَلِمَاتُ الْقُرْآن', emoji: '📖', mots: `
+☝️ | اللَّه | allâh | Allah, Dieu
+👑 | رَبّ | rabb | le Seigneur
+📖 | الْقُرْآن | al-qour’ân | le Coran
+🪧 | آيَة | âya | un signe, un verset
+🧑 | إِنْسَان | insân | l'être humain
+🙇 | عَبْد | ‘abd | un serviteur, un adorateur
+💡 | هُدًى | houdâ | la guidance
+🛤️ | سَبِيل | sabîl | une voie, un chemin
+✅ | حَقّ | ḥaqq | la vérité, le droit
+💗 | نَفْس | nafs | l'âme, soi-même
+🔹 | شَيْء | chay’ | une chose
+📜 | أَمْر | amr | un ordre, une affaire
+🧠 | عِلْم | ‘ilm | le savoir, la science
+🤍 | إِيمَان | îmân | la foi
+🙏 | مُؤْمِن | mou’min | un croyant
+🌿 | جَنَّة | djanna | le Paradis, un jardin
+🔥 | جَهَنَّم | djahannam | l'Enfer
+⚖️ | عَذَاب | ‘adhâb | le châtiment
+💞 | رَحْمَة | raḥma | la miséricorde
+🤗 | رَحِيم | raḥîm | très miséricordieux
+🕊️ | غَفُور | ghafoûr | qui pardonne beaucoup
+🌎 | الدُّنْيَا | ad-dounyâ | la vie d'ici-bas
+🌅 | الْآخِرَة | al-âkhira | l'au-delà
+🛐 | دِين | dîn | la religion
+🕯️ | نُور | noûr | la lumière
+😈 | شَيْطَان | chayṭân | un diable, Satan
+🎨 | خَلَقَ | khalaqa | créer
+🗣️ | قُلْ | qoul | dis !
+🎁 | أَجْر | adjr | une récompense
 ` },
     ],
   },
