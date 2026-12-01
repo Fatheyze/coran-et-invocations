@@ -238,6 +238,11 @@ function renderHome() {
       h('label', { class: 'switch-row' },
         h('input', { type: 'checkbox', checked: Store.state.unlockAll, onchange: e => { Store.set({ unlockAll: e.target.checked }); renderHome(); } }),
         h('span', null, 'Ouvrir toutes les étapes (sans passer les défis)')),
+      h('div', { class: 'voice-pick' },
+        h('span', null, 'Voix des mots et des phrases'),
+        h('div', { class: 'seg' },
+          h('button', { class: 'btn small' + (Sound.voiceChoice() === 'homme' ? ' btn-dark' : ''), onclick: () => { Sound.setVoice('homme'); renderHome(); } }, 'Homme'),
+          h('button', { class: 'btn small' + (Sound.voiceChoice() === 'femme' ? ' btn-dark' : ''), onclick: () => { Sound.setVoice('femme'); renderHome(); } }, 'Femme'))),
       h('button', { class: 'btn btn-ghost small', onclick: () => { if (confirm('Effacer toute ta progression ?')) { Store.reset(); renderHome(); } } }, 'Remettre ma progression à zéro')),
     h('p', { class: 'foot muted' }, 'Iqra · partie 1 : alphabet, prononciation, lecture'),
   );

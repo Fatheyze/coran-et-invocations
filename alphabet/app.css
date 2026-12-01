@@ -556,3 +556,7 @@ body.sans-trad .v-trad, body.sans-mots .v-mots, body.sans-compo .v-compo { displ
 .mouth-pop { pointer-events: none; }
 .mouth-pop .mp-close { pointer-events: auto; }
 .mouth-pop { width: min(340px, calc(100% - 24px)); }
+
+/* Choix de la voix (réglages) */
+.voice-pick { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 10px 0; flex-wrap: wrap; }
+.voice-pick .seg { display: flex; gap: 6px; }

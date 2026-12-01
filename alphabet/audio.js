@@ -3069,13 +3069,25 @@ const Sound = {
     if (this._audio) { this._audio.pause(); this._audio = null; }
   },
 
+  // Voix choisie dans les réglages : « homme » (par défaut) ou « femme ». Retenue sur cet appareil.
+  voiceChoice() {
+    try { return localStorage.getItem("iqra.voix") === "femme" ? "femme" : "homme"; } catch (e) { return "homme"; }
+  },
+  setVoice(v) {
+    try { localStorage.setItem("iqra.voix", v === "femme" ? "femme" : "homme"); } catch (e) {}
+  },
+  // Chemin d'un fichier selon la voix : audio/homme/xxx.mp3 ou audio/femme/xxx.mp3
+  voicePath(file) {
+    return "audio/" + this.voiceChoice() + "/" + file.split("/").pop();
+  },
+
   // Prononce un texte arabe. Renvoie une promesse résolue à la fin.
   say(text, opts = {}) {
     this.unlock();
     if (this.muted || !text) return Promise.resolve();
     const file = AUDIO_FILES[text];
     // Si le fichier manque ou ne se lit pas, on prend la voix du téléphone
-    if (file) return this.playFile(file).catch(() => this.speak(text, opts));
+    if (file) return this.playFile(this.voicePath(file)).catch(() => this.speak(text, opts));
     return this.speak(text, opts);
   },
 
