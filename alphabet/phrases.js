@@ -102,7 +102,7 @@ const Phrases = (() => {
           h('h2', null, 'Une phrase en arabe'),
           h('p', null, 'Touche chaque mot pour le comprendre : son sens, sa grammaire, sa conjugaison. Puis toute la phrase s’éclaire.'),
           h('div', { class: 'ph-hero-cta' },
-            h('button', { class: 'btn btn-primary', onclick: () => go('#/phrases/' + nextP.id) }, done ? (done === total ? 'Revoir la 1re phrase' : 'Phrase suivante') : 'Commencer', icon('arrowR')),
+            h('button', { class: 'btn btn-primary', onclick: () => go('#/phrases/' + nextP.id) }, done ? (done === total ? 'Tout revoir' : 'Continuer') : 'Commencer', icon('arrowR')),
             h('button', { class: 'btn btn-light', onclick: () => go('#/phrases/exos') }, h('span', { class: 'ic star-ic', html: ICON.star }), allStars() + ' / 9')))),
       h('div', { class: 'ph-legend' },
         Object.values(KINDS).map(k => h('span', { class: 'ph-tag ' + k.cls }, k.tag))),
