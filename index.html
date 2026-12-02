@@ -333,6 +333,7 @@
 
   .il-zoom { position: fixed; inset: 0; z-index: 40; background: #050c1e; overflow: auto; -webkit-overflow-scrolling: touch; }
   .il-zoom:not(.grand) { display: flex; align-items: center; }
+  .il-zoom[hidden], .il-sheet[hidden] { display: none !important; }
   .il-zoom img { display: block; width: 100%; max-width: 1080px; margin: 0 auto; }
   .il-zoom.grand img { width: 200%; max-width: none; }
   .il-zoom .il-rond { position: fixed; top: calc(12px + env(safe-area-inset-top, 0px)); right: 12px; background: rgba(5,12,30,.75); z-index: 1; }
@@ -360,6 +361,26 @@
   .il-etoiles { color: var(--gold); letter-spacing: 2px; }
   .il-rev-illu { width: 100%; max-height: 300px; object-fit: cover; object-position: top; border-radius: 14px; border: 1px solid var(--line); }
   body.il-ouvert { overflow: hidden; }
+  .il-note + .il-note, .il-liste + .il-note, .il-note + .il-liste { margin-top: 10px; }
+  .il-liste { list-style: none; display: grid; gap: 6px; margin-top: 4px; }
+  .il-liste li { padding-inline-start: 22px; position: relative; }
+  .il-liste li::before { content: "✓"; position: absolute; left: 0; color: var(--gold-strong); font-weight: 700; }
+  .il-verset details.trad { margin-top: 10px; text-align: start; }
+  .il-verset details.trad summary { cursor: pointer; color: var(--muted); font-size: 13px; text-align: center; }
+  .il-verset details.trad p { margin-top: 6px; }
+  .il-niveaux { display: grid; gap: 8px; margin-top: 10px; }
+  .il-niv { display: flex; align-items: center; gap: 12px; text-align: start; width: 100%; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 14px; padding: 10px 12px; }
+  .il-niv:not(:disabled):hover { border-color: var(--gold); }
+  .il-niv:disabled { opacity: .55; cursor: not-allowed; }
+  .il-niv.ok { border-color: color-mix(in srgb, var(--ok) 55%, var(--line)); background: color-mix(in srgb, var(--ok-soft) 55%, var(--surface)); }
+  .il-niv .ic { font-size: 22px; flex: none; width: 30px; text-align: center; }
+  .il-niv .t { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
+  .il-niv .t small { color: var(--muted); font-size: 12px; }
+  .il-niv .s { font-weight: 700; font-size: 13px; color: var(--ok); flex: none; }
+  .il-niv-tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .04em; border-radius: 999px; padding: 2px 9px; margin-inline-end: 6px; }
+  .il-niv-tag.n1 { background: color-mix(in srgb, var(--ok) 16%, transparent); color: var(--ok); }
+  .il-niv-tag.n2 { background: var(--gold-soft); color: var(--gold-strong); }
+  .il-niv-tag.n3 { background: color-mix(in srgb, var(--hl) 14%, transparent); color: var(--hl); }
 </style>
 </head>
 <body>
@@ -2902,16 +2923,16 @@ function revisionFiche(c, reste) {
     </div>
     <h2 class="dua-titre text-center" style="font-size:24px">Sourate ${esc(p.nom)}<br><span class="muted" style="font-size:16px">versets ${esc(p.versets)} · « ${esc(p.surnom)} »</span></h2>
     ${etatRevision.montre ? `
-      <img class="il-rev-illu" src="${IL_MINI(p).replace("/mini/", "/pages/")}" alt="" loading="lazy">
-      <div class="il-theme"><span style="font-size:26px">🏷️</span><span><small>Thème principal</small><b>${esc(p.theme)}</b></span></div>
-      <div class="il-bloc"><h3>📜 Récit</h3><p>${esc(p.recit)}</p></div>
-      ${v ? `<div class="il-bloc il-verset"><div class="flex items-center justify-between gap-3"><h3>✨ Verset mis en avant</h3>${boutonAudio("rev-il", urlVerset({ numSourate: v.s, numVerset: v.v }), `Écouter le verset ${v.s}:${v.v}`, "small")}</div>
-        <p class="fr">« ${esc(v.fr)} »</p>${v.ar ? `<p class="ar" lang="ar">${esc(v.ar)}</p>` : ""}<p class="ref num">${esc(p.nom)}, ${v.v}</p></div>` : ""}
+      <img class="il-rev-illu" src="${IL_IMG(p)}" alt="" loading="lazy">
+      ${p.theme ? `<div class="il-theme"><span style="font-size:26px">🏷️</span><span><small>Thème principal</small><b>${esc(p.theme)}</b></span></div>` : ""}
+      <div class="il-bloc"><h3>📜 ${p.resume ? "Récit" : "En bref"}</h3><p>${ilTexte(p.recit)}</p></div>
+      ${v ? `<div class="il-bloc il-verset"><div class="flex items-center justify-between gap-3"><h3>✨ Verset mis en avant</h3>${boutonAudio("rev-il", ilUrlsVerset(v)[0], `Écouter le verset ${v.s}:${ilRefVerset(v)}`, "small")}</div>
+        <p class="fr">« ${esc(v.fr)} »</p>${v.ar ? `<p class="ar" lang="ar">${esc(v.ar)}</p>` : ""}<p class="ref num">${esc(v.nom || p.nom)}, verset ${ilRefVerset(v)}</p></div>` : ""}
       <div class="grid grid-cols-2 gap-3">
         <button class="rev-btn ko rounded-xl px-4 py-3 text-sm font-semibold" type="button" data-rev="revoir">✗ À revoir demain</button>
         <button class="rev-btn ok rounded-xl px-4 py-3 text-sm font-semibold" type="button" data-rev="connu">✓ Je m'en souvenais</button>
       </div>`
-    : `<p class="text-center muted">De quoi parle ce passage ? Rappelez-vous le thème principal, le récit et le verset mis en avant.</p>
+    : `<p class="text-center muted">De quoi parle ce passage ? Rappelez-vous ${p.theme ? "le thème principal, " : ""}le récit et le verset mis en avant.</p>
       <button class="rev-btn rounded-xl px-5 py-3 text-sm font-semibold self-center" type="button" data-rev="voir">Afficher la réponse</button>`}
   </article>`;
 }
@@ -2920,7 +2941,7 @@ function rendreRevision() {
   stopTout();
   const auj = dateJour();
   const cartes = Object.entries(revision.cartes)
-    .map(([r, c]) => ({ ...c, cle: r, rang: Number(r), passage: r[0] === "p" ? ilPassage(Number(r.slice(1))) : null }))
+    .map(([r, c]) => ({ ...c, cle: r, rang: Number(r), passage: r[0] === "p" ? IL.find((x) => x.id === Number(r.slice(1))) || null : null }))
     .filter((c) => c.passage || VOCABULAIRE.some((m) => m.rang === c.rang));
   const ordre = (c) => (c.passage ? 1e5 + c.passage.n : c.rang);
   const dus = cartes.filter((c) => c.prochaine <= auj).sort((a, b) => a.boite - b.boite || ordre(a) - ordre(b));
@@ -2980,7 +3001,7 @@ function rendreRevision() {
 $("#vueRevision").addEventListener("click", (e) => {
   const audio = e.target.closest("[data-audio]");
   const fiche = etatRevision.cle && etatRevision.cle[0] === "p" ? ilPassage(Number(etatRevision.cle.slice(1))) : null;
-  if (audio && fiche) { jouer(audio, { url: urlVerset({ numSourate: fiche.verset.s, numVerset: fiche.verset.v }), texte: fiche.verset.ar }); return; }
+  if (audio && fiche) { jouer(audio, { url: ilUrlsVerset(fiche.verset), texte: fiche.verset.ar }); return; }
   const mot = fiche ? null : VOCABULAIRE.find((m) => m.rang === etatRevision.rang);
   if (audio && mot) {
     if (audio.dataset.audio === "rev-mot") jouer(audio, { url: urlMot(mot), texte: mot.arabe });
@@ -3287,34 +3308,50 @@ initNoms();
 
 
 /* ---------- Coran simplifié et illustré ---------- */
-// Les passages sont dans coran-illustre/passages.js (généré depuis coran-illustre/outils/passages.json).
+// Les fiches sont dans coran-illustre/passages.js (généré depuis coran-illustre/outils/passages.json).
+// Chaque fiche a un identifiant stable « id » (page × 10 + rang sur la page) qui sert de clé de progression.
 const IL = typeof PASSAGES !== "undefined" ? PASSAGES : [];
 const IL_IMG = (p) => `coran-illustre/pages/${pad3(p.page)}.webp`;
 const IL_MINI = (p) => `coran-illustre/mini/${pad3(p.page)}.webp`;
+const IL_NIVEAUX = [
+  { n: 1, nom: "Découverte", desc: "Thème et nom de la sourate", icone: "🌱" },
+  { n: 2, nom: "Compréhension", desc: "Récit, résumé et verset", icone: "📖" },
+  { n: 3, nom: "Maîtrise", desc: "Concepts, détails et verset à compléter", icone: "🏆" }
+];
+const IL_REUSSITE = 75;   // % à atteindre pour débloquer le niveau suivant
 const ilEtat = {
   appris: new Set(store.get("vc-il-appris", [])),
-  scores: store.get("vc-il-scores", {}),       // { [n]: meilleur score en % au quiz du passage }
+  scores: store.get("vc-il-scores", {}),       // { [id]: { 1: %, 2: %, 3: % } } meilleur score par niveau
   juz: store.get("vc-il-juz", 0),               // 0 = tous
   filtre: "all",
   recherche: "",
-  ouvert: null,                                 // numéro du passage affiché en grand
+  ouvert: null,                                 // id de la fiche affichée en grand
   quiz: null
 };
-const ilPassage = (n) => IL.find((p) => p.n === n);
+const ilPassage = (id) => IL.find((p) => p.id === id);
 const ilTitre = (p) => `${p.nom} · v. ${p.versets}`;
-const ilEtoiles = (pct) => pct == null ? "" : "★".repeat(pct >= 100 ? 3 : pct >= 75 ? 2 : pct > 0 ? 1 : 0).padEnd(3, "☆");
+const ilRefVerset = (v) => `${v.v}${v.v2 ? "-" + v.v2 : ""}`;
+const ilUrlsVerset = (v) => { const t = []; for (let k = v.v; k <= (v.v2 || v.v); k++) t.push(urlVerset({ numSourate: v.s, numVerset: k })); return t; };
 const melanger = (t) => { const a = [...t]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const ilScore = (id, niv) => { const s = ilEtat.scores[id]; return s && s[niv] != null ? s[niv] : null; };
+const ilNiveauOuvert = (id, niv) => niv === 1 || (ilScore(id, niv - 1) ?? 0) >= IL_REUSSITE;
+const ilEtoilesFiche = (id) => IL_NIVEAUX.filter((l) => (ilScore(id, l.n) ?? 0) >= IL_REUSSITE).length;
+const ilEtoilesTxt = (n) => "★".repeat(n) + "☆".repeat(3 - n);
+const ilTexte = (s) => esc(s).replace(/\n/g, "<br>");
 
-function ilBasculerAppris(n, force) {
-  const appris = force ?? !ilEtat.appris.has(n);
-  appris ? ilEtat.appris.add(n) : ilEtat.appris.delete(n);
+// Anciennes données de démonstration : score unique → niveau 1
+Object.keys(ilEtat.scores).forEach((k) => { if (typeof ilEtat.scores[k] === "number") ilEtat.scores[k] = { 1: ilEtat.scores[k] }; });
+
+function ilBasculerAppris(id, force) {
+  const appris = force ?? !ilEtat.appris.has(id);
+  appris ? ilEtat.appris.add(id) : ilEtat.appris.delete(id);
   store.set("vc-il-appris", [...ilEtat.appris]);
-  if (appris) { ajouterRevision("p" + n); sauverRevision(); }
+  if (appris) { ajouterRevision("p" + id); sauverRevision(); }
   return appris;
 }
 
 function ilProgression() {
-  const n = IL.filter((p) => ilEtat.appris.has(p.n)).length;
+  const n = IL.filter((p) => ilEtat.appris.has(p.id)).length;
   const pct = IL.length ? Math.round((n / IL.length) * 100) : 0;
   $("#ilN").textContent = n;
   $("#ilT").textContent = IL.length;
@@ -3327,36 +3364,39 @@ const ilJuzListe = () => [...new Set(IL.map((p) => p.juz))].sort((a, b) => a - b
 function ilRendreJuz() {
   $("#ilJuz").innerHTML = [0, ...ilJuzListe()].map((j) => {
     const ps = IL.filter((p) => !j || p.juz === j);
-    const fait = ps.filter((p) => ilEtat.appris.has(p.n)).length;
+    const fait = ps.filter((p) => ilEtat.appris.has(p.id)).length;
     const pct = ps.length ? (fait / ps.length) * 100 : 0;
     return `<button type="button" data-juz="${j}" aria-pressed="${ilEtat.juz === j}" class="${pct === 100 ? "fini" : ""}" aria-label="${j ? "Juz " + j : "Tous les juz"}, ${fait} sur ${ps.length} appris">
       ${j ? `<small>JUZ</small>${j}` : "Tous"}<i style="width:${pct}%"></i></button>`;
   }).join("");
+  const actif = $(`#ilJuz [aria-pressed="true"]`);
+  if (actif) actif.scrollIntoView({ block: "nearest", inline: "center" });
 }
 
 function ilFiltrer() {
   const q = norm(ilEtat.recherche.trim());
   return IL.filter((p) => {
     if (ilEtat.juz && p.juz !== ilEtat.juz) return false;
-    if (ilEtat.filtre === "done" && !ilEtat.appris.has(p.n)) return false;
-    if (ilEtat.filtre === "todo" && ilEtat.appris.has(p.n)) return false;
+    if (ilEtat.filtre === "done" && !ilEtat.appris.has(p.id)) return false;
+    if (ilEtat.filtre === "todo" && ilEtat.appris.has(p.id)) return false;
     if (!q) return true;
-    const texte = [p.nom, p.surnom, "juz " + p.juz, p.resume, p.recit, p.note, p.theme, p.verset && p.verset.fr, ...(p.concepts || []).flat()].join(" ");
+    const texte = [p.nom, p.surnom, "juz " + p.juz, "sourate " + p.s, p.resume, p.recit, ...(p.notes || []).flat(), p.theme, p.verset && p.verset.fr, ...(p.concepts || []).flat()].join(" ");
     return norm(texte).includes(q);
   });
 }
 
 function ilCarte(p) {
-  const appris = ilEtat.appris.has(p.n);
-  const sc = ilEtat.scores[p.n];
-  return `<button type="button" class="il-card card rounded-2xl ${appris ? "learned" : ""}" data-p="${p.n}">
+  const appris = ilEtat.appris.has(p.id);
+  const et = ilEtoilesFiche(p.id);
+  const fait = IL_NIVEAUX.some((l) => ilScore(p.id, l.n) != null);
+  return `<button type="button" class="il-card card rounded-2xl ${appris ? "learned" : ""}" data-p="${p.id}">
     <img class="vign" src="${IL_MINI(p)}" alt="" loading="lazy" decoding="async" width="104" height="138">
     <span class="corps">
       <span class="meta"><span>Juz ${p.juz} · fiche ${p.n}</span>${appris ? `<span class="il-ok">✓ Appris</span>` : ""}</span>
       <h3>${esc(p.nom)} <small>v. ${esc(p.versets)}</small></h3>
       <span class="muted text-sm">« ${esc(p.surnom)} » · ${esc(p.lieu)}</span>
-      <span class="il-tag">${esc(p.theme)}</span>
-      <span class="bas">${sc != null ? `<span class="il-etoiles" aria-label="Meilleur quiz ${sc} %">${ilEtoiles(sc)}</span><span class="num">${sc} %</span>` : "Quiz pas encore fait"}</span>
+      ${p.theme ? `<span class="il-tag">${esc(p.theme)}</span>` : ""}
+      <span class="bas">${fait ? `<span class="il-etoiles" aria-label="${et} niveau${et > 1 ? "x" : ""} de quiz réussi${et > 1 ? "s" : ""} sur 3">${ilEtoilesTxt(et)}</span><span>${et === 3 ? "Quiz maîtrisé" : "Niveau " + Math.min(et + 1, 3) + " à faire"}</span>` : "Quiz pas encore fait"}</span>
     </span>
   </button>`;
 }
@@ -3370,7 +3410,7 @@ function rendreIllustre() {
   liste.forEach((p) => (groupes[p.juz] = groupes[p.juz] || []).push(p));
   $("#ilListe").innerHTML = Object.keys(groupes).sort((a, b) => a - b).map((j) => {
     const tous = IL.filter((p) => p.juz === Number(j));
-    const fait = tous.filter((p) => ilEtat.appris.has(p.n)).length;
+    const fait = tous.filter((p) => ilEtat.appris.has(p.id)).length;
     return `<section>
       <div class="il-juz-titre"><h2>Juz <span class="num">${j}</span></h2>
         <span class="flex items-center gap-2 text-sm muted"><span class="num">${fait}/${tous.length}</span>
@@ -3381,13 +3421,28 @@ function rendreIllustre() {
 }
 
 /* Fiche en grand */
-function ilOuvrir(n) {
-  const p = ilPassage(n);
+function ilBlocNiveaux(p) {
+  return `<div class="il-bloc"><h3>🎯 Quiz de la fiche</h3>
+    <p class="muted text-sm">Trois niveaux, du plus simple au plus exigeant. Réussissez ${IL_REUSSITE} % pour débloquer le suivant.</p>
+    <div class="il-niveaux">${IL_NIVEAUX.map((l) => {
+      const ouvert = ilNiveauOuvert(p.id, l.n);
+      const sc = ilScore(p.id, l.n);
+      const ok = (sc ?? 0) >= IL_REUSSITE;
+      return `<button type="button" class="il-niv ${ok ? "ok" : ""}" data-il="quiz" data-niv="${l.n}" ${ouvert ? "" : "disabled"}>
+        <span class="ic">${ouvert ? l.icone : "🔒"}</span>
+        <span class="t"><b>Niveau ${l.n} · ${l.nom}</b><small>${ouvert ? l.desc : `Réussissez le niveau ${l.n - 1} pour l'ouvrir`}</small></span>
+        <span class="s num">${sc != null ? (ok ? "✓ " : "") + sc + " %" : ""}</span>
+      </button>`;
+    }).join("")}</div></div>`;
+}
+
+function ilOuvrir(id) {
+  const p = ilPassage(id);
   if (!p) return;
   stopTout();
-  ilEtat.ouvert = n;
+  ilEtat.ouvert = id;
   const i = IL.indexOf(p);
-  const appris = ilEtat.appris.has(n);
+  const appris = ilEtat.appris.has(id);
   const v = p.verset;
   const el = $("#ilFiche");
   el.innerHTML = `
@@ -3407,20 +3462,23 @@ function ilOuvrir(n) {
       <img src="${IL_IMG(p)}" alt="Fiche illustrée : sourate ${esc(p.nom)}, versets ${esc(p.versets)}" decoding="async">
       <span class="loupe">🔍 Agrandir</span>
     </button>
-    <div class="il-bloc il-resume"><h3>En bref</h3><p>${esc(p.resume)}</p></div>
-    <div class="il-bloc"><h3>📜 Récit</h3><p>${esc(p.recit)}</p></div>
-    ${p.note ? `<div class="il-bloc"><h3>📌 À retenir aussi</h3><p>${esc(p.note)}</p></div>` : ""}
+    ${p.resume ? `<div class="il-bloc il-resume"><h3>En bref</h3><p>${ilTexte(p.resume)}</p></div>` : ""}
+    <div class="il-bloc"><h3>📜 ${p.resume ? "Récit" : "En bref"}</h3><p>${ilTexte(p.recit)}</p></div>
+    ${(p.notes || []).length ? `<div class="il-bloc"><h3>📌 À retenir aussi</h3>${p.notes.map((nt) => Array.isArray(nt)
+      ? `<ul class="il-liste">${nt.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`
+      : `<p class="il-note">${ilTexte(nt)}</p>`).join("")}</div>` : ""}
     ${v ? `<div class="il-bloc il-verset">
-      <div class="flex items-center justify-between gap-3"><h3>✨ Verset mis en avant</h3>${boutonAudio("il-verset", urlVerset({ numSourate: v.s, numVerset: v.v }), `Écouter le verset ${v.s}:${v.v}`, "small")}</div>
+      <div class="flex items-center justify-between gap-3"><h3>✨ Verset mis en avant</h3>${boutonAudio("il-verset", ilUrlsVerset(v)[0], `Écouter le verset ${v.s}:${ilRefVerset(v)}`, "small")}</div>
       <p class="fr">« ${esc(v.fr)} »</p>
       ${v.ar ? `<p class="ar" lang="ar"><span class="orn">﴿</span> ${esc(v.ar)} <span class="orn">﴾</span></p>` : ""}
-      <p class="ref num">${esc(p.nom)}, verset ${v.v}</p>
-      ${v.trad ? `<p class="trad">Traduction Hamidullah : ${esc(v.trad)}</p>` : ""}
+      <p class="ref num">${esc(v.nom || p.nom)}, verset ${ilRefVerset(v)}</p>
+      ${v.trad ? `<details class="trad"><summary>Traduction du verset (Hamidullah)</summary><p>${esc(v.trad)}</p></details>` : ""}
     </div>` : ""}
     ${p.concepts && p.concepts.length ? `<div class="il-bloc"><h3>🔑 Concepts clés</h3><dl class="il-concepts">${p.concepts.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join("")}</dl></div>` : ""}
-    <div class="il-theme"><span style="font-size:26px">🏷️</span><span><small>Thème principal</small><b>${esc(p.theme)}</b></span></div>
+    ${p.theme ? `<div class="il-theme"><span style="font-size:26px">🏷️</span><span><small>Thème principal</small><b>${esc(p.theme)}</b></span></div>` : ""}
+    ${ilBlocNiveaux(p)}
     <div class="il-actions">
-      <button class="il-btn or" type="button" data-il="quiz">🎯 Quiz${ilEtat.scores[n] != null ? ` · ${ilEtat.scores[n]} %` : ""}</button>
+      <button class="il-btn or" type="button" data-il="quiz" data-niv="${IL_NIVEAUX.find((l) => ilNiveauOuvert(id, l.n) && (ilScore(id, l.n) ?? 0) < IL_REUSSITE)?.n || 3}">🎯 Quiz · niveau ${IL_NIVEAUX.find((l) => ilNiveauOuvert(id, l.n) && (ilScore(id, l.n) ?? 0) < IL_REUSSITE)?.n || 3}</button>
       <button class="il-btn" type="button" data-il="appris" aria-pressed="${appris}">${appris ? "✓ Appris" : "Marquer appris"}</button>
     </div>
   </div>`;
@@ -3437,18 +3495,18 @@ function ilFermer(id) {
 $("#ilFiche").addEventListener("click", (e) => {
   const audio = e.target.closest("[data-audio]");
   const p = ilPassage(ilEtat.ouvert);
-  if (audio && p) { jouer(audio, { url: urlVerset({ numSourate: p.verset.s, numVerset: p.verset.v }), texte: p.verset.ar }); return; }
+  if (audio && p) { jouer(audio, { url: ilUrlsVerset(p.verset), texte: p.verset.ar }); return; }
   const b = e.target.closest("[data-il]");
   if (!b || !p) return;
   const i = IL.indexOf(p);
   const a = b.dataset.il;
   if (a === "fermer") { ilFermer("#ilFiche"); rendreIllustre(); }
-  else if (a === "prec" && i > 0) ilOuvrir(IL[i - 1].n);
-  else if (a === "suiv" && i < IL.length - 1) ilOuvrir(IL[i + 1].n);
+  else if (a === "prec" && i > 0) ilOuvrir(IL[i - 1].id);
+  else if (a === "suiv" && i < IL.length - 1) ilOuvrir(IL[i + 1].id);
   else if (a === "zoom") ilZoom(p);
-  else if (a === "quiz") ilLancerQuiz([p], true);
+  else if (a === "quiz") ilLancerQuizFiche(p, Number(b.dataset.niv) || 1);
   else if (a === "appris") {
-    const ok = ilBasculerAppris(p.n);
+    const ok = ilBasculerAppris(p.id);
     b.setAttribute("aria-pressed", ok);
     b.textContent = ok ? "✓ Appris" : "Marquer appris";
     toast(ok ? "Fiche apprise : elle entre dans votre programme de révision." : "Fiche retirée des passages appris.");
@@ -3467,56 +3525,97 @@ $("#ilZoom").addEventListener("click", (e) => {
   const z = $("#ilZoom");
   if (e.target.closest("[data-z]")) { z.hidden = true; return; }
   if (e.target.tagName === "IMG") {
-    const r = e.target.getBoundingClientRect();
+    const img = e.target;
+    const r = img.getBoundingClientRect();
     const fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
     z.classList.toggle("grand");
-    const img = e.target;
     z.scrollTo({ left: fx * img.offsetWidth - z.clientWidth / 2, top: fy * img.offsetHeight - z.clientHeight / 2 });
   }
 });
 
-/* Quiz : questions tirées du récit, du verset, des concepts et du thème */
-function ilAutres(p, champ, n = 3) {
+/* ---------- Quiz progressifs ----------
+   Niveau 1 (découverte) : thème principal, sens du nom de la sourate. Les mauvaises réponses viennent de juz éloignés.
+   Niveau 2 (compréhension) : retrouver le passage d'un récit ou d'un résumé, le verset mis en avant. Mauvaises réponses proches.
+   Niveau 3 (maîtrise) : concepts clés, détails « à retenir », verset à compléter, référence du verset. Mauvaises réponses très proches. */
+function ilAutres(p, champ, proximite, n = 3) {
   const vus = new Set([champ(p)]);
   const res = [];
-  // d'abord les passages proches (même juz), puis le reste
-  const proches = melanger(IL.filter((x) => x !== p && Math.abs(x.juz - p.juz) <= 2));
-  const loin = melanger(IL.filter((x) => x !== p && Math.abs(x.juz - p.juz) > 2));
-  for (const x of [...proches, ...loin]) {
+  const dist = (x) => Math.abs(x.juz - p.juz);
+  const autres = IL.filter((x) => x !== p);
+  let ordre;
+  if (proximite === "loin") ordre = [...melanger(autres.filter((x) => dist(x) >= 4)), ...melanger(autres.filter((x) => dist(x) < 4))];
+  else if (proximite === "proche") ordre = [...melanger(autres.filter((x) => dist(x) <= 1)), ...melanger(autres.filter((x) => dist(x) > 1 && dist(x) <= 4)), ...melanger(autres.filter((x) => dist(x) > 4))];
+  else ordre = melanger(autres);
+  for (const x of ordre) {
     const val = champ(x);
     if (val && !vus.has(val)) { vus.add(val); res.push(val); }
     if (res.length === n) break;
   }
   return res;
 }
-function ilQuestions(p, pourUn) {
+const IL_MOTS_VIDES = new Set("allah avec alors aussi autre autres avant avez avoir celui celle ceux cette chaque comme dans depuis dont elle elles entre est-ce étaient leur leurs lorsque mais même nous parmi pour quand quelle quelque sera seront sont toute toutes tous vous votre vos était faire fait certes vérité dis-leur jusqu".split(" "));
+function ilTrou(fr) {
+  const mots = [...new Set((fr.match(/[A-Za-zÀ-ÿ'’-]{5,}/g) || []).map((m) => m.replace(/^[a-z]['’]/i, "")))]
+    .filter((m) => m.length >= 5 && !IL_MOTS_VIDES.has(m.toLowerCase()));
+  if (!mots.length) return null;
+  const mot = mots.sort((a, b) => b.length - a.length)[Math.floor(Math.random() * Math.min(3, mots.length))];
+  return { mot, texte: fr.replace(mot, "_____") };
+}
+function ilQuestionsNiveau(p, niv) {
   const qui = `Sourate ${p.nom}, versets ${p.versets} (juz ${p.juz})`;
   const qs = [];
   const q = (type, question, bonne, mauvaises, extra = {}) => {
-    if (mauvaises.length < 2) return;
-    qs.push({ type, p, contexte: extra.contexte ?? qui, question, citation: extra.citation, options: melanger([bonne, ...mauvaises]), bonne });
+    if (!bonne || mauvaises.length < 2) return;
+    qs.push({ type, niv, p, contexte: extra.contexte ?? qui, question, citation: extra.citation, options: melanger([bonne, ...mauvaises]), bonne, aide: extra.aide });
   };
-  q("theme", "Quel est le thème principal de ce passage ?", p.theme, ilAutres(p, (x) => x.theme));
-  if (p.recit && !/^(il n'y a pas|aucune histoire)/i.test(p.recit))
-    q("recit", "Dans quel passage trouve-t-on ce récit ?", ilTitre(p), ilAutres(p, ilTitre), { contexte: "Récit", citation: p.recit });
-  else
-    q("resume", "Quel passage correspond à ce résumé ?", ilTitre(p), ilAutres(p, ilTitre), { contexte: "En bref", citation: p.resume });
-  if (p.verset) q("verset", "Quel verset est mis en avant dans ce passage ?", "« " + p.verset.fr + " »", ilAutres(p, (x) => x.verset && "« " + x.verset.fr + " »"));
-  const cs = melanger(p.concepts || []);
-  if (cs.length) {
-    const [terme, def] = cs[0];
-    q("concept", `Dans ce passage, que désigne le concept « ${terme} » ?`, def, ilAutres(p, (x) => { const c = (x.concepts || []).find(([t]) => t !== terme); return c && c[1]; }));
+  const titreTexte = (x) => x.resume || x.recit;
+  if (niv === 1) {
+    if (p.theme) q("theme", "Quel est le thème principal de ce passage ?", p.theme, ilAutres(p, (x) => x.theme, "loin"));
+    if (p.surnom && norm(p.surnom) !== norm(p.nom)) q("surnom", `Que signifie le nom de la sourate « ${p.nom} » ?`, p.surnom, ilAutres(p, (x) => x.nom !== p.nom && norm(x.surnom) !== norm(x.nom) && x.surnom, "loin"), { contexte: `Juz ${p.juz}` });
+    q("sourate", "De quelle sourate parle ce résumé ?", p.nom, ilAutres(p, (x) => x.nom, "loin"), { contexte: "Résumé", citation: titreTexte(p) });
+    if (p.verset) q("verset-sourate", "Dans quelle sourate se trouve ce verset ?", p.verset.s === p.s ? p.nom : null, ilAutres(p, (x) => x.nom, "loin"), { contexte: "Verset", citation: "« " + p.verset.fr + " »" });
+  } else if (niv === 2) {
+    const histoire = p.recit && !/^(il n'y a pas|aucune histoire)/i.test(p.recit);
+    if (histoire) q("recit", "Dans quel passage trouve-t-on ce récit ?", ilTitre(p), ilAutres(p, ilTitre, "proche"), { contexte: "Récit", citation: p.recit });
+    if (p.resume) q("resume", "Quel passage correspond à ce résumé ?", ilTitre(p), ilAutres(p, ilTitre, "proche"), { contexte: "En bref", citation: p.resume });
+    if (p.verset) q("verset", "Quel verset est mis en avant dans ce passage ?", "« " + p.verset.fr + " »", ilAutres(p, (x) => x.verset && "« " + x.verset.fr + " »", "proche"));
+    if (p.theme && qs.length < 3) q("theme2", "Quel thème correspond le mieux à ce passage ?", p.theme, ilAutres(p, (x) => x.theme, "proche"));
+  } else {
+    melanger(p.concepts || []).slice(0, 2).forEach(([terme, def]) =>
+      q("concept", `Que désigne le concept « ${terme} » dans ce passage ?`, def, ilAutres(p, (x) => { const c = (x.concepts || []).find(([t]) => t !== terme); return c && c[1]; }, "proche")));
+    const notes = (p.notes || []).filter((nt) => typeof nt === "string");
+    if (notes.length) q("note", "Dans quel passage trouve-t-on ce détail ?", ilTitre(p), ilAutres(p, ilTitre, "proche"), { contexte: "À retenir", citation: melanger(notes)[0] });
+    if (p.verset) {
+      const t = ilTrou(p.verset.fr);
+      if (t) q("trou", "Complétez le verset mis en avant :", t.mot, ilAutres(p, (x) => { const u = x.verset && ilTrou(x.verset.fr); return u && u.mot.toLowerCase() !== t.mot.toLowerCase() && u.mot; }, "aleatoire"), { citation: "« " + t.texte + " »" });
+      if (qs.length < 3) q("ref", `Quelle est la référence du verset mis en avant ?`, `${p.verset.nom || p.nom}, ${ilRefVerset(p.verset)}`, ilAutres(p, (x) => x.verset && `${x.verset.nom || x.nom}, ${ilRefVerset(x.verset)}`, "proche"), { citation: "« " + p.verset.fr + " »" });
+    }
+    if (qs.length < 3) q("total", `Combien de versets compte la sourate ${p.nom} ?`, String(p.total), ilAutres(p, (x) => x.nom !== p.nom && Math.abs(x.total - p.total) <= 40 && String(x.total), "aleatoire"), { contexte: `Juz ${p.juz} · « ${p.surnom} »` });
   }
-  return pourUn ? qs : melanger(qs).slice(0, 1);
+  return qs;
 }
 
-function ilLancerQuiz(passages, pourUn) {
-  let qs = pourUn ? ilQuestions(passages[0], true) : melanger(passages).flatMap((p) => ilQuestions(p, false)).slice(0, 10);
-  if (!pourUn && qs.length < 10) qs = melanger(passages.flatMap((p) => ilQuestions(p, true))).slice(0, 10);
-  if (!qs.length) { toast("Pas assez de fiches pour un quiz ici."); return; }
+function ilLancerQuizFiche(p, niv) {
+  if (!ilNiveauOuvert(p.id, niv)) { toast(`Réussissez d'abord le niveau ${niv - 1}.`); return; }
+  const qs = ilQuestionsNiveau(p, niv);
+  if (!qs.length) { toast("Pas de question disponible pour ce niveau."); return; }
+  ilDemarrer({ qs, mode: "fiche", id: p.id, niv });
+}
+// Quiz d'un juz (ou de tout) : 12 questions, 4 de chaque niveau, de la plus simple à la plus difficile
+function ilLancerQuizGlobal(passages) {
+  const qs = [];
+  [1, 2, 3].forEach((niv) => {
+    const pool = melanger(passages).flatMap((p) => melanger(ilQuestionsNiveau(p, niv)).slice(0, 1));
+    qs.push(...pool.slice(0, 4));
+  });
+  if (qs.length < 3) { toast("Pas assez de fiches ici pour un quiz."); return; }
+  ilDemarrer({ qs, mode: "global" });
+}
+function ilDemarrer(z) {
   stopTout();
-  ilEtat.quiz = { qs, i: 0, choix: [], pourUn, passage: pourUn ? passages[0].n : null };
+  ilEtat.quiz = Object.assign({ i: 0, choix: [], serie: 0, meilleureSerie: 0 }, z);
   $("#ilQuiz").hidden = false;
+  $("#ilQuiz").scrollTop = 0;
   document.body.classList.add("il-ouvert");
   ilRendreQuiz();
 }
@@ -3524,20 +3623,30 @@ function ilLancerQuiz(passages, pourUn) {
 function ilRendreQuiz() {
   const z = ilEtat.quiz;
   const el = $("#ilQuiz");
-  const titre = z.pourUn ? `QUIZ · ${ilTitre(ilPassage(z.passage)).toUpperCase()}` : `QUIZ · ${ilEtat.juz ? "JUZ " + ilEtat.juz : "TOUS LES JUZ"}`;
+  const p0 = z.mode === "fiche" ? ilPassage(z.id) : null;
+  const titre = p0 ? `${ilTitre(p0).toUpperCase()} · NIVEAU ${z.niv}` : `QUIZ · ${ilEtat.juz ? "JUZ " + ilEtat.juz : "TOUS LES JUZ"}`;
   const haut = `<div class="il-top"><button class="il-rond" type="button" data-q="fermer" aria-label="Fermer le quiz">✕</button><span class="t">${esc(titre)}</span><span style="width:40px"></span></div>`;
   if (z.i >= z.qs.length) {
     const bons = z.choix.filter((c, k) => c === z.qs[k].bonne).length;
     const pct = Math.round((bons / z.qs.length) * 100);
+    const reussi = pct >= IL_REUSSITE;
     let actions = `<button class="il-btn" type="button" data-q="refaire">↺ Recommencer</button><button class="il-btn" type="button" data-q="fermer">Terminer</button>`;
-    if (z.pourUn) {
-      const n = z.passage;
-      if (pct > (ilEtat.scores[n] ?? -1)) { ilEtat.scores[n] = pct; store.set("vc-il-scores", ilEtat.scores); }
-      if (pct >= 75 && !ilEtat.appris.has(n)) actions = `<button class="il-btn or" type="button" data-q="appris" style="grid-column:1/-1">✓ Marquer la fiche comme apprise</button>` + actions;
+    let message = pct === 100 ? "Parfait, macha'Allah !" : reussi ? "Très bien, presque tout juste !" : pct >= 50 ? "C'est un bon début : relisez la fiche et recommencez." : "Relisez la fiche tranquillement, puis réessayez.";
+    if (z.mode === "fiche") {
+      const s = ilEtat.scores[z.id] = ilEtat.scores[z.id] || {};
+      const premier = reussi && (s[z.niv] ?? 0) < IL_REUSSITE;
+      if (pct > (s[z.niv] ?? -1)) { s[z.niv] = pct; store.set("vc-il-scores", ilEtat.scores); }
+      const suivant = IL_NIVEAUX.find((l) => l.n === z.niv + 1);
+      if (reussi && suivant) {
+        message += premier ? ` Le niveau ${suivant.n} « ${suivant.nom} » est débloqué.` : "";
+        actions = `<button class="il-btn or" type="button" data-q="suivant" style="grid-column:1/-1">${suivant.icone} Passer au niveau ${suivant.n} · ${suivant.nom}</button>` + actions;
+      }
+      if (reussi && z.niv >= 2 && !ilEtat.appris.has(z.id)) actions = `<button class="il-btn or" type="button" data-q="appris" style="grid-column:1/-1">✓ Marquer la fiche comme apprise</button>` + actions;
+      if (!reussi) message += ` Il faut ${IL_REUSSITE} % pour débloquer la suite.`;
     }
     el.innerHTML = haut + `<div class="il-page il-q">
-      <div class="il-score"><p class="il-etoiles" style="font-size:34px">${ilEtoiles(pct)}</p><p class="big num">${bons}/${z.qs.length}</p>
-      <p class="mt-2">${pct === 100 ? "Parfait, macha'Allah !" : pct >= 75 ? "Très bien, presque tout juste !" : pct >= 50 ? "C'est un bon début, relisez la fiche et recommencez." : "Relisez la fiche tranquillement, puis réessayez."}</p></div>
+      <div class="il-score"><p class="il-etoiles" style="font-size:34px">${z.mode === "fiche" ? ilEtoilesTxt(ilEtoilesFiche(z.id)) : ilEtoilesTxt(pct === 100 ? 3 : reussi ? 2 : pct > 0 ? 1 : 0)}</p><p class="big num">${bons}/${z.qs.length}</p>
+      <p class="mt-2">${message}</p>${z.meilleureSerie >= 3 ? `<p class="muted text-sm mt-1">🔥 Meilleure série : ${z.meilleureSerie} bonnes réponses d'affilée</p>` : ""}</div>
       ${z.qs.map((q, k) => z.choix[k] === q.bonne ? "" : `<div class="il-bloc"><p class="muted text-sm">${esc(q.question)} · ${esc(ilTitre(q.p))}</p><p class="il-ok mt-1">✓ ${esc(q.bonne)}</p></div>`).join("")}
       <div class="grid grid-cols-2 gap-3">${actions}</div></div>`;
     el.scrollTop = 0;
@@ -3545,11 +3654,13 @@ function ilRendreQuiz() {
   }
   const q = z.qs[z.i];
   const repondu = z.choix[z.i] !== undefined;
+  const niv = IL_NIVEAUX[q.niv - 1];
   el.innerHTML = haut + `<div class="il-page il-q">
     <div class="compteur">${z.qs.map((x, k) => `<i class="${k < z.i || (k === z.i && repondu) ? (z.choix[k] === x.bonne ? "ok" : "ko") : k === z.i ? "cur" : ""}"></i>`).join("")}</div>
-    <p class="contexte">Question ${z.i + 1} / ${z.qs.length} · ${esc(q.contexte)}</p>
+    <p class="contexte"><span class="il-niv-tag n${q.niv}">${niv.icone} ${niv.nom}</span> Question ${z.i + 1} / ${z.qs.length}${z.serie >= 2 ? ` · 🔥 ${z.serie} d'affilée` : ""}</p>
+    <p class="muted text-sm">${esc(q.contexte)}</p>
     <p class="question">${esc(q.question)}</p>
-    ${q.citation ? `<blockquote>${esc(q.citation)}</blockquote>` : ""}
+    ${q.citation ? `<blockquote>${ilTexte(q.citation)}</blockquote>` : ""}
     <div class="flex flex-col gap-2">${q.options.map((o, k) => {
       const cls = repondu ? (o === q.bonne ? "bon" : o === z.choix[z.i] ? "faux" : "") : "";
       return `<button class="il-opt ${cls}" type="button" data-opt="${k}" ${repondu ? "disabled" : ""}><span class="l">${k + 1}</span><span>${esc(o)}</span></button>`;
@@ -3563,23 +3674,27 @@ $("#ilQuiz").addEventListener("click", (e) => {
   if (!z) return;
   const opt = e.target.closest("[data-opt]");
   if (opt && z.choix[z.i] === undefined) {
-    z.choix[z.i] = z.qs[z.i].options[Number(opt.dataset.opt)];
-    if (navigator.vibrate) navigator.vibrate(z.choix[z.i] === z.qs[z.i].bonne ? 15 : [30, 40, 30]);
+    const bon = (z.choix[z.i] = z.qs[z.i].options[Number(opt.dataset.opt)]) === z.qs[z.i].bonne;
+    z.serie = bon ? z.serie + 1 : 0;
+    z.meilleureSerie = Math.max(z.meilleureSerie, z.serie);
+    if (navigator.vibrate) navigator.vibrate(bon ? 15 : [30, 40, 30]);
     ilRendreQuiz();
     return;
   }
   const b = e.target.closest("[data-q]");
   if (!b) return;
   const a = b.dataset.q;
-  if (a === "suite") { z.i++; ilRendreQuiz(); }
-  else if (a === "refaire") ilLancerQuiz(z.pourUn ? [ilPassage(z.passage)] : ilSelectionQuiz(), z.pourUn);
-  else if (a === "appris") { ilBasculerAppris(z.passage, true); toast("Fiche apprise : elle entre dans votre programme de révision."); ilFermer("#ilQuiz"); if (!$("#ilFiche").hidden) ilOuvrir(z.passage); else rendreIllustre(); }
-  else if (a === "fermer") { ilFermer("#ilQuiz"); if (!$("#ilFiche").hidden) ilOuvrir(ilEtat.ouvert); else rendreIllustre(); }
+  const reouvrir = () => { if (!$("#ilFiche").hidden) ilOuvrir(ilEtat.ouvert); else rendreIllustre(); };
+  if (a === "suite") { z.i++; ilRendreQuiz(); $("#ilQuiz").scrollTop = 0; }
+  else if (a === "refaire") z.mode === "fiche" ? ilLancerQuizFiche(ilPassage(z.id), z.niv) : ilLancerQuizGlobal(ilSelectionQuiz());
+  else if (a === "suivant") ilLancerQuizFiche(ilPassage(z.id), z.niv + 1);
+  else if (a === "appris") { ilBasculerAppris(z.id, true); toast("Fiche apprise : elle entre dans votre programme de révision."); b.remove(); }
+  else if (a === "fermer") { ilFermer("#ilQuiz"); reouvrir(); }
 });
 document.addEventListener("keydown", (e) => {
   if (!$("#ilZoom").hidden && e.key === "Escape") { $("#ilZoom").hidden = true; return; }
   if (!$("#ilQuiz").hidden) {
-    if (e.key === "Escape") { ilFermer("#ilQuiz"); return; }
+    if (e.key === "Escape") { $('#ilQuiz [data-q="fermer"]')?.click(); return; }
     const n = Number(e.key);
     const btn = n ? $(`#ilQuiz [data-opt="${n - 1}"]`) : (e.key === "Enter" ? $('#ilQuiz [data-q="suite"]') : null);
     if (btn && !btn.disabled) btn.click();
@@ -3592,8 +3707,8 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-const ilSelectionQuiz = () => { const l = ilFiltrer(); return l.length >= 2 ? l : IL.filter((p) => !ilEtat.juz || p.juz === ilEtat.juz); };
-$("#ilQuizBtn").addEventListener("click", () => ilLancerQuiz(ilSelectionQuiz(), false));
+const ilSelectionQuiz = () => { const l = ilFiltrer(); return l.length >= 4 ? l : IL.filter((p) => !ilEtat.juz || p.juz === ilEtat.juz); };
+$("#ilQuizBtn").addEventListener("click", () => ilLancerQuizGlobal(ilSelectionQuiz()));
 $("#ilListe").addEventListener("click", (e) => { const c = e.target.closest("[data-p]"); if (c) ilOuvrir(Number(c.dataset.p)); });
 $("#ilJuz").addEventListener("click", (e) => {
   const b = e.target.closest("[data-juz]");
@@ -3601,7 +3716,7 @@ $("#ilJuz").addEventListener("click", (e) => {
   ilEtat.juz = Number(b.dataset.juz);
   store.set("vc-il-juz", ilEtat.juz);
   rendreIllustre();
-  window.scrollTo({ top: 0 });
+  $("#ilListe").scrollIntoView({ block: "start" });
 });
 $("#ilSearch").addEventListener("input", (e) => { ilEtat.recherche = e.target.value; rendreIllustre(); });
 document.querySelectorAll("[data-ilfiltre]").forEach((b) => b.addEventListener("click", () => {
@@ -3621,7 +3736,6 @@ document.querySelectorAll("[data-ilfiltre]").forEach((b) => b.addEventListener("
   });
 })();
 if (!IL.length) $("#ilListe").innerHTML = `<p class="muted text-center py-16">Les fiches n'ont pas pu être chargées.</p>`;
-
 
 /* ---------- Onglets ---------- */
 function afficherVue(vue) {
