@@ -2042,6 +2042,13 @@ const INVOCATIONS = [
     francais: "Fais disparaître le mal, Seigneur des hommes. Guéris, Tu es Celui qui guérit. Il n'y a de guérison que la Tienne, une guérison qui ne laisse aucune maladie.",
     source: "Sahîh Al-Bukhârî 5743",
     note: "Le Prophète ﷺ la disait en passant la main droite sur le malade." },
+  { id: "ruqyah", theme: "Maladie et épreuve", titre: "La ruqyah pour la guérison et la protection",
+    arabe: "بِسْمِ اللهِ أَرْقِيكَ، مِنْ كُلِّ شَيْءٍ يُؤْذِيكَ، وَمِنْ شَرِّ كُلِّ نَفْسٍ أَوْ عَيْنِ حَاسِدٍ، اللهُ يَشْفِيكَ، بِسْمِ اللهِ أَرْقِيكَ",
+    phonetique: "Bismillâhi arqîka min kulli shay'in yu'dhîka, min sharri kulli nafsin aw 'ayni hâsid, Allâhu yashfîka, bismillâhi arqîka.",
+    francais: "Au nom d'Allah, je te protège par la ruqyah contre toute chose qui te nuit, contre le mal de toute âme ou de l'œil d'un envieux ; qu'Allah te guérisse, au nom d'Allah je te protège.",
+    source: "Sahîh Muslim 2186",
+    audio: "audio/invocations/ruqyah-guerison.m4a",
+    note: "Moment : pour soi-même ou pour un proche malade, en posant la main sur la zone douloureuse. Pourquoi : la ruqyah est une protection et une demande de guérison adressée à Allah, pour se prémunir du mal et de l'effet du mauvais œil." },
   { id: "rabbana", theme: "Ce monde et l'au-delà", titre: "Demander le bien dans ce monde et dans l'au-delà",
     arabe: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
     phonetique: "Rabbanâ âtinâ fî-d-dunyâ hasanatan wa fî-l-âkhirati hasanatan wa qinâ 'adhâba-n-nâr.",
@@ -2129,7 +2136,7 @@ const INVOCATIONS = [
     francais: "Ô Allah, en ce vendredi béni, pardonne nos péchés, couvre nos défauts, purifie nos cœurs, élargis nos poitrines. Ô Allah, accorde-nous une subsistance licite, bonne et bénie, guéris nos malades et fais miséricorde à nos défunts.",
     source: "Invocation générale pour le vendredi · aucune source de hadith indiquée",
     note: "Moment : le vendredi, en particulier pendant la journée et la prière du Jumu'a. Pourquoi : elle rassemble des demandes générales (pardon, pureté du cœur, subsistance licite, guérison, miséricorde pour les défunts). Cette formule circule sans référence authentique précise : elle n'est donc pas rattachée à un hadith vérifié. Audio extrait d'un reel du compte pathofhidayah.official, non vérifié par ailleurs.",
-    audioFichier: "audio/invocations/vendredi.aac" },
+    audio: "audio/invocations/vendredi.aac" },
   { id: "subhan-100", theme: "Pardon des péchés", titre: "Cent louanges par jour", repetition: "100 fois par jour",
     arabe: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
     phonetique: "Subhâna-llâhi wa bihamdih.",
@@ -2690,8 +2697,11 @@ const RECUEILS = { "Sahîh Al-Bukhârî": "bukhari", "Sahîh Muslim": "muslim", 
 const sourceDua = (texte) => esc(texte).replace(new RegExp(`(${Object.keys(RECUEILS).join("|")}) (\\d+)`, "g"), (_, nom, num) =>
   `<a class="underline" href="https://sunnah.com/${RECUEILS[nom]}:${num}" target="_blank" rel="noopener">${nom} ${num}</a>`);
 
+/* Audio d'une invocation : récitation du Coran (coran) ou fichier propre (audio). */
+const audioDua = (d) => d.coran ? urlsDua(d) : d.audio ? [d.audio] : null;
+
 function carteDua(d) {
-  const urls = d.coran ? urlsDua(d) : null;
+  const urls = audioDua(d);
   return `
   <article class="card dua rounded-2xl p-5 flex flex-col gap-4 min-w-0" data-dua="${d.id}">
     <div class="flex items-start justify-between gap-3">
@@ -2699,7 +2709,7 @@ function carteDua(d) {
         <p class="theme-tag">${esc(d.theme)}</p>
         <h2 class="dua-titre mt-1">${esc(d.titre)}</h2>
       </div>
-      ${d.audioFichier ? boutonAudio("dua", d.audioFichier, "Écouter l'invocation") : urls ? boutonAudio("dua", urls[0], "Écouter la récitation " + d.coran.sourate + ":" + d.coran.versets.join("-")) : d.arabe ?boutonAudio("dua", null, "Écouter le texte arabe (voix de synthèse)") : ""}
+      ${urls ? boutonAudio("dua", urls[0], d.coran ? "Écouter la récitation " + d.coran.sourate + ":" + d.coran.versets.join("-") : "Écouter la récitation : " + d.titre) : d.arabe ? boutonAudio("dua", null, "Écouter le texte arabe (voix de synthèse)") : ""}
     </div>
     ${d.repetition ? `<p><span class="rep rounded-full px-3 py-1">${esc(d.repetition)}</span></p>` : ""}
     ${d.arabe ? `<p class="dua-ar" lang="ar">${d.coran ? `<span class="orn">﴿</span> ${esc(d.arabe)} <span class="orn">﴾</span>` : esc(d.arabe)}</p>` : ""}
@@ -2737,7 +2747,7 @@ $("#gridDuas").addEventListener("click", (e) => {
   const btn = e.target.closest("[data-audio]");
   if (!btn) return;
   const d = INVOCATIONS.find((x) => x.id === btn.closest("[data-dua]").dataset.dua);
-  jouer(btn, { url: d.audioFichier || (d.coran ? urlsDua(d) : null), texte: d.arabe });
+  jouer(btn, { url: audioDua(d), texte: d.arabe });
 });
 
 /* ---------- Savoir ---------- */
