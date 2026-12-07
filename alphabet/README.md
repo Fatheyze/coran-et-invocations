@@ -58,3 +58,12 @@ App web (PWA) distincte de l'app Coran : alphabet, prononciation et lecture en 1
   Trois jeux à étoiles : que veut dire la phrase, le sens d'un mot, remets la phrase en ordre.
   Au clavier : Espace = mot suivant, R = écouter la phrase ; dans les jeux 1 à 4, R, Retour arrière, Échap.
 - La progression (`phrDone`, étoiles sous `phrases`) est dans le même `Store` que le reste.
+
+## Fiches de traduction (`#/traduction`)
+
+- `traduction-data.js` : 78 fiches d'après la 1re partie « Des mots » du manuel de traduction (« il y a », « avoir l'air », « dès que »…),
+  rangées en 7 thèmes. Le format est expliqué en tête du fichier : règle simple, phrase d'exemple (français, arabe voyellé, phonétique),
+  mot à mot, construction, autres emplois. `verif: true` marque une tournure à vérifier.
+- `traduction.js` et `traduction.css` : liste par thème et écran d'une fiche (bleu nuit et doré). Rien à taper :
+  boutons d'écoute sur la phrase, chaque mot et chaque autre emploi, « J'ai compris » pour marquer la fiche apprise.
+- La progression (`tradDone`) est dans le même `Store` que le reste.
