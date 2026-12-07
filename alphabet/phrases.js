@@ -112,6 +112,7 @@ const Phrases = (() => {
           const n = PHRASES.indexOf(p) + 1, ok = isDone(p);
           return h('button', { class: 'ph-item' + (ok ? ' done' : ''), style: { '--c': g.color }, onclick: () => go('#/phrases/' + p.id) },
             h('span', { class: 'ph-item-n' }, ok ? '✓' : n),
+            p.illu ? h('span', { class: 'ph-item-illu', 'aria-hidden': 'true' }, p.illu) : null,
             h('span', { class: 'ph-item-txt' },
               h('span', { class: 'ar', dir: 'rtl', lang: 'ar' }, p.ar),
               h('small', null, ok ? frText(p) : p.mots.length + ' mots à découvrir'),
@@ -153,6 +154,7 @@ const Phrases = (() => {
     const p = S.p;
     const box = $('#ph-sentence'); if (!box) return;
     box.innerHTML = '';
+    if (p.illu) put(box, h('div', { class: 'ph-illu', 'aria-hidden': 'true' }, p.illu));
     put(box, h('div', { class: 'ph-words', dir: 'rtl' }, p.mots.map((w, k) => {
       const s = S.rev[k];
       const shown = s === 2 ? { fr: w.fr, kind: w.k } : s === 1 ? { fr: w.mot[1], kind: 'v' } : null;
@@ -273,6 +275,7 @@ const Phrases = (() => {
     return [
       h('div', { class: 'ph-done-pill' }, h('span', null, 'Phrase comprise')),
       h('section', { class: 'card ph-done' },
+        p.illu ? h('div', { class: 'ph-illu big', 'aria-hidden': 'true' }, p.illu) : null,
         h('p', { class: 'ph-done-fr' }, frParts(p, true)),
         p.astuce ? h('p', { class: 'ph-note' }, '💡 ', p.astuce) : null),
       h('div', { class: 'ph-done-actions' },
