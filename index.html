@@ -188,6 +188,30 @@
   .ar-inline { font-family: var(--font-ar); font-size: 1.15em; }
   .pending { border: 1px dashed var(--line); color: var(--muted); }
   .theme-tag { color: var(--muted); font-size: 12px; }
+  /* Fiches racines : une couleur par thème (--c) */
+  .rc { --ct: var(--sig); }
+  :root[data-theme="dark"] .rc { --ct: var(--gold); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .rc { --ct: var(--gold); } }
+  .rc { position: relative; overflow: hidden; border-top: 3px solid var(--c); }
+  .rc-tete { padding: 16px 20px 12px; border-bottom: 1px solid var(--line); }
+  .rc-lettres { display: flex; gap: 8px; direction: rtl; }
+  .rc-lettres span { font-family: var(--font-ar); font-size: 26px; line-height: 1; width: 44px; height: 44px; display: grid; place-items: center;
+    border-radius: 12px; background: var(--band); color: var(--band-gold); border: 1px solid color-mix(in srgb, var(--band-gold) 45%, transparent); padding-bottom: 6px; }
+  .rc-sens { font-family: var(--font-display); font-size: 20px; color: var(--ink); }
+  .rc-tr { font-weight: 700; color: var(--ct); letter-spacing: .04em; }
+  .rc-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+    color: var(--gold); background: var(--gold-soft); }
+  .rc-pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+  .rc-mots { padding: 4px 8px 10px; display: grid; }
+  .rc-mot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; transition: background .15s; }
+  .rc-mot + .rc-mot { border-top: 1px solid var(--line); border-radius: 0; }
+  .rc-mot:hover { background: color-mix(in srgb, var(--c) 6%, transparent); }
+  .rc-mot .ar { font-family: var(--font-ar); font-size: 28px; line-height: 1.5; color: var(--ink); }
+  .rc-mot .ar b { color: var(--gold); font-weight: 700; }
+  .rc-mot .ph { font-weight: 700; color: var(--ct); font-size: 14px; }
+
+  .rc-doute { font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 999px; color: var(--hl); background: color-mix(in srgb, var(--hl) 12%, transparent); }
+
   .play {
     width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center;
     background: var(--gold); color: var(--band); transition: transform .15s, background .15s;
@@ -477,12 +501,11 @@
   <div class="flex flex-wrap gap-2 mb-2">
     <label for="searchRacines" class="sr-only">Rechercher une racine ou un mot</label>
     <input id="searchRacines" type="search" autocomplete="off" class="field min-w-0 flex-1 rounded-xl px-4 py-2.5" placeholder="Rechercher : arabe, phonétique ou français (ex. كتب, kitâb, écrire)">
-    <label for="themeRacines" class="sr-only">Thème</label>
-    <select id="themeRacines" class="field rounded-xl px-3 py-2 text-sm min-w-0"><option value="">Tous les thèmes</option></select>
   </div>
+  <div id="themeRacines" class="flex flex-wrap gap-2 mb-3" role="group" aria-label="Filtrer par thème"></div>
   <p id="compteRacines" class="muted text-sm mb-6 num"></p>
   <p id="videRacines" class="muted text-center py-16" hidden>Aucune racine ne correspond à votre recherche.</p>
-  <div id="gridRacines" class="grid gap-6 lg:grid-cols-2"></div>
+  <div id="gridRacines" class="grid gap-6 lg:grid-cols-2 items-start"></div>
   <p class="muted text-xs mt-8 max-w-3xl">Racines et dérivés repris des rubriques « Lexique » du <i>Manuel de traduction</i> (M. Guidère, Ellipses). Le texte source étant mal numérisé, la vocalisation a été reconstituée ; les mots marqués « à vérifier » sont les moins sûrs. Audio : prononciation de l'arabe par la synthèse vocale de votre navigateur.</p>
 </main>
 </div>
@@ -4487,19 +4510,37 @@ const RACINES = [
   ]},
 ];
 
+const couleurTheme = () => "var(--gold)"; /* une seule couleur, celle du site (doré) */
+
+/* Met en couleur les lettres de la racine dans le mot (dans l'ordre, les lettres faibles absentes sont sautées). */
+const memeLettre = (a, b) => a === b || ("أإآءؤئا".includes(a) && "أإآءؤئ".includes(b));
+function surlignerRacine(mot, racine) {
+  const groupes = mot.match(/[ء-يٱ][ً-ٰٟ]*|[^]/g) || [];
+  const marques = new Set();
+  let j = 0;
+  for (const l of racine.split(" ")) {
+    const k = groupes.findIndex((g, i) => i >= j && memeLettre(g[0], l));
+    if (k >= 0) { marques.add(k); j = k + 1; }
+  }
+  return groupes.map((g, i) => (marques.has(i) ? `<b>${esc(g)}</b>` : esc(g))).join("");
+}
+
 function carteRacine(r) {
   return `
-  <article class="card rounded-2xl p-5 flex flex-col gap-3 min-w-0" data-racine="${esc(r.translit)}">
-    <div class="flex items-baseline justify-between gap-3 flex-wrap">
-      <h2 class="dua-titre ar" lang="ar">${esc(r.racine)}</h2>
-      <span class="ph">${esc(r.translit)} · ${esc(r.sens)}</span>
-    </div>
-    <p class="muted text-xs">${esc(r.theme)}</p>
-    <ul class="flex flex-col gap-2">${r.mots.map((m, i) => `
-      <li class="flex items-center justify-between gap-3" data-mot="${i}">
+  <article class="card rc rounded-3xl flex flex-col min-w-0" style="--c:${couleurTheme(r.theme)}" data-racine="${esc(r.translit)}">
+    <header class="rc-tete flex items-center justify-between gap-4 flex-wrap">
+      <div class="min-w-0 flex flex-col gap-1">
+        <span class="rc-pill">${esc(r.theme)}</span>
+        <p class="rc-sens">${esc(r.sens)}</p>
+        <p class="rc-tr text-sm">${esc(r.translit)} · ${r.mots.length} mots</p>
+      </div>
+      <h2 class="rc-lettres" lang="ar" aria-label="${esc("Racine " + r.racine)}">${r.racine.split(" ").map((l) => `<span>${esc(l)}</span>`).join("")}</h2>
+    </header>
+    <ul class="rc-mots">${r.mots.map((m, i) => `
+      <li class="rc-mot" data-mot="${i}">
         <div class="min-w-0">
-          <p class="fiche-nom"><span class="ar" lang="ar">${esc(m.arabe)}</span><span class="ph">${esc(m.phonetique)}</span></p>
-          <p>${esc(m.sens)}${m.doute ? ' <span class="muted text-xs" title="Mot reconstitué depuis un texte mal numérisé">· à vérifier</span>' : ""}</p>
+          <p class="flex flex-wrap items-baseline gap-x-3"><span class="ar" lang="ar">${surlignerRacine(m.arabe, r.racine)}</span><span class="ph">${esc(m.phonetique)}</span></p>
+          <p class="text-sm">${esc(m.sens)}${m.doute ? ' <span class="rc-doute" title="Mot reconstitué depuis un texte mal numérisé">à vérifier</span>' : ""}</p>
         </div>
         <button class="play small" type="button" data-audio="racine" aria-label="${esc("Écouter " + m.phonetique)}">${ICON_PLAY}</button>
       </li>`).join("")}
@@ -4507,24 +4548,32 @@ function carteRacine(r) {
   </article>`;
 }
 
-const sansVoyelles = (t) => String(t).normalize("NFD").replace(/[\u064B-\u065F\u0670\u0300-\u036f]/g, "").replace(/[أإآ]/g, "ا").toLowerCase();
+const sansVoyelles = (t) => String(t).normalize("NFD").replace(/[ً-ٰٟ̀-ͯ]/g, "").replace(/[أإآ]/g, "ا").toLowerCase();
 const indexRacines = RACINES.map((r) => sansVoyelles([r.racine.replace(/ /g, ""), r.racine, r.translit, r.sens,
   ...r.mots.flatMap((m) => [m.arabe, m.phonetique, m.sens])].join(" ")));
+let themeRacine = "";
 
 function rendreRacines() {
-  const sel = $("#themeRacines");
-  if (sel.options.length === 1) {
-    [...new Set(RACINES.map((r) => r.theme))].forEach((t) => sel.add(new Option(t, t)));
+  const zone = $("#themeRacines");
+  if (!zone.children.length) {
+    zone.innerHTML = ["", ...new Set(RACINES.map((r) => r.theme))].map((t) =>
+      `<button class="chip rounded-full px-3 py-1.5 text-sm" type="button" data-theme-racine="${esc(t)}" aria-pressed="${t === themeRacine}">${esc(t || "Tous les thèmes")}</button>`).join("");
   }
+  zone.querySelectorAll("[data-theme-racine]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themeRacine === themeRacine)));
   const q = sansVoyelles($("#searchRacines").value.trim());
-  const liste = RACINES.filter((r, i) => (!sel.value || r.theme === sel.value) && (!q || indexRacines[i].includes(q)));
+  const liste = RACINES.filter((r, i) => (!themeRacine || r.theme === themeRacine) && (!q || indexRacines[i].includes(q)));
   const nbMots = liste.reduce((n, r) => n + r.mots.length, 0);
   $("#compteRacines").textContent = `${liste.length} racine${liste.length > 1 ? "s" : ""} · ${nbMots} mots`;
   $("#videRacines").hidden = liste.length > 0;
   $("#gridRacines").innerHTML = liste.map(carteRacine).join("");
 }
+$("#themeRacines").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-theme-racine]");
+  if (!b) return;
+  themeRacine = b.dataset.themeRacine;
+  rendreRacines();
+});
 $("#searchRacines").addEventListener("input", rendreRacines);
-$("#themeRacines").addEventListener("change", rendreRacines);
 
 $("#gridRacines").addEventListener("click", (e) => {
   const btn = e.target.closest("[data-audio]");
