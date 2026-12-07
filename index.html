@@ -408,6 +408,7 @@
     <button class="tab rounded-2xl px-2 py-2" type="button" role="tab" data-vue="duas" aria-selected="false"><span class="ic" aria-hidden="true">🤲</span>Invocations</button>
     <button class="tab rounded-2xl px-2 py-2" type="button" role="tab" data-vue="savoir" aria-selected="false"><span class="ic" aria-hidden="true">💡</span>Savoir</button>
     <button class="tab rounded-2xl px-2 py-2" type="button" role="tab" data-vue="pensees" aria-selected="false"><span class="ic" aria-hidden="true">✨</span>Pensée du jour</button>
+    <button class="tab rounded-2xl px-2 py-2" type="button" role="tab" data-vue="ramadan" aria-selected="false"><span class="ic" aria-hidden="true">🌙</span>Ramadan</button>
     <button class="tab rounded-2xl px-2 py-2" type="button" role="tab" data-vue="noms" aria-selected="false"><span class="ic" aria-hidden="true">📿</span>99 Noms</button>
     <button class="tab rounded-2xl px-2 py-2" type="button" role="tab" data-vue="omra" aria-selected="false"><span class="ic" aria-hidden="true">🕋</span>Omra</button>
     <button class="tab rounded-2xl px-2 py-2" type="button" role="tab" data-vue="recherche" aria-selected="false"><span class="ic" aria-hidden="true">🔎</span>Recherche</button>
@@ -529,6 +530,27 @@
   <input id="searchPensees" type="search" autocomplete="off" class="field w-full rounded-xl px-4 py-2.5 mb-4" placeholder="Rechercher un mot (ex. conséquences, épreuve)">
   <ol id="listePensees" class="grid gap-3"></ol>
   <p id="emptyPensees" class="muted text-center py-8" hidden>Aucune pensée ne correspond à votre recherche.</p>
+</main>
+</div>
+
+<div id="vueRamadan" hidden>
+<main class="gutter mx-auto max-w-3xl" style="padding-block: 24px 48px;">
+  <p class="muted mb-6">Récits, pensées et invocations inspirés de la vie des pieux prédécesseurs pendant Ramadan.</p>
+  <section id="ramadanPensee" class="card rounded-2xl p-5 mb-8" aria-label="Pensée du jour Ramadan">
+    <p class="text-xs muted mb-2">Pensée du jour · Ramadan</p>
+    <p data-texte class="text-lg leading-relaxed"></p>
+    <div class="flex justify-between items-center gap-3 mt-4">
+      <span data-source class="muted text-sm"></span>
+      <button data-autre type="button" class="chip rounded-full px-3 py-1.5 text-sm">Autre pensée</button>
+    </div>
+  </section>
+  <h2 class="dua-titre mb-3">Récits des pieux prédécesseurs</h2>
+  <div id="themesRamadan" class="flex flex-wrap gap-2 mb-4" role="group" aria-label="Thèmes des récits"></div>
+  <div id="gridRamadan" class="grid gap-4 mb-2"></div>
+  <p id="emptyRamadan" class="muted text-center py-8" hidden>Aucun récit dans ce thème.</p>
+  <h2 class="dua-titre mt-10 mb-3">Invocations</h2>
+  <div id="gridRamadanDuas" class="grid gap-4"></div>
+  <p class="muted text-xs mt-8 max-w-3xl">Source : Sa'îd Ibn 'Alî Al-Qahtany, « La situation des pieux prédécesseurs pendant Ramadan » (livret Almadrassa). Les textes sont des extraits résumés. Les liens renvoient à quran.com. Le bouton ▶ lit le texte avec la synthèse vocale du navigateur.</p>
 </main>
 </div>
 
@@ -3955,6 +3977,7 @@ function afficherVue(vue) {
   $("#vueDuas").hidden = vue !== "duas";
   $("#vueSavoir").hidden = vue !== "savoir";
   $("#vuePensees").hidden = vue !== "pensees";
+  $("#vueRamadan").hidden = vue !== "ramadan";
   $("#vueOmra").hidden = vue !== "omra";
   $("#vueRecherche").hidden = vue !== "recherche";
   $("#vueRevision").hidden = vue !== "revision";
@@ -4280,10 +4303,11 @@ function initMemo() {
 }
 initMemo();
 
-const VUES = ["mots", "duas", "savoir", "pensees", "omra", "recherche", "revision", "noms", "memo", "illustre"];
+const VUES = ["mots", "duas", "savoir", "pensees", "ramadan", "omra", "recherche", "revision", "noms", "memo", "illustre"];
 afficherVue(location.hash === "#invocations" ? "duas" : location.hash === "#savoir" ? "savoir" : location.hash === "#illustre" ? "illustre" : VUES.includes(store.get("vc-vue", "mots")) ? store.get("vc-vue", "mots") : "mots");
 </script>
 
+<script src="ramadan/ramadan.js"></script>
 <script src="pensees/pensees.js"></script>
 <script>
 /* Pensée du jour : une citation par jour, « Autre pensée » parcourt la liste, la recherche filtre les pensées. */
