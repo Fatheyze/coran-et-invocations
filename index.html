@@ -189,29 +189,28 @@
   .pending { border: 1px dashed var(--line); color: var(--muted); }
   .theme-tag { color: var(--muted); font-size: 12px; }
   /* Fiches racines : une couleur par thème (--c) */
-  .rc, .rc-chip { --ct: var(--c); }
-  :root[data-theme="dark"] .rc, :root[data-theme="dark"] .rc-chip { --ct: color-mix(in srgb, var(--c) 55%, #fff); }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .rc, :root:not([data-theme="light"]) .rc-chip { --ct: color-mix(in srgb, var(--c) 55%, #fff); } }
+  .rc { --ct: var(--sig); }
+  :root[data-theme="dark"] .rc { --ct: var(--gold); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .rc { --ct: var(--gold); } }
   .rc { position: relative; overflow: hidden; border-top: 3px solid var(--c); }
   .rc-tete { padding: 16px 20px 12px; border-bottom: 1px solid var(--line); }
   .rc-lettres { display: flex; gap: 8px; direction: rtl; }
   .rc-lettres span { font-family: var(--font-ar); font-size: 26px; line-height: 1; width: 44px; height: 44px; display: grid; place-items: center;
-    border-radius: 12px; background: color-mix(in srgb, var(--c) 10%, transparent); color: var(--ct); border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); padding-bottom: 6px; }
+    border-radius: 12px; background: var(--band); color: var(--band-gold); border: 1px solid color-mix(in srgb, var(--band-gold) 45%, transparent); padding-bottom: 6px; }
   .rc-sens { font-family: var(--font-display); font-size: 20px; color: var(--ink); }
   .rc-tr { font-weight: 700; color: var(--ct); letter-spacing: .04em; }
   .rc-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px;
-    color: var(--ct); background: color-mix(in srgb, var(--c) 14%, transparent); }
+    color: var(--gold); background: var(--gold-soft); }
   .rc-pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
   .rc-mots { padding: 4px 8px 10px; display: grid; }
   .rc-mot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; transition: background .15s; }
   .rc-mot + .rc-mot { border-top: 1px solid var(--line); border-radius: 0; }
   .rc-mot:hover { background: color-mix(in srgb, var(--c) 6%, transparent); }
   .rc-mot .ar { font-family: var(--font-ar); font-size: 28px; line-height: 1.5; color: var(--ink); }
-  .rc-mot .ar b { color: var(--ct); font-weight: 700; }
+  .rc-mot .ar b { color: var(--gold); font-weight: 700; }
   .rc-mot .ph { font-weight: 700; color: var(--ct); font-size: 14px; }
 
   .rc-doute { font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 999px; color: var(--hl); background: color-mix(in srgb, var(--hl) 12%, transparent); }
-  .rc-chip::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--c); margin-inline-end: 6px; }
 
   .play {
     width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center;
@@ -4511,13 +4510,7 @@ const RACINES = [
   ]},
 ];
 
-/* Couleur de chaque thème (fiches et filtres). */
-const COULEURS_THEMES = {
-  "Écriture et savoir": "#0b7285", "Lecture et Coran": "#1864ab", "Foi et adoration": "#6741d9", "Miséricorde et paix": "#0ca678",
-  "Pouvoir et société": "#364fc7", "Parole et savoir": "#0b7285", "Droit, morale et religion": "#6741d9",
-  "Action et mouvement": "#e8590c", "Vie et sentiments": "#c2255c", "Travail et économie": "#a67c00", "Nature, temps et espace": "#2b8a3e",
-};
-const couleurTheme = (t) => COULEURS_THEMES[t] || "#9a7019";
+const couleurTheme = () => "var(--gold)"; /* une seule couleur, celle du site (doré) */
 
 /* Met en couleur les lettres de la racine dans le mot (dans l'ordre, les lettres faibles absentes sont sautées). */
 const memeLettre = (a, b) => a === b || ("أإآءؤئا".includes(a) && "أإآءؤئ".includes(b));
@@ -4564,7 +4557,7 @@ function rendreRacines() {
   const zone = $("#themeRacines");
   if (!zone.children.length) {
     zone.innerHTML = ["", ...new Set(RACINES.map((r) => r.theme))].map((t) =>
-      `<button class="chip${t ? " rc-chip" : ""} rounded-full px-3 py-1.5 text-sm" type="button" data-theme-racine="${esc(t)}" aria-pressed="${t === themeRacine}"${t ? ` style="--c:${couleurTheme(t)}"` : ""}>${esc(t || "Tous les thèmes")}</button>`).join("");
+      `<button class="chip rounded-full px-3 py-1.5 text-sm" type="button" data-theme-racine="${esc(t)}" aria-pressed="${t === themeRacine}">${esc(t || "Tous les thèmes")}</button>`).join("");
   }
   zone.querySelectorAll("[data-theme-racine]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themeRacine === themeRacine)));
   const q = sansVoyelles($("#searchRacines").value.trim());
