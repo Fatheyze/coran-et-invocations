@@ -52,7 +52,7 @@ App web (PWA) distincte de l'app Coran : alphabet, prononciation et lecture en 1
 ## Une phrase en arabe (`#/phrases`)
 
 - `phrases-data.js` : les phrases (74, en 5 groupes, du plus simple jusqu'aux versets du Coran). Le format est expliqué en tête du fichier :
-  chaque mot est rangé en vocabulaire, grammaire ou conjugaison, avec sa carte, sa règle (« petit » → « petite ») et la leçon liée.
+  chaque phrase a son illustration (`illu`, quelques emoji) ; chaque mot est rangé en vocabulaire, grammaire ou conjugaison, avec sa carte, sa règle (« petit » → « petite ») et la leçon liée.
 - `phrases.js` et `phrases.css` : on touche chaque mot pour le découvrir (« ? » → sens + étiquette de couleur),
   le compteur « mots compris » avance, puis « Phrase comprise » montre la traduction en couleurs.
   Trois jeux à étoiles : que veut dire la phrase, le sens d'un mot, remets la phrase en ordre.
