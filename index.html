@@ -487,6 +487,15 @@
 <div id="vueSavoir" hidden>
 <main class="gutter mx-auto max-w-6xl" style="padding-block: 24px 48px;">
   <p class="muted max-w-3xl mb-6">Des fiches pour mieux connaître sa religion, avec les noms en arabe, leur phonétique et la preuve dans le Coran ou la Sunna.</p>
+  <section id="penseeCarteSavoir" class="card rounded-2xl p-5 mb-6 max-w-3xl" aria-label="Pensée du jour">
+    <p class="text-xs muted mb-2">Pensée du jour</p>
+    <p data-texte class="text-lg leading-relaxed"></p>
+    <p data-explication class="muted mt-2 text-sm leading-relaxed"></p>
+    <div class="flex justify-between items-center gap-3 mt-4">
+      <span data-source class="muted text-sm"></span>
+      <button data-autre type="button" class="chip rounded-full px-3 py-1.5 text-sm">Autre pensée</button>
+    </div>
+  </section>
   <div id="gridSavoir" class="grid gap-6"></div>
 </main>
 </div>
@@ -4173,18 +4182,20 @@ afficherVue(location.hash === "#invocations" ? "duas" : location.hash === "#savo
 <script>
 /* Pensée du jour : une citation par jour, « Autre pensée » parcourt la liste, la recherche filtre les pensées. */
 (function () {
-  const box = document.getElementById("penseeCarte");
+  const boxes = ["penseeCarte", "penseeCarteSavoir"].map((id) => document.getElementById(id)).filter(Boolean);
   const liste = document.getElementById("listePensees");
   const champ = document.getElementById("searchPensees");
   const vide = document.getElementById("emptyPensees");
-  if (!box || !liste || typeof PENSEES === "undefined" || !PENSEES.length) return;
+  if (!boxes.length || !liste || typeof PENSEES === "undefined" || !PENSEES.length) return;
   const debutAnnee = new Date(new Date().getFullYear(), 0, 0);
   let i = Math.floor((Date.now() - debutAnnee) / 864e5) % PENSEES.length;
   function afficher() {
     const p = PENSEES[i];
-    box.querySelector("[data-texte]").textContent = "« " + p.texte + " »";
-    box.querySelector("[data-explication]").textContent = p.explication;
-    box.querySelector("[data-source]").textContent = p.source;
+    boxes.forEach((box) => {
+      box.querySelector("[data-texte]").textContent = "« " + p.texte + " »";
+      box.querySelector("[data-explication]").textContent = p.explication;
+      box.querySelector("[data-source]").textContent = p.source;
+    });
   }
   function dessiner() {
     const q = champ.value.trim().toLowerCase();
@@ -4217,10 +4228,10 @@ afficherVue(location.hash === "#invocations" ? "duas" : location.hash === "#savo
     afficher();
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
-  box.querySelector("[data-autre]").addEventListener("click", () => {
+  boxes.forEach((box) => box.querySelector("[data-autre]").addEventListener("click", () => {
     i = (i + 1) % PENSEES.length;
     afficher();
-  });
+  }));
   champ.addEventListener("input", dessiner);
   afficher();
   dessiner();
