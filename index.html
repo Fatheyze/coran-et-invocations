@@ -407,6 +407,7 @@
     <button class="tab rounded-2xl px-2 py-2" type="button" role="tab" data-vue="mots" aria-selected="true"><span class="ic" aria-hidden="true">📖</span>Vocabulaire</button>
     <button class="tab rounded-2xl px-2 py-2" type="button" role="tab" data-vue="duas" aria-selected="false"><span class="ic" aria-hidden="true">🤲</span>Invocations</button>
     <button class="tab rounded-2xl px-2 py-2" type="button" role="tab" data-vue="savoir" aria-selected="false"><span class="ic" aria-hidden="true">💡</span>Savoir</button>
+    <button class="tab rounded-2xl px-2 py-2" type="button" role="tab" data-vue="pensees" aria-selected="false"><span class="ic" aria-hidden="true">✨</span>Pensée du jour</button>
     <button class="tab rounded-2xl px-2 py-2" type="button" role="tab" data-vue="noms" aria-selected="false"><span class="ic" aria-hidden="true">📿</span>99 Noms</button>
     <button class="tab rounded-2xl px-2 py-2" type="button" role="tab" data-vue="omra" aria-selected="false"><span class="ic" aria-hidden="true">🕋</span>Omra</button>
     <button class="tab rounded-2xl px-2 py-2" type="button" role="tab" data-vue="recherche" aria-selected="false"><span class="ic" aria-hidden="true">🔎</span>Recherche</button>
@@ -486,7 +487,35 @@
 <div id="vueSavoir" hidden>
 <main class="gutter mx-auto max-w-6xl" style="padding-block: 24px 48px;">
   <p class="muted max-w-3xl mb-6">Des fiches pour mieux connaître sa religion, avec les noms en arabe, leur phonétique et la preuve dans le Coran ou la Sunna.</p>
+  <section id="penseeCarteSavoir" class="card rounded-2xl p-5 mb-6 max-w-3xl" aria-label="Pensée du jour">
+    <p class="text-xs muted mb-2">Pensée du jour</p>
+    <p data-texte class="text-lg leading-relaxed"></p>
+    <p data-explication class="muted mt-2 text-sm leading-relaxed"></p>
+    <div class="flex justify-between items-center gap-3 mt-4">
+      <span data-source class="muted text-sm"></span>
+      <button data-autre type="button" class="chip rounded-full px-3 py-1.5 text-sm">Autre pensée</button>
+    </div>
+  </section>
   <div id="gridSavoir" class="grid gap-6"></div>
+</main>
+</div>
+
+<div id="vuePensees" hidden>
+<main class="gutter mx-auto max-w-3xl" style="padding-block: 24px 48px;">
+  <section id="penseeCarte" class="card rounded-2xl p-5 mb-8" aria-label="Pensée du jour">
+    <p class="text-xs muted mb-2">Pensée du jour</p>
+    <p data-texte class="text-lg leading-relaxed"></p>
+    <p data-explication class="muted mt-2 text-sm leading-relaxed"></p>
+    <div class="flex justify-between items-center gap-3 mt-4">
+      <span data-source class="muted text-sm"></span>
+      <button data-autre type="button" class="chip rounded-full px-3 py-1.5 text-sm">Autre pensée</button>
+    </div>
+  </section>
+  <h2 class="dua-titre mb-3">Toutes les pensées</h2>
+  <label for="searchPensees" class="sr-only">Rechercher une pensée</label>
+  <input id="searchPensees" type="search" autocomplete="off" class="field w-full rounded-xl px-4 py-2.5 mb-4" placeholder="Rechercher un mot (ex. conséquences, épreuve)">
+  <ol id="listePensees" class="grid gap-3"></ol>
+  <p id="emptyPensees" class="muted text-center py-8" hidden>Aucune pensée ne correspond à votre recherche.</p>
 </main>
 </div>
 
@@ -3819,6 +3848,7 @@ function afficherVue(vue) {
   $("#vueMots").hidden = vue !== "mots";
   $("#vueDuas").hidden = vue !== "duas";
   $("#vueSavoir").hidden = vue !== "savoir";
+  $("#vuePensees").hidden = vue !== "pensees";
   $("#vueOmra").hidden = vue !== "omra";
   $("#vueRecherche").hidden = vue !== "recherche";
   $("#vueRevision").hidden = vue !== "revision";
@@ -4144,8 +4174,68 @@ function initMemo() {
 }
 initMemo();
 
-const VUES = ["mots", "duas", "savoir", "omra", "recherche", "revision", "noms", "memo", "illustre"];
+const VUES = ["mots", "duas", "savoir", "pensees", "omra", "recherche", "revision", "noms", "memo", "illustre"];
 afficherVue(location.hash === "#invocations" ? "duas" : location.hash === "#savoir" ? "savoir" : location.hash === "#illustre" ? "illustre" : VUES.includes(store.get("vc-vue", "mots")) ? store.get("vc-vue", "mots") : "mots");
+</script>
+
+<script src="pensees/pensees.js"></script>
+<script>
+/* Pensée du jour : une citation par jour, « Autre pensée » parcourt la liste, la recherche filtre les pensées. */
+(function () {
+  const boxes = ["penseeCarte", "penseeCarteSavoir"].map((id) => document.getElementById(id)).filter(Boolean);
+  const liste = document.getElementById("listePensees");
+  const champ = document.getElementById("searchPensees");
+  const vide = document.getElementById("emptyPensees");
+  if (!boxes.length || !liste || typeof PENSEES === "undefined" || !PENSEES.length) return;
+  const debutAnnee = new Date(new Date().getFullYear(), 0, 0);
+  let i = Math.floor((Date.now() - debutAnnee) / 864e5) % PENSEES.length;
+  function afficher() {
+    const p = PENSEES[i];
+    boxes.forEach((box) => {
+      box.querySelector("[data-texte]").textContent = "« " + p.texte + " »";
+      box.querySelector("[data-explication]").textContent = p.explication;
+      box.querySelector("[data-source]").textContent = p.source;
+    });
+  }
+  function dessiner() {
+    const q = champ.value.trim().toLowerCase();
+    liste.textContent = "";
+    let n = 0;
+    PENSEES.forEach((p, k) => {
+      if (q && !(p.texte + " " + p.explication + " " + p.source).toLowerCase().includes(q)) return;
+      n++;
+      const li = document.createElement("li");
+      li.className = "card rounded-2xl p-4 cursor-pointer";
+      li.dataset.i = k;
+      const t = document.createElement("p");
+      t.className = "text-sm";
+      t.textContent = "« " + p.texte + " »";
+      const e = document.createElement("p");
+      e.className = "muted text-sm mt-1";
+      e.textContent = p.explication;
+      const s = document.createElement("p");
+      s.className = "muted text-xs mt-2";
+      s.textContent = p.source;
+      li.append(t, e, s);
+      liste.append(li);
+    });
+    vide.hidden = n > 0;
+  }
+  liste.addEventListener("click", (e) => {
+    const li = e.target.closest("li[data-i]");
+    if (!li) return;
+    i = Number(li.dataset.i);
+    afficher();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  boxes.forEach((box) => box.querySelector("[data-autre]").addEventListener("click", () => {
+    i = (i + 1) % PENSEES.length;
+    afficher();
+  }));
+  champ.addEventListener("input", dessiner);
+  afficher();
+  dessiner();
+})();
 </script>
 </body>
 </html>
