@@ -405,7 +405,6 @@
 <nav class="tabs" aria-label="Sections">
   <div class="gutter mx-auto max-w-6xl flex gap-2 sm:gap-3" role="tablist" style="padding-block: 12px 14px;">
     <button class="tab rounded-2xl px-2 py-2" type="button" role="tab" data-vue="mots" aria-selected="true"><span class="ic" aria-hidden="true">📖</span>Vocabulaire</button>
-    <button class="tab rounded-2xl px-2 py-2" type="button" role="tab" data-vue="racines" aria-selected="false"><span class="ic" aria-hidden="true">🌱</span>Racines</button>
     <button class="tab rounded-2xl px-2 py-2" type="button" role="tab" data-vue="duas" aria-selected="false"><span class="ic" aria-hidden="true">🤲</span>Invocations</button>
     <button class="tab rounded-2xl px-2 py-2" type="button" role="tab" data-vue="savoir" aria-selected="false"><span class="ic" aria-hidden="true">💡</span>Savoir</button>
     <button class="tab rounded-2xl px-2 py-2" type="button" role="tab" data-vue="noms" aria-selected="false"><span class="ic" aria-hidden="true">📿</span>99 Noms</button>
@@ -420,6 +419,11 @@
 </nav>
 
 <div id="vueMots">
+<div class="gutter mx-auto max-w-6xl flex gap-2" style="padding-top: 12px;" role="group" aria-label="Affichage du vocabulaire">
+  <button class="chip rounded-full px-3 py-1.5 text-sm" type="button" data-sousvue="mots" aria-pressed="true">Par mot</button>
+  <button class="chip rounded-full px-3 py-1.5 text-sm" type="button" data-sousvue="racines" aria-pressed="false">Par racine</button>
+</div>
+<div id="sousMots">
 <div class="toolbar">
   <div class="gutter mx-auto max-w-6xl flex flex-wrap items-center gap-3" style="padding-block: 12px;">
     <div class="w-full min-w-0">
@@ -465,6 +469,14 @@
   <p id="noteLien" class="muted text-xs mt-2 max-w-3xl" hidden>Dans cet aperçu, chaque bouton ▶ ouvre la récitation dans un nouvel onglet. Ouvrez le fichier index.html dans votre navigateur pour l'écouter directement dans la page.</p>
 </main>
 </div>
+<div id="sousRacines" hidden>
+<main class="gutter mx-auto max-w-6xl" style="padding-block: 24px 48px;">
+  <p class="muted max-w-3xl mb-6">Le vocabulaire classé par racine : trois lettres donnent plusieurs mots de sens proche. Écoutez chaque mot, avec sa phonétique et son sens.</p>
+  <div id="gridRacines" class="grid gap-6 lg:grid-cols-2"></div>
+  <p class="muted text-xs mt-8 max-w-3xl">Audio : prononciation de l'arabe par la synthèse vocale de votre navigateur.</p>
+</main>
+</div>
+</div>
 
 <div id="vueDuas" hidden>
 <div class="toolbar">
@@ -481,14 +493,6 @@
   <p id="emptyDuas" class="muted text-center py-16" hidden>Aucune invocation ne correspond à votre recherche.</p>
   <div id="gridDuas" class="grid gap-6 lg:grid-cols-2"></div>
   <p class="muted text-xs mt-8 max-w-3xl">Quand l'invocation est un verset, le bouton ▶ joue sa récitation par le récitateur choisi. Les références renvoient aux recueils de hadiths (numérotation courante).</p>
-</main>
-</div>
-
-<div id="vueRacines" hidden>
-<main class="gutter mx-auto max-w-6xl" style="padding-block: 24px 48px;">
-  <p class="muted max-w-3xl mb-6">Le vocabulaire classé par racine : trois lettres donnent plusieurs mots de sens proche. Écoutez chaque mot, avec sa phonétique et son sens.</p>
-  <div id="gridRacines" class="grid gap-6 lg:grid-cols-2"></div>
-  <p class="muted text-xs mt-8 max-w-3xl">Audio : prononciation de l'arabe par la synthèse vocale de votre navigateur.</p>
 </main>
 </div>
 
@@ -2878,6 +2882,15 @@ $("#gridRacines").addEventListener("click", (e) => {
   jouer(btn, { url: null, texte: m.arabe });
 });
 
+/* ---------- Sous-sections du vocabulaire : par mot / par racine ---------- */
+document.querySelectorAll("[data-sousvue]").forEach((b) => b.addEventListener("click", () => {
+  const racines = b.dataset.sousvue === "racines";
+  document.querySelectorAll("[data-sousvue]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  $("#sousMots").hidden = racines;
+  $("#sousRacines").hidden = !racines;
+  if (racines) rendreRacines();
+}));
+
 /* ---------- Omra ---------- */
 function carteOmra(r, ri) {
   return `
@@ -3867,8 +3880,6 @@ function afficherVue(vue) {
   $("#vueNoms").hidden = vue !== "noms";
   $("#vueMemo").hidden = vue !== "memo";
   $("#vueIllustre").hidden = vue !== "illustre";
-  $("#vueRacines").hidden = vue !== "racines";
-  if (vue === "racines") rendreRacines();
   if (vue === "illustre") rendreIllustre();
   if (vue !== "noms") nmArreter();
   if (vue !== "memo") memoPause();
@@ -4188,7 +4199,7 @@ function initMemo() {
 }
 initMemo();
 
-const VUES = ["mots", "racines", "duas", "savoir", "omra", "recherche", "revision", "noms", "memo", "illustre"];
+const VUES = ["mots", "duas", "savoir", "omra", "recherche", "revision", "noms", "memo", "illustre"];
 afficherVue(location.hash === "#invocations" ? "duas" : location.hash === "#savoir" ? "savoir" : location.hash === "#illustre" ? "illustre" : VUES.includes(store.get("vc-vue", "mots")) ? store.get("vc-vue", "mots") : "mots");
 </script>
 </body>
