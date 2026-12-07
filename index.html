@@ -420,6 +420,11 @@
 </nav>
 
 <div id="vueMots">
+<div class="gutter mx-auto max-w-6xl flex gap-2" style="padding-top: 12px;" role="group" aria-label="Affichage du vocabulaire">
+  <button class="chip rounded-full px-3 py-1.5 text-sm" type="button" data-sousvue="mots" aria-pressed="true">Par mot</button>
+  <button class="chip rounded-full px-3 py-1.5 text-sm" type="button" data-sousvue="racines" aria-pressed="false">Par racine</button>
+</div>
+<div id="sousMots">
 <div class="toolbar">
   <div class="gutter mx-auto max-w-6xl flex flex-wrap items-center gap-3" style="padding-block: 12px;">
     <div class="w-full min-w-0">
@@ -464,6 +469,14 @@
   </p>
   <p id="noteLien" class="muted text-xs mt-2 max-w-3xl" hidden>Dans cet aperçu, chaque bouton ▶ ouvre la récitation dans un nouvel onglet. Ouvrez le fichier index.html dans votre navigateur pour l'écouter directement dans la page.</p>
 </main>
+</div>
+<div id="sousRacines" hidden>
+<main class="gutter mx-auto max-w-6xl" style="padding-block: 24px 48px;">
+  <p class="muted max-w-3xl mb-6">Le vocabulaire classé par racine : trois lettres donnent plusieurs mots de sens proche. Écoutez chaque mot, avec sa phonétique et son sens.</p>
+  <div id="gridRacines" class="grid gap-6 lg:grid-cols-2"></div>
+  <p class="muted text-xs mt-8 max-w-3xl">Audio : prononciation de l'arabe par la synthèse vocale de votre navigateur.</p>
+</main>
+</div>
 </div>
 
 <div id="vueDuas" hidden>
@@ -2864,6 +2877,99 @@ $("#gridSavoir").addEventListener("click", (e) => {
   const it = f.items[Number(btn.closest("[data-item]").dataset.item)];
   jouer(btn, { url: urlsCoran(it.coran), texte: it.arabe });
 });
+
+/* ---------- Racines ----------
+   Mots classés par racine. Pour ajouter une racine : racine (lettres séparées par un espace),
+   translit, sens de la racine, theme, puis la liste des mots (arabe vocalisé, phonétique, sens). */
+const RACINES = [
+  { racine: "ك ت ب", translit: "k-t-b", sens: "écrire", theme: "Écriture et savoir", mots: [
+    { arabe: "كَتَبَ", phonetique: "kataba", sens: "il a écrit" },
+    { arabe: "كِتَاب", phonetique: "kitâb", sens: "livre" },
+    { arabe: "كَاتِب", phonetique: "kâtib", sens: "écrivain, scribe" },
+    { arabe: "مَكْتَب", phonetique: "maktab", sens: "bureau" },
+    { arabe: "مَكْتَبَة", phonetique: "maktaba", sens: "bibliothèque, librairie" },
+  ]},
+  { racine: "ع ل م", translit: "ʿ-l-m", sens: "savoir", theme: "Écriture et savoir", mots: [
+    { arabe: "عَلِمَ", phonetique: "ʿalima", sens: "il a su" },
+    { arabe: "عِلْم", phonetique: "ʿilm", sens: "science, savoir" },
+    { arabe: "عَالِم", phonetique: "ʿâlim", sens: "savant" },
+    { arabe: "عَلَامَة", phonetique: "ʿalâma", sens: "signe, marque" },
+    { arabe: "مَعْلُومَات", phonetique: "maʿlûmât", sens: "informations" },
+  ]},
+  { racine: "ق ر أ", translit: "q-r-ʾ", sens: "lire, réciter", theme: "Lecture et Coran", mots: [
+    { arabe: "قَرَأَ", phonetique: "qara'a", sens: "il a lu, il a récité" },
+    { arabe: "قُرْآن", phonetique: "qur'ân", sens: "Coran, récitation" },
+    { arabe: "قِرَاءَة", phonetique: "qirâ'a", sens: "lecture, récitation" },
+    { arabe: "قَارِئ", phonetique: "qârî'", sens: "lecteur, récitant" },
+  ]},
+  { racine: "ع ب د", translit: "ʿ-b-d", sens: "adorer, servir", theme: "Foi et adoration", mots: [
+    { arabe: "عَبَدَ", phonetique: "ʿabada", sens: "il a adoré" },
+    { arabe: "عِبَادَة", phonetique: "ʿibâda", sens: "adoration" },
+    { arabe: "عَبْد", phonetique: "ʿabd", sens: "serviteur" },
+  ]},
+  { racine: "ص ل و", translit: "ṣ-l-w", sens: "prier", theme: "Foi et adoration", mots: [
+    { arabe: "صَلَّى", phonetique: "ṣallâ", sens: "il a prié" },
+    { arabe: "صَلَاة", phonetique: "ṣalâh", sens: "prière" },
+    { arabe: "مُصَلٍّ", phonetique: "muṣallî", sens: "celui qui prie" },
+  ]},
+  { racine: "ك ف ر", translit: "k-f-r", sens: "couvrir, être incrédule", theme: "Foi et adoration", mots: [
+    { arabe: "كَفَرَ", phonetique: "kafara", sens: "il a été incrédule, il a couvert" },
+    { arabe: "كَافِر", phonetique: "kâfir", sens: "incrédule, mécréant" },
+    { arabe: "كَفَّارَة", phonetique: "kaffâra", sens: "expiation" },
+  ]},
+  { racine: "ر ح م", translit: "r-ḥ-m", sens: "miséricorde", theme: "Miséricorde et paix", mots: [
+    { arabe: "رَحْمَة", phonetique: "raḥma", sens: "miséricorde" },
+    { arabe: "الرَّحْمَٰن", phonetique: "ar-Raḥmân", sens: "Le Tout Miséricordieux" },
+    { arabe: "الرَّحِيم", phonetique: "ar-Raḥîm", sens: "Le Très Miséricordieux" },
+  ]},
+  { racine: "س ل م", translit: "s-l-m", sens: "paix, soumission", theme: "Miséricorde et paix", mots: [
+    { arabe: "سَلَام", phonetique: "salâm", sens: "paix" },
+    { arabe: "إِسْلَام", phonetique: "islâm", sens: "soumission à Dieu, islam" },
+    { arabe: "مُسْلِم", phonetique: "muslim", sens: "musulman, celui qui se soumet" },
+    { arabe: "سَلِمَ", phonetique: "salima", sens: "il a été sauf, il a été sain" },
+  ]},
+];
+
+function carteRacine(r) {
+  return `
+  <article class="card rounded-2xl p-5 flex flex-col gap-3 min-w-0" data-racine="${esc(r.translit)}">
+    <div class="flex items-baseline justify-between gap-3 flex-wrap">
+      <h2 class="dua-titre ar" lang="ar">${esc(r.racine)}</h2>
+      <span class="ph">${esc(r.translit)} · ${esc(r.sens)}</span>
+    </div>
+    <p class="muted text-xs">${esc(r.theme)}</p>
+    <ul class="flex flex-col gap-2">${r.mots.map((m, i) => `
+      <li class="flex items-center justify-between gap-3" data-mot="${i}">
+        <div class="min-w-0">
+          <p class="fiche-nom"><span class="ar" lang="ar">${esc(m.arabe)}</span><span class="ph">${esc(m.phonetique)}</span></p>
+          <p>${esc(m.sens)}</p>
+        </div>
+        <button class="play small" type="button" data-audio="racine" aria-label="${esc("Écouter " + m.phonetique)}">${ICON_PLAY}</button>
+      </li>`).join("")}
+    </ul>
+  </article>`;
+}
+
+function rendreRacines() {
+  $("#gridRacines").innerHTML = RACINES.map(carteRacine).join("");
+}
+
+$("#gridRacines").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-audio]");
+  if (!btn) return;
+  const r = RACINES.find((x) => x.translit === btn.closest("[data-racine]").dataset.racine);
+  const m = r.mots[Number(btn.closest("[data-mot]").dataset.mot)];
+  jouer(btn, { url: null, texte: m.arabe });
+});
+
+/* ---------- Sous-sections du vocabulaire : par mot / par racine ---------- */
+document.querySelectorAll("[data-sousvue]").forEach((b) => b.addEventListener("click", () => {
+  const racines = b.dataset.sousvue === "racines";
+  document.querySelectorAll("[data-sousvue]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  $("#sousMots").hidden = racines;
+  $("#sousRacines").hidden = !racines;
+  if (racines) rendreRacines();
+}));
 
 /* ---------- Omra ---------- */
 function carteOmra(r, ri) {
