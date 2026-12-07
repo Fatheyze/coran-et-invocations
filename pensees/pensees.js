@@ -2,26 +2,28 @@
    PENSÉES DU JOUR
    Citations courtes tirées de « Les Pensées précieuses » (Ibn Al-Qayyim,
    éd. Tawbah, 2010). Ajoutez une entrée par citation :
-   - texte  : la citation, en français
-   - source : chapitre (et livre) d'origine
+   - texte       : la citation, en français (fidèle au livre)
+   - source      : chapitre d'origine
+   - explication : commentaire court, en français simple (c'est notre
+                   explication, pas celle de l'auteur)
    ===================================================================== */
 const PENSEES = [
-  { texte: "Il y a des gens qui se décident sans hésiter et avancent sans se détourner.", source: "Introduction, Les Pensées précieuses" },
-  { texte: "D'autres encore ne sont touchés que le temps de l'écoute du sermon, comme l'eau qui roule sur les rochers.", source: "Introduction, Les Pensées précieuses" },
-  { texte: "Le penchant de la nature humaine pour ce bas monde est comme l'eau qui coule et cherche à descendre : c'est uniquement pour la faire remonter qu'il faut déployer des efforts !", source: "Chapitre 2, Les Pensées précieuses" },
-  { texte: "Ce qui est étonnant, c'est qu'on puisse l'emporter sur elle !", source: "Chapitre 2, Les Pensées précieuses" },
-  { texte: "Celui qui regarde, de l'œil de la clairvoyance, les conséquences des choses, dès leur commencement, en obtiendra le bien et sera préservé de leur mal.", source: "Chapitre 3, Les Pensées précieuses" },
-  { texte: "Celui qui ne voit pas les conséquences tombera sous l'emprise des sens, et il ne trouvera que souffrance là où il cherchait le salut.", source: "Chapitre 3, Les Pensées précieuses" },
-  { texte: "Pense donc aux conséquences et tu seras sauvé ; et ne suis pas les passions de tes sens, tu le regretterais !", source: "Chapitre 3, Les Pensées précieuses" },
-  { texte: "Quiconque réfléchit aux conséquences des choses d'ici-bas prend ses précautions, de même que l'homme conscient de la longueur du chemin se prépare au voyage.", source: "Chapitre 4, Les Pensées précieuses" },
-  { texte: "Ton âme t'impose ce dont elle présume, et toi, tu ne lui imposes pas ce dont tu as la certitude !", source: "Chapitre 4, Les Pensées précieuses" },
-  { texte: "Le bénéfice de vos adorations ne dépasse pas vos personnes.", source: "Chapitre 25, Les Pensées précieuses" },
-  { texte: "Lorsque l'âme fière constate la médiocrité de ce monde, elle ne s'y attache pas en son cœur et le fuit avec détermination.", source: "Chapitre 56, Les Pensées précieuses" },
-  { texte: "Le croyant est assailli de toutes parts par les épreuves : c'est là qu'on constate l'effet de la foi, et non dans l'accomplissement de deux unités de prière.", source: "Chapitre 74, Les Pensées précieuses" },
-  { texte: "Faites de la compréhension de ce cas une protection face à chaque désir.", source: "Chapitre 74, Les Pensées précieuses" },
-  { texte: "Celui qui vit avec Allah enjoué dans la facilité, je crains pour lui les moments d'épreuve, car c'est là la pierre de touche.", source: "Chapitre 88, Les Pensées précieuses" },
-  { texte: "L'homme raisonnable est donc celui qui fait des réserves, prépare des provisions et se prépare à rencontrer le combat et l'épreuve.", source: "Chapitre 88, Les Pensées précieuses" },
-  { texte: "Sache que la meilleure des choses est la modération en toute situation.", source: "Chapitre 108, Les Pensées précieuses" },
-  { texte: "La mention permanente de la mort serait pour lui plus néfaste que bénéfique.", source: "Chapitre 108, Les Pensées précieuses" },
-  { texte: "Plus vous révérerez Allah, plus Il vous accordera un délai ; et plus vous honorerez et respecterez Son rang, plus Il élèvera votre rang et votre honneur.", source: "Chapitre 135, Les Pensées précieuses" }
+  { texte: "Il y a des gens qui se décident sans hésiter et avancent sans se détourner.", source: "Introduction, Les Pensées précieuses", explication: "Certains réagissent tout de suite à un rappel et tiennent leur résolution. C'est un signe de sincérité." },
+  { texte: "D'autres encore ne sont touchés que le temps de l'écoute du sermon, comme l'eau qui roule sur les rochers.", source: "Introduction, Les Pensées précieuses", explication: "Certains ne sont touchés que pendant le rappel, et l'effet s'efface dès la sortie. D'où l'intérêt de revenir souvent aux rappels." },
+  { texte: "Le penchant de la nature humaine pour ce bas monde est comme l'eau qui coule et cherche à descendre : c'est uniquement pour la faire remonter qu'il faut déployer des efforts !", source: "Chapitre 2, Les Pensées précieuses", explication: "Notre cœur est naturellement attiré par ce monde, comme l'eau descend une pente. Se rapprocher de l'au-delà demande donc un effort constant." },
+  { texte: "Ce qui est étonnant, c'est qu'on puisse l'emporter sur elle !", source: "Chapitre 2, Les Pensées précieuses", explication: "Il est normal que ce penchant soit fort. Ce qui est remarquable, c'est de réussir à le dominer." },
+  { texte: "Celui qui regarde, de l'œil de la clairvoyance, les conséquences des choses, dès leur commencement, en obtiendra le bien et sera préservé de leur mal.", source: "Chapitre 3, Les Pensées précieuses", explication: "Penser à la suite d'une décision dès le début permet de choisir le bien et d'éviter le mal." },
+  { texte: "Celui qui ne voit pas les conséquences tombera sous l'emprise des sens, et il ne trouvera que souffrance là où il cherchait le salut.", source: "Chapitre 3, Les Pensées précieuses", explication: "Celui qui agit sans réfléchir aux suites finit souvent dans la peine, là où il espérait trouver la paix." },
+  { texte: "Pense donc aux conséquences et tu seras sauvé ; et ne suis pas les passions de tes sens, tu le regretterais !", source: "Chapitre 3, Les Pensées précieuses", explication: "Avant d'agir, demande-toi où cela mène. Suivre ses envies sans réfléchir se paie plus tard." },
+  { texte: "Quiconque réfléchit aux conséquences des choses d'ici-bas prend ses précautions, de même que l'homme conscient de la longueur du chemin se prépare au voyage.", source: "Chapitre 4, Les Pensées précieuses", explication: "Celui qui pense à la fin de ce monde se prépare, comme un voyageur qui connaît la longueur de sa route." },
+  { texte: "Ton âme t'impose ce dont elle présume, et toi, tu ne lui imposes pas ce dont tu as la certitude !", source: "Chapitre 4, Les Pensées précieuses", explication: "Notre âme se fait souvent des illusions. Nous devrions suivre ce que nous savons vraiment, pas ce qu'elle imagine." },
+  { texte: "Le bénéfice de vos adorations ne dépasse pas vos personnes.", source: "Chapitre 25, Les Pensées précieuses", explication: "Une adoration profite d'abord à celui qui l'accomplit. La science utile, elle, profite aux autres et dure dans le temps." },
+  { texte: "Lorsque l'âme fière constate la médiocrité de ce monde, elle ne s'y attache pas en son cœur et le fuit avec détermination.", source: "Chapitre 56, Les Pensées précieuses", explication: "Quand on voit que ce monde est peu de chose, on cesse de s'y attacher et on s'en détourne." },
+  { texte: "Le croyant est assailli de toutes parts par les épreuves : c'est là qu'on constate l'effet de la foi, et non dans l'accomplissement de deux unités de prière.", source: "Chapitre 74, Les Pensées précieuses", explication: "La foi se voit surtout dans les épreuves et les tentations, pas seulement dans les actes visibles." },
+  { texte: "Faites de la compréhension de ce cas une protection face à chaque désir.", source: "Chapitre 74, Les Pensées précieuses", explication: "Réfléchir à ce qui arrive à ceux qui ont cédé aide à résister à un désir interdit." },
+  { texte: "Celui qui vit avec Allah enjoué dans la facilité, je crains pour lui les moments d'épreuve, car c'est là la pierre de touche.", source: "Chapitre 88, Les Pensées précieuses", explication: "Quand tout va bien, la joie est facile. La vraie fermeté se voit dans l'épreuve." },
+  { texte: "L'homme raisonnable est donc celui qui fait des réserves, prépare des provisions et se prépare à rencontrer le combat et l'épreuve.", source: "Chapitre 88, Les Pensées précieuses", explication: "Le sage se prépare à l'avance, car les épreuves finissent toujours par arriver." },
+  { texte: "Sache que la meilleure des choses est la modération en toute situation.", source: "Chapitre 108, Les Pensées précieuses", explication: "Le juste milieu est la meilleure voie, dans tous les domaines de la vie." },
+  { texte: "La mention permanente de la mort serait pour lui plus néfaste que bénéfique.", source: "Chapitre 108, Les Pensées précieuses", explication: "Penser sans cesse à la mort peut épuiser et isoler. Il faut doser ces rappels selon les personnes." },
+  { texte: "Plus vous révérerez Allah, plus Il vous accordera un délai ; et plus vous honorerez et respecterez Son rang, plus Il élèvera votre rang et votre honneur.", source: "Chapitre 135, Les Pensées précieuses", explication: "Respecter Dieu attire Sa bienveillance et l'estime des gens. Perdre cette crainte fait perdre aussi cette estime." }
 ];
