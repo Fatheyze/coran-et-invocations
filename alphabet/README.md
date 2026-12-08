@@ -28,6 +28,11 @@ App web (PWA) distincte de l'app Coran : alphabet, prononciation et lecture en 1
   Pour compléter un sens manquant : ajoute la ligne dans `lexique.tsv` (les clés à faire sont dans
   `outils/manquants.tsv`), puis lance `python3 alphabet/outils/construire_coran.py`.
 - Audio : versets sur everyayah.com (choix du récitateur), mots seuls sur audio.qurancdn.com (quran.com).
+- Lecture suivie mot à mot (option « Suivre mot à mot », activée par défaut) : `Sync` dans `coran.js` charge le fichier
+  audio de la sourate et le minutage de chaque mot sur api.quran.com (`chapter_recitations/{id}/{sourate}?segments=true`,
+  l'id est `qdc` dans `RECITATEURS`), puis surligne le mot récité dans le verset et dans les tuiles. Barre en bas :
+  pause, vitesse (×1, ×0,75, ×0,5), verset en boucle, arrêt. Toucher un mot pendant la lecture y fait sauter.
+  Si l'API ne répond pas, la lecture repasse verset par verset sur everyayah.com.
 
 ## Le vocabulaire (`#/vocab`)
 
