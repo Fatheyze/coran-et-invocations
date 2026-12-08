@@ -337,6 +337,28 @@
   .il-entete h2 { font-family: var(--font-display); font-size: 28px; line-height: 1.2; color: var(--ink); text-wrap: balance; }
   .il-entete .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   .il-entete .chips span { font-size: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); border-radius: 999px; padding: 3px 10px; }
+  /* Méditations d'Ibn Al-Qayyim */
+  .med summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: auto 1fr auto; gap: 4px 12px; align-items: start; }
+  .med summary::-webkit-details-marker { display: none; }
+  .med-ref { font-size: 12px; font-weight: 700; color: var(--gold-strong); border: 1px solid var(--gold); background: var(--gold-soft); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+  .med-chev { color: var(--muted); transition: transform .2s; font-size: 18px; line-height: 1; padding-top: 2px; }
+  .med[open] .med-chev { transform: rotate(90deg); }
+  .med-titre { display: block; font-family: var(--font-display); font-size: 18px; line-height: 1.3; color: var(--ink); text-wrap: balance; }
+  .med-verset { display: block; font-size: 14px; color: var(--muted); margin-top: 4px; font-style: italic; }
+  .med-corps { display: grid; gap: 14px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .med-ar { font-family: var(--font-ar); direction: rtl; font-size: 24px; line-height: 2; text-align: center; color: var(--ink); }
+  .med-ar .orn { color: var(--gold); font-size: 20px; }
+  .med-corps h3 { font-family: var(--font-display); font-size: 16px; color: var(--sig); margin-bottom: 4px; }
+  :root[data-theme="dark"] .med-corps h3 { color: var(--gold); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .med-corps h3 { color: var(--gold); } }
+  .med-points { list-style: disc; padding-inline-start: 20px; display: grid; gap: 6px; font-size: 15px; }
+  .med-cit { border-inline-start: 3px solid var(--gold); padding-inline-start: 12px; font-family: var(--font-display); font-size: 16px; line-height: 1.5; }
+  .med-liens { display: flex; flex-wrap: wrap; gap: 8px; }
+  .med-liens a, .med-liens button { font-size: 13px; }
+  .med.flash { border-color: var(--gold); }
+  .il-med { display: grid; gap: 8px; }
+  .il-med button { text-align: start; display: flex; gap: 10px; align-items: baseline; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); }
+  .il-med button:hover { border-color: var(--gold); }
   .il-bloc { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; }
   .il-bloc h3 { font-family: var(--font-display); font-size: 17px; color: var(--sig); margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
   :root[data-theme="dark"] .il-bloc h3 { color: var(--gold); }
@@ -437,6 +459,7 @@
     <button class="tab rounded-2xl px-2 py-2" type="button" role="tab" data-vue="duas" aria-selected="false"><span class="ic" aria-hidden="true">🤲</span>Invocations</button>
     <button class="tab rounded-2xl px-2 py-2" type="button" role="tab" data-vue="savoir" aria-selected="false"><span class="ic" aria-hidden="true">💡</span>Savoir</button>
     <button class="tab rounded-2xl px-2 py-2" type="button" role="tab" data-vue="pensees" aria-selected="false"><span class="ic" aria-hidden="true">✨</span>Pensée du jour</button>
+    <button class="tab rounded-2xl px-2 py-2" type="button" role="tab" data-vue="meditations" aria-selected="false"><span class="ic" aria-hidden="true">🕯️</span>Méditations</button>
     <button class="tab rounded-2xl px-2 py-2" type="button" role="tab" data-vue="ramadan" aria-selected="false"><span class="ic" aria-hidden="true">🌙</span>Ramadan</button>
     <button class="tab rounded-2xl px-2 py-2" type="button" role="tab" data-vue="noms" aria-selected="false"><span class="ic" aria-hidden="true">📿</span>99 Noms</button>
     <button class="tab rounded-2xl px-2 py-2" type="button" role="tab" data-vue="omra" aria-selected="false"><span class="ic" aria-hidden="true">🕋</span>Omra</button>
@@ -576,6 +599,23 @@
   <input id="searchPensees" type="search" autocomplete="off" class="field w-full rounded-xl px-4 py-2.5 mb-4" placeholder="Rechercher un mot (ex. conséquences, épreuve)">
   <ol id="listePensees" class="grid gap-3"></ol>
   <p id="emptyPensees" class="muted text-center py-8" hidden>Aucune pensée ne correspond à votre recherche.</p>
+</main>
+</div>
+
+<div id="vueMeditations" hidden>
+<main class="gutter mx-auto max-w-3xl" style="padding-block: 24px 48px;">
+  <p class="text-xs muted">Ibn Al-Qayyim · Al-Fawâ'id</p>
+  <h2 class="dua-titre mt-1 mb-2">Les méditations, sourate par sourate</h2>
+  <p class="muted mb-5 text-sm leading-relaxed">Résumés des chapitres du livre qui méditent un verset ou une sourate, dans l'ordre du Coran. Touchez une méditation pour l'ouvrir, écouter le verset ou lire la sourate.</p>
+  <div class="flex flex-col sm:flex-row gap-3 mb-5">
+    <label for="medSourate" class="sr-only">Sourate</label>
+    <select id="medSourate" class="field rounded-xl px-3 py-2.5 sm:w-64"></select>
+    <label for="medRecherche" class="sr-only">Rechercher une méditation</label>
+    <input id="medRecherche" type="search" autocomplete="off" class="field rounded-xl px-4 py-2.5 flex-1 min-w-0" placeholder="Rechercher (ex. repentir, épreuve, Adam)">
+  </div>
+  <div id="medListe" class="grid gap-3"></div>
+  <p id="medVide" class="muted text-center py-8" hidden>Aucune méditation ne correspond à votre recherche.</p>
+  <p class="muted text-xs mt-8">Source : Ibn Qayyim Al-Jawziyya, « Al-Fawâ'id, Les méditations de Ibn Al-Qayyim », éditions Tawbah, 2010. Les résumés sont les nôtres ; les citations entre guillemets sont celles de la traduction du livre. Verset en arabe et traduction Hamidullah tirés du Coran mot à mot de l'application.</p>
 </main>
 </div>
 
@@ -740,6 +780,7 @@
 </div>
 
 <script src="coran-illustre/passages.js"></script>
+<script src="meditations/meditations.js"></script>
 
 <div id="toast" class="toast rounded-xl px-4 py-3 text-sm shadow-lg" role="status" hidden></div>
 
@@ -5319,6 +5360,7 @@ function ilOuvrir(id) {
       <p class="ref num">${esc(v.nom || p.nom)}, verset ${ilRefVerset(v)}</p>
       ${v.trad ? `<details class="trad"><summary>Traduction du verset (Hamidullah)</summary><p>${esc(v.trad)}</p></details>` : ""}
     </div>` : ""}
+    ${medDeFiche(p).length ? `<div class="il-bloc"><h3>🕯️ Méditations d'Ibn Al-Qayyim</h3><div class="il-med">${medDeFiche(p).map((m) => `<button type="button" data-il="med" data-med-id="${esc(m.id)}"><span class="med-ref num">${m.s}:${esc(m.plage || String(m.v))}</span><span>${esc(m.titre)}</span></button>`).join("")}</div></div>` : ""}
     ${p.concepts && p.concepts.length ? `<div class="il-bloc"><h3>🔑 Concepts clés</h3><dl class="il-concepts">${p.concepts.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join("")}</dl></div>` : ""}
     ${p.theme ? `<div class="il-theme"><span style="font-size:26px">🏷️</span><span><small>Thème principal</small><b>${esc(p.theme)}</b></span></div>` : ""}
     ${ilBlocNiveaux(p)}
@@ -5348,6 +5390,7 @@ $("#ilFiche").addEventListener("click", (e) => {
   if (a === "fermer") { ilFermer("#ilFiche"); rendreIllustre(); }
   else if (a === "prec" && i > 0) ilOuvrir(IL[i - 1].id);
   else if (a === "suiv" && i < IL.length - 1) ilOuvrir(IL[i + 1].id);
+  else if (a === "med") { ilFermer("#ilFiche"); afficherVue("meditations"); medOuvrir(b.dataset.medId); }
   else if (a === "zoom") ilZoom(p);
   else if (a === "quiz") ilLancerQuizFiche(p, Number(b.dataset.niv) || 1);
   else if (a === "appris") {
@@ -5582,6 +5625,88 @@ document.querySelectorAll("[data-ilfiltre]").forEach((b) => b.addEventListener("
 })();
 if (!IL.length) $("#ilListe").innerHTML = `<p class="muted text-center py-16">Les fiches n'ont pas pu être chargées.</p>`;
 
+/* ---------- Méditations d'Ibn Al-Qayyim (Al-Fawâ'id) ----------
+   Données : meditations/meditations.json → meditations/meditations.js (python3 meditations/construire.py). */
+const MED = typeof MEDITATIONS !== "undefined" ? MEDITATIONS : [];
+const medEtat = { sourate: 0, recherche: "" };
+const medRef = (m) => `${m.s}:${m.plage || m.v}`;
+const medLienCoran = (s, v) => `./alphabet/#/coran/${s}/${Math.floor((v - 1) / 10) + 1}`;
+const medPlage = (txt) => { const [a, b] = String(txt).split("-").map(Number); return [a, b || a]; };
+const medFiche = (m) => IL.find((p) => { const [a, b] = medPlage(p.versets); return p.s === m.s && m.v >= a && m.v <= b; });
+const medDeFiche = (p) => { const [a, b] = medPlage(p.versets); return MED.filter((m) => m.s === p.s && m.v >= a && m.v <= b); };
+
+function medCarte(m) {
+  const fiche = medFiche(m);
+  return `<details class="card med rounded-2xl p-4" id="med-${esc(m.id)}" data-med="${esc(m.id)}">
+    <summary>
+      <span class="med-ref num">${esc(m.nom)} ${esc(medRef(m))}</span>
+      <span class="min-w-0" style="grid-column: 1 / 3; grid-row: 2;">
+        <span class="med-titre block">${esc(m.titre)}</span>
+        <span class="med-verset block">« ${esc(m.verset || m.trad)} »</span>
+      </span>
+      <span class="med-chev" aria-hidden="true" style="grid-column: 3; grid-row: 1 / 3;">›</span>
+    </summary>
+    <div class="med-corps">
+      <div class="flex items-start gap-3">
+        <p class="med-ar flex-1 min-w-0" lang="ar"><span class="orn">﴿</span> ${esc(m.ar)} <span class="orn">﴾</span></p>
+        ${boutonAudio("med", urlVerset({ numSourate: m.s, numVerset: m.v }), `Écouter le verset ${m.s}:${m.v}`, "small")}
+      </div>
+      <p class="muted text-xs text-center">Sourate ${esc(m.nom)} (${esc(m.sens)}), verset ${m.v} · traduction Hamidullah : « ${esc(m.trad)} »</p>
+      <div><h3>La méditation en bref</h3><p class="leading-relaxed">${esc(m.resume)}</p></div>
+      ${(m.points || []).length ? `<div><h3>À retenir</h3><ul class="med-points">${m.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
+      ${m.citation ? `<blockquote class="med-cit">« ${esc(m.citation)} »</blockquote>` : ""}
+      ${m.autres.length ? `<div><h3>Autres versets cités</h3><div class="med-liens">${m.autres.map((a) => { const [s, v] = a.ref.split(":"); return `<a class="chip rounded-full px-3 py-1" href="${medLienCoran(Number(s), parseInt(v, 10))}">${esc(a.nom)} ${esc(a.ref)}</a>`; }).join("")}</div></div>` : ""}
+      <div class="med-liens">
+        <a class="chip rounded-full px-3 py-1.5" href="${medLienCoran(m.s, m.v)}">🕌 Lire la sourate mot à mot</a>
+        ${fiche ? `<button class="chip rounded-full px-3 py-1.5" type="button" data-med-fiche="${fiche.id}">🎨 Fiche illustrée</button>` : ""}
+      </div>
+      <p class="dua-src">📖 Al-Fawâ'id, chapitre ${m.ch}, page ${m.page}</p>
+    </div>
+  </details>`;
+}
+
+function rendreMeditations() {
+  const q = norm(medEtat.recherche.trim());
+  const liste = MED.filter((m) => (!medEtat.sourate || m.s === medEtat.sourate) &&
+    (!q || norm([m.titre, m.nom, m.sens, m.verset || "", m.trad, m.resume, (m.points || []).join(" "), m.citation || "", medRef(m)].join(" ")).includes(q)));
+  $("#medListe").innerHTML = liste.map(medCarte).join("");
+  $("#medVide").hidden = liste.length > 0;
+}
+
+function medOuvrir(id) {
+  if (medEtat.sourate || medEtat.recherche) {
+    medEtat.sourate = 0; medEtat.recherche = "";
+    $("#medSourate").value = "0"; $("#medRecherche").value = "";
+    rendreMeditations();
+  }
+  const el = document.getElementById("med-" + id);
+  if (!el) return;
+  el.open = true;
+  el.classList.add("flash");
+  setTimeout(() => el.classList.remove("flash"), 1600);
+  el.scrollIntoView({ block: "start", behavior: "smooth" });
+}
+
+(function initMeditations() {
+  if (!MED.length) { $("#medListe").innerHTML = `<p class="muted text-center py-16">Les méditations n'ont pas pu être chargées.</p>`; return; }
+  const sourates = [...new Map(MED.map((m) => [m.s, m])).values()];
+  $("#medSourate").innerHTML = `<option value="0">Toutes les sourates (${MED.length})</option>` +
+    sourates.map((m) => `<option value="${m.s}">${m.s}. ${esc(m.nom)} (${MED.filter((x) => x.s === m.s).length})</option>`).join("");
+  $("#medSourate").addEventListener("change", (e) => { medEtat.sourate = Number(e.target.value); rendreMeditations(); });
+  $("#medRecherche").addEventListener("input", (e) => { medEtat.recherche = e.target.value; rendreMeditations(); });
+  $("#medListe").addEventListener("click", (e) => {
+    const audio = e.target.closest("[data-audio]");
+    if (audio) {
+      const m = MED.find((x) => x.id === audio.closest("[data-med]").dataset.med);
+      jouer(audio, { url: urlVerset({ numSourate: m.s, numVerset: m.v }), texte: m.ar });
+      return;
+    }
+    const f = e.target.closest("[data-med-fiche]");
+    if (f) { afficherVue("illustre"); ilOuvrir(Number(f.dataset.medFiche)); }
+  });
+  rendreMeditations();
+})();
+
 /* ---------- Onglets ---------- */
 function afficherVue(vue) {
   stopTout();
@@ -5591,6 +5716,7 @@ function afficherVue(vue) {
   $("#vueDuas").hidden = vue !== "duas";
   $("#vueSavoir").hidden = vue !== "savoir";
   $("#vuePensees").hidden = vue !== "pensees";
+  $("#vueMeditations").hidden = vue !== "meditations";
   $("#vueRamadan").hidden = vue !== "ramadan";
   $("#vueOmra").hidden = vue !== "omra";
   $("#vueRecherche").hidden = vue !== "recherche";
@@ -6033,8 +6159,10 @@ function initMemo() {
 }
 initMemo();
 
-const VUES = ["mots", "duas", "savoir", "pensees", "ramadan", "omra", "recherche", "revision", "noms", "memo", "illustre"];
-afficherVue(location.hash === "#invocations" ? "duas" : location.hash === "#savoir" ? "savoir" : location.hash === "#illustre" ? "illustre" : VUES.includes(store.get("vc-vue", "mots")) ? store.get("vc-vue", "mots") : "mots");
+const VUES = ["mots", "duas", "savoir", "pensees", "meditations", "ramadan", "omra", "recherche", "revision", "noms", "memo", "illustre"];
+afficherVue(location.hash === "#invocations" ? "duas" : location.hash === "#savoir" ? "savoir" : location.hash === "#illustre" ? "illustre" : location.hash.startsWith("#meditations") ? "meditations" : VUES.includes(store.get("vc-vue", "mots")) ? store.get("vc-vue", "mots") : "mots");
+if (location.hash.startsWith("#meditations/")) medOuvrir(decodeURIComponent(location.hash.slice(13)));
+addEventListener("hashchange", () => { if (location.hash.startsWith("#meditations")) { afficherVue("meditations"); if (location.hash.length > 13) medOuvrir(decodeURIComponent(location.hash.slice(13))); } });
 </script>
 
 <script src="ramadan/ramadan.js"></script>
