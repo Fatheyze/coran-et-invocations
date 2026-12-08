@@ -294,6 +294,53 @@
   .memo-v .memo-ar2 { font-family: var(--font-ar); direction: rtl; text-align: right; font-size: 24px; line-height: 1.9; }
   .memo-v .memo-fr2 { color: #9ba8c4; font-size: 14px; }
 
+  /* Programme de mémorisation : suivi par sourate, révision espacée, calendrier. */
+  .pg { text-align: start; }
+  .pg .memo-eyebrow { text-align: center; }
+  .pg-resume { text-align: center; color: #f4efe2; font-size: 15px; margin: 10px 0; }
+  .pg-resume b { color: #d9b45a; }
+  .pg-h { font-family: var(--font-display); color: #d9b45a; font-size: 18px; font-weight: 400; margin: 18px 0 8px; }
+  .pg-jour { display: grid; gap: 8px; }
+  .pg-tache { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: center; padding: 10px 12px; border-radius: 14px; background: rgba(217, 180, 90, .08); border: 1px solid rgba(217, 180, 90, .25); }
+  .pg-tache .t { font-size: 16px; color: #f4efe2; }
+  .pg-tache .t small { color: #9ba8c4; font-size: 12px; }
+  .pg-tache .d { grid-column: 1; color: #9ba8c4; font-size: 13px; }
+  .pg-tache .d b { color: #d9b45a; }
+  .pg-tache button { grid-row: span 2; grid-column: 2; width: 52px; height: 52px; border-radius: 999px; border: 0; background: #d9b45a; color: #0e1c3a; font-size: 20px; cursor: pointer; }
+  .pg-tache.faite { opacity: .55; }
+  .pg-tache.faite button { background: rgba(217, 180, 90, .25); color: #f4efe2; }
+  .pg-vide { color: #9ba8c4; font-size: 14px; text-align: center; padding: 8px; }
+  .pg-niv { display: inline-block; border-radius: 999px; padding: 1px 8px; font-size: 11px; font-weight: 700; vertical-align: middle; background: var(--c, #555); color: #0e1c3a; }
+  .pg-legende { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+  .pg-suivi { display: grid; gap: 6px; max-height: 60vh; overflow-y: auto; }
+  .pg-ligne { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; padding: 8px 10px; border-radius: 12px; border-inline-start: 4px solid var(--c, #555); background: rgba(255, 255, 255, .03); }
+  .pg-ligne .t { color: #f4efe2; font-size: 15px; }
+  .pg-ligne .d { grid-column: 1; color: #9ba8c4; font-size: 12px; }
+  .pg-ligne select { grid-row: span 2; grid-column: 2; background: rgba(217, 180, 90, .08); color: #f4efe2; border: 1px solid rgba(217, 180, 90, .4); border-radius: 10px; padding: 6px 8px; font-size: 14px; }
+  .pg-ligne select option { color: #0f1b33; }
+  .pg-large { grid-column: 1 / -1; }
+  .pg-sous { color: #d9b45a; font-size: 13px; margin: 14px 0 6px; }
+  .pg-jours { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pg-jours label { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 999px; border: 1px solid rgba(217, 180, 90, .5); color: #f4efe2; font-size: 13px; cursor: pointer; }
+  .pg-jours input { position: absolute; opacity: 0; pointer-events: none; }
+  .pg-jours label:has(input:checked) { background: #d9b45a; color: #0e1c3a; font-weight: 700; }
+  .pg-rappel { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; }
+  .pg-cal-j { display: grid; grid-template-columns: 74px 1fr; gap: 10px; padding: 7px 4px; border-bottom: 1px solid rgba(217, 180, 90, .12); font-size: 14px; color: #f4efe2; }
+  .pg-cal-j .j { color: #d9b45a; font-weight: 700; }
+  .pg-cal-j.repos { color: #6f7c99; }
+  .pg-cal-j.repos .j { color: #6f7c99; }
+  .pg-cal-j small { color: #9ba8c4; }
+  .pg-plan { margin-top: 14px; }
+  .pg-plan li { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; font-size: 14px; color: #f4efe2; border-bottom: 1px dashed rgba(217, 180, 90, .12); }
+  .pg-plan li span:last-child { color: #9ba8c4; white-space: nowrap; }
+  .pg-alerte { margin-top: 10px; padding: 10px 12px; border-radius: 12px; font-size: 14px; background: rgba(217, 180, 90, .12); color: #f4efe2; }
+  .memo-mode { color: #d9b45a; font-size: 14px; margin: 6px 0 0; }
+  .pg-eval { margin-top: 18px; padding: 14px; border-radius: 16px; border: 1px solid #d9b45a; background: rgba(217, 180, 90, .1); }
+  .pg-eval-q { margin: 0 0 12px; font-size: 15px; }
+  .pg-eval-btns { display: flex; gap: 8px; }
+  .pg-eval-btns button { flex: 1; padding: 14px 6px; border-radius: 14px; border: 1px solid rgba(217, 180, 90, .5); background: transparent; color: #f4efe2; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .pg-eval-btns button[data-eval="2"] { background: #d9b45a; color: #0e1c3a; }
+
   /* Coran simplifié et illustré */
   #vueIllustre .toolbar { position: static; }
   .il-quiz-btn { background: var(--gold); color: var(--band); flex: none; }
@@ -700,8 +747,52 @@
 
 <div id="vueMemo" hidden>
 <main class="gutter mx-auto max-w-3xl" style="padding-block: 24px 48px;">
-  <section class="memo-wrap" aria-label="Mémorisation des sourates courtes">
-    <p class="memo-eyebrow">Mémorisation · sourates courtes</p>
+  <section id="pg" class="memo-wrap pg" aria-labelledby="pgTitre">
+    <p class="memo-eyebrow" id="pgTitre">Mon programme de mémorisation</p>
+    <p id="pgResume" class="pg-resume"></p>
+    <div class="memo-barre" role="progressbar" aria-label="Progression vers l'objectif" aria-valuemin="0" aria-valuemax="100"><div id="pgBarre"></div></div>
+    <h2 class="pg-h">Aujourd'hui</h2>
+    <div id="pgJour" class="pg-jour"></div>
+    <details class="memo-reg" id="pgCalBloc">
+      <summary>Calendrier de travail</summary>
+      <div id="pgCal"></div>
+    </details>
+    <details class="memo-reg">
+      <summary>Suivi de mes sourates</summary>
+      <p class="memo-note">Choisissez votre niveau pour chaque sourate. Il fixe le coefficient de répétition et la prochaine révision.</p>
+      <div class="pg-legende" id="pgLegende"></div>
+      <div id="pgSuivi" class="pg-suivi"></div>
+      <label class="memo-check"><input id="pgTout" type="checkbox"> Afficher les 114 sourates</label>
+    </details>
+    <details class="memo-reg">
+      <summary>Objectif et rythme</summary>
+      <div class="memo-grid">
+        <label class="pg-large">Objectif
+          <select id="pgObjectif" class="memo-select" style="margin:0">
+            <option value="courtes">Sourates courtes (Al-Fâtiha + 93 à 114)</option>
+            <option value="amma">Juz ‘Amma (Al-Fâtiha + 78 à 114)</option>
+            <option value="tabarak">Juz ‘Amma et Tabârak (Al-Fâtiha + 67 à 114)</option>
+            <option value="coran">Tout le Coran (Al-Fâtiha, puis de la fin vers le début)</option>
+          </select>
+        </label>
+        <label>Nouveaux versets par jour <input id="pgVpj" type="number" min="1" max="100" value="5"></label>
+        <label>Date cible (facultatif) <input id="pgCible" type="date"></label>
+        <label>Répétitions de base <input id="pgBase" type="number" min="1" max="20" value="3"></label>
+        <label>Coefficient multiplicateur <select id="pgMult" class="memo-select" style="margin:0"><option value="1">×1</option><option value="1.5">×1,5</option><option value="2">×2</option><option value="3">×3</option></select></label>
+      </div>
+      <p class="pg-sous">Jours de travail</p>
+      <div id="pgJours" class="pg-jours"></div>
+      <p class="memo-note">Répétitions d'une séance = base × coefficient du niveau × multiplicateur. Une sourate fragile revient vite ; une sourate solide revient de plus en plus tard.</p>
+      <div class="pg-rappel">
+        <label class="memo-check" style="margin:0"><input id="pgRappel" type="checkbox"> Rappel quotidien de révision</label>
+        <input id="pgRappelH" type="time" value="20:00" class="memo-select" style="margin:0;width:auto" aria-label="Heure du rappel de révision">
+      </div>
+      <p id="pgRappelEtat" class="memo-note"></p>
+    </details>
+  </section>
+
+  <section id="memoLecteur" class="memo-wrap" style="margin-top:18px" aria-label="Lecteur de mémorisation">
+    <p class="memo-eyebrow">Lecteur · mode voiture</p>
     <label class="block"><span class="sr-only">Sourate</span>
       <select id="memoSourate" class="memo-select"></select>
     </label>
@@ -711,6 +802,7 @@
       <p id="memoAr" class="memo-ar" lang="ar"></p>
       <p id="memoFr" class="memo-fr"></p>
     </div>
+    <p id="memoMode" class="memo-mode" hidden></p>
     <p id="memoEtat" class="memo-etat"></p>
     <div class="memo-barre" role="progressbar" aria-label="Progression de la séance" aria-valuemin="0" aria-valuemax="100"><div id="memoBarreFill"></div></div>
     <div class="memo-ctrl">
@@ -720,6 +812,14 @@
     </div>
     <button id="memoRestart" class="memo-pill" type="button">↺ Recommencer la sourate</button>
     <p id="memoFait" class="memo-note"></p>
+    <div id="memoEval" class="pg-eval" hidden>
+      <p class="pg-eval-q">Récitez la sourate de mémoire, sans regarder. Comment ça s'est passé ?</p>
+      <div class="pg-eval-btns">
+        <button type="button" data-eval="0">Oublis</button>
+        <button type="button" data-eval="1">Hésitations</button>
+        <button type="button" data-eval="2">Parfait</button>
+      </div>
+    </div>
     <details class="memo-reg">
       <summary>Réglages de la méthode</summary>
       <div class="memo-grid">
@@ -5602,6 +5702,7 @@ function afficherVue(vue) {
   if (vue !== "noms") nmArreter();
   if (vue !== "memo") memoPause();
   if (vue === "memo" && !memo.texte) memoChoisir(Number($("#memoSourate").value));
+  if (vue === "memo" && typeof rendrePg === "function") rendrePg();
   if (vue === "revision") rendreRevision();
   store.set("vc-vue", vue);
 }
@@ -5748,6 +5849,25 @@ synchroniserRevision();
 /* [numéro, nom, nombre de versets]. Le texte (arabe vocalisé + traduction) est chargé depuis
    api.alquran.cloud, avec repli sur api.quran.com, puis gardé dans le navigateur pour un usage hors ligne. */
 const MEMO_SOURATES = [
+  [1, "Al-Fâtiha", 7], [2, "Al-Baqara", 286], [3, "Âl ‘Imrân", 200], [4, "An-Nisâ’", 176], [5, "Al-Mâ’ida", 120],
+  [6, "Al-An‘âm", 165], [7, "Al-A‘râf", 206], [8, "Al-Anfâl", 75], [9, "At-Tawba", 129], [10, "Yûnus", 109],
+  [11, "Hûd", 123], [12, "Yûsuf", 111], [13, "Ar-Ra‘d", 43], [14, "Ibrâhîm", 52], [15, "Al-Hijr", 99],
+  [16, "An-Nahl", 128], [17, "Al-Isrâ’", 111], [18, "Al-Kahf", 110], [19, "Maryam", 98], [20, "Tâ-Hâ", 135],
+  [21, "Al-Anbiyâ’", 112], [22, "Al-Hajj", 78], [23, "Al-Mu’minûn", 118], [24, "An-Nûr", 64], [25, "Al-Furqân", 77],
+  [26, "Ach-Chu‘arâ’", 227], [27, "An-Naml", 93], [28, "Al-Qasas", 88], [29, "Al-‘Ankabût", 69], [30, "Ar-Rûm", 60],
+  [31, "Luqmân", 34], [32, "As-Sajda", 30], [33, "Al-Ahzâb", 73], [34, "Saba’", 54], [35, "Fâtir", 45],
+  [36, "Yâ-Sîn", 83], [37, "As-Sâffât", 182], [38, "Sâd", 88], [39, "Az-Zumar", 75], [40, "Ghâfir", 85],
+  [41, "Fussilat", 54], [42, "Ach-Chûrâ", 53], [43, "Az-Zukhruf", 89], [44, "Ad-Dukhân", 59], [45, "Al-Jâthiya", 37],
+  [46, "Al-Ahqâf", 35], [47, "Muhammad", 38], [48, "Al-Fath", 29], [49, "Al-Hujurât", 18], [50, "Qâf", 45],
+  [51, "Adh-Dhâriyât", 60], [52, "At-Tûr", 49], [53, "An-Najm", 62], [54, "Al-Qamar", 55], [55, "Ar-Rahmân", 78],
+  [56, "Al-Wâqi‘a", 96], [57, "Al-Hadîd", 29], [58, "Al-Mujâdala", 22], [59, "Al-Hachr", 24], [60, "Al-Mumtahana", 13],
+  [61, "As-Saff", 14], [62, "Al-Jumu‘a", 11], [63, "Al-Munâfiqûn", 11], [64, "At-Taghâbun", 18], [65, "At-Talâq", 12],
+  [66, "At-Tahrîm", 12], [67, "Al-Mulk", 30], [68, "Al-Qalam", 52], [69, "Al-Hâqqa", 52], [70, "Al-Ma‘ârij", 44],
+  [71, "Nûh", 28], [72, "Al-Jinn", 28], [73, "Al-Muzzammil", 20], [74, "Al-Muddaththir", 56], [75, "Al-Qiyâma", 40],
+  [76, "Al-Insân", 31], [77, "Al-Mursalât", 50], [78, "An-Naba’", 40], [79, "An-Nâzi‘ât", 46], [80, "‘Abasa", 42],
+  [81, "At-Takwîr", 29], [82, "Al-Infitâr", 19], [83, "Al-Mutaffifîn", 36], [84, "Al-Inchiqâq", 25], [85, "Al-Burûj", 22],
+  [86, "At-Târiq", 17], [87, "Al-A‘lâ", 19], [88, "Al-Ghâchiya", 26], [89, "Al-Fajr", 30], [90, "Al-Balad", 20],
+  [91, "Ach-Chams", 15], [92, "Al-Layl", 21],
   [93, "Ad-Duhâ", 11], [94, "Ach-Charh", 8], [95, "At-Tîn", 8], [96, "Al-‘Alaq", 19],
   [97, "Al-Qadr", 5], [98, "Al-Bayyina", 8], [99, "Az-Zalzala", 8], [100, "Al-‘Âdiyât", 11],
   [101, "Al-Qâri‘a", 11], [102, "At-Takâthur", 8], [103, "Al-‘Asr", 3], [104, "Al-Humaza", 9],
@@ -5757,7 +5877,7 @@ const MEMO_SOURATES = [
 ];
 const memoNb = (n) => MEMO_SOURATES.find((s) => s[0] === n)[2];
 const memoNom = (n) => MEMO_SOURATES.find((s) => s[0] === n)[1];
-const memo = { n: 112, texte: null, unites: [], u: 0, p: 0, i: 0, lecture: false, phase: "", fin: null, sess: 0, verrou: null };
+const memo = { prog: null, n: 112, texte: null, unites: [], u: 0, p: 0, i: 0, lecture: false, phase: "", fin: null, sess: 0, verrou: null };
 const memoAudio = new Audio();
 memoAudio.preload = "auto";
 memoAudio.onended = () => { const f = memo.fin; memo.fin = null; if (f) f(); };
@@ -5785,8 +5905,12 @@ async function memoCharger(n) {
   } catch {}
   if (!t || t.ar.length !== memoNb(n)) {
     try {
-      const j = await (await fetch(`https://api.quran.com/api/v4/verses/by_chapter/${n}?translations=31&fields=text_uthmani&per_page=50`)).json();
-      t = { ar: j.verses.map((v) => v.text_uthmani), fr: j.verses.map((v) => ((v.translations && v.translations[0]) || { text: "" }).text.replace(/<[^>]*>/g, "")) };
+      const vs = [];
+      for (let page = 1; page <= Math.ceil(memoNb(n) / 50); page++) {
+        const j = await (await fetch(`https://api.quran.com/api/v4/verses/by_chapter/${n}?translations=31&fields=text_uthmani&per_page=50&page=${page}`)).json();
+        vs.push(...j.verses);
+      }
+      t = { ar: vs.map((v) => v.text_uthmani), fr: vs.map((v) => ((v.translations && v.translations[0]) || { text: "" }).text.replace(/<[^>]*>/g, "")) };
     } catch {}
   }
   if (!t || t.ar.length !== memoNb(n)) throw new Error("texte indisponible");
@@ -5803,18 +5927,26 @@ function memoSansBasmala(texte) {
 }
 
 /* Méthode cumulative : chaque verset ×N ; à partir du 2e, enchaînement 1→i ×M ; puis sourate entière ×K.
-   Une « unité » = une suite de sons joués sans pause ; une pause suit chaque unité. */
+   Une « unité » = une suite de sons joués sans pause ; une pause suit chaque unité.
+   Longues sourates (plus de 30 versets) : l'enchaînement reprend les 5 derniers versets seulement.
+   Programme : en révision, seule la sourate entière est répétée ; le nombre de tours vient du programme. */
 function memoConstruire() {
-  const { rv, rc, rs } = memoRegl(), n = memoNb(memo.n), U = [];
+  const { rv, rc } = memoRegl(), n = memoNb(memo.n), U = [];
+  const rs = memo.prog ? memo.prog.reps : memoRegl().rs;
+  const tous = [...Array(n).keys()];
+  if (memo.prog && memo.prog.mode === "revision") {
+    for (let r = 1; r <= rs; r++) U.push({ tour: "sourate", i: 0, r, R: rs, plays: tous });
+    return U;
+  }
   for (let i = 0; i < n; i++) {
     for (let r = 1; r <= rv; r++) U.push({ tour: "verset", i, r, R: rv, plays: [i] });
-    if (i > 0) for (let r = 1; r <= rc; r++) U.push({ tour: "chaîne", i, r, R: rc, plays: [...Array(i + 1).keys()] });
+    const de = n > 30 ? Math.max(0, i - 4) : 0;
+    if (i > 0) for (let r = 1; r <= rc; r++) U.push({ tour: "chaîne", i, r, R: rc, plays: tous.slice(de, i + 1) });
   }
-  const tous = [...Array(n).keys()];
   for (let r = 1; r <= rs; r++) U.push({ tour: "sourate", i: 0, r, R: rs, plays: tous });
   return U;
 }
-const memoVersUnit = (i) => Math.max(0, memo.unites.findIndex((U) => U.tour === "verset" && U.i === i && U.r === 1));
+const memoVersUnit = (i) => memo.prog && memo.prog.mode === "revision" ? 0 : Math.max(0, memo.unites.findIndex((U) => U.tour === "verset" && U.i === i && U.r === 1));
 const memoUrl = (i) => RECITATEURS[state.recitateur].base + pad3(memo.n) + pad3(i + 1) + ".mp3";
 function memoPrepare() {
   memo.unites = memoConstruire();
@@ -5898,6 +6030,7 @@ function memoFin() {
   memoEnregistrerPos({ i: 0, fait: f + 1 });
   memoVeille(false); memoMaj();
   toast("Sourate entière récitée. Bravo !");
+  if (memo.prog) pgFinSeance(memo.n);
 }
 
 function memoReprendre() {
@@ -5963,6 +6096,10 @@ function memoMaj() {
   bouton.textContent = memo.lecture ? "⏸" : "▶";
   bouton.setAttribute("aria-label", memo.lecture ? "Pause" : "Lecture");
   $("#memoFait").textContent = ok ? `Séances complètes : ${(memoPos()[memo.n] || {}).fait || 0}` : "";
+  $("#memoMode").hidden = !memo.prog;
+  if (memo.prog) $("#memoMode").textContent = memo.prog.mode === "revision"
+    ? `Programme · révision : sourate entière ×${memo.prog.reps}`
+    : `Programme · apprentissage : méthode cumulative, puis sourate entière ×${memo.prog.reps}`;
   document.querySelectorAll(".memo-v").forEach((b) => {
     const courant = Number(b.dataset.i) === memo.i;
     if (courant && b.getAttribute("aria-current") !== "true" && memo.lecture) b.scrollIntoView({ block: "nearest", behavior: "smooth" });
@@ -6016,7 +6153,7 @@ function initMemo() {
     $("#memoRV").value = reg.rv; $("#memoRC").value = reg.rc; $("#memoRS").value = reg.rs;
     $("#memoPause").value = reg.pause; $("#memoTrad").checked = !!reg.trad;
   }
-  sel.addEventListener("change", () => memoChoisir(Number(sel.value)));
+  sel.addEventListener("change", () => { memo.prog = null; $("#memoEval").hidden = true; memoChoisir(Number(sel.value)); });
   ["#memoRV", "#memoRC", "#memoRS", "#memoPause", "#memoTrad"].forEach((s) => $(s).addEventListener("change", () => {
     store.set("vc-memo-reglages", memoRegl());
     if (memo.texte) { memoPause(); memoPrepare(); memoMaj(); }
@@ -6032,6 +6169,255 @@ function initMemo() {
   });
 }
 initMemo();
+/* ---------- Programme de mémorisation : niveau par sourate, révision espacée, calendrier ----------
+   Chaque sourate a un niveau (0 à 5). Le niveau fixe le coefficient de répétition et l'intervalle
+   avant la prochaine révision. Après chaque séance du programme, l'auto-évaluation (Oublis,
+   Hésitations, Parfait) fait monter ou descendre le niveau et planifie la révision suivante. */
+const PG_NIV = [
+  { nom: "Pas commencée", coef: 0, interv: 0, c: "#4a5677" },
+  { nom: "En apprentissage", coef: 3, interv: 1, c: "#e07a5f" },
+  { nom: "Fragile", coef: 2, interv: 1, c: "#f2a541" },
+  { nom: "Correcte", coef: 1.5, interv: 3, c: "#e9d26a" },
+  { nom: "Solide", coef: 1, interv: 7, c: "#8fd19e" },
+  { nom: "Maîtrisée", coef: 1, interv: 15, c: "#5fd3a1" }
+];
+const pgDesc = (a, b) => Array.from({ length: a - b + 1 }, (_, k) => a - k);
+const PG_OBJ = { courtes: [1, ...pgDesc(114, 93)], amma: [1, ...pgDesc(114, 78)], tabarak: [1, ...pgDesc(114, 67)], coran: [1, ...pgDesc(114, 2)] };
+const PG_JOURS = [[1, "Lu"], [2, "Ma"], [3, "Me"], [4, "Je"], [5, "Ve"], [6, "Sa"], [0, "Di"]];
+const pgReg = Object.assign({ objectif: "amma", vpj: 5, cible: "", base: 3, mult: 1, jours: [0, 1, 2, 3, 4, 5, 6] }, store.get("vc-memo-prog", {}));
+pgReg.rappel = Object.assign({ on: false, heure: "20:00", envoye: "" }, pgReg.rappel);
+const pgSuivi = store.get("vc-memo-suivi", {});
+const pgSauver = () => { store.set("vc-memo-prog", pgReg); store.set("vc-memo-suivi", pgSuivi); };
+const pgEtat = (n) => pgSuivi[n] || { niv: 0 };
+const pgNums = () => Object.keys(pgSuivi).map(Number);
+
+const pgDate = (s) => { const [a, m, j] = s.split("-").map(Number); return new Date(a, m - 1, j); };
+const pgPlus = (s, k) => { const d = pgDate(s); d.setDate(d.getDate() + k); return dateJour(d); };
+const pgTravail = (s) => !pgReg.jours.length || pgReg.jours.includes(pgDate(s).getDay());
+const pgProchainTravail = (s) => { for (let k = 0; k < 7; k++) { const t = pgPlus(s, k); if (pgTravail(t)) return t; } return s; };
+const pgFmt = (s, long) => pgDate(s).toLocaleDateString("fr-FR", long ? { weekday: "long", day: "numeric", month: "long" } : { weekday: "short", day: "numeric", month: "short" });
+const pgDans = (s) => { const k = Math.round((pgDate(s) - pgDate(dateJour())) / 864e5); return k < 0 ? "en retard" : k === 0 ? "aujourd'hui" : k === 1 ? "demain" : `dans ${k} jours`; };
+const pgReps = (niv) => Math.max(1, Math.round(pgReg.base * PG_NIV[Math.max(1, niv)].coef * pgReg.mult));
+const pgCalcul = (niv) => {
+  const N = PG_NIV[Math.max(1, niv)];
+  return `${pgReg.base} × ${String(N.coef).replace(".", ",")} (${N.nom.toLowerCase()})${pgReg.mult !== 1 ? " × " + String(pgReg.mult).replace(".", ",") : ""}`;
+};
+const pgBadge = (niv) => `<span class="pg-niv" style="--c:${PG_NIV[niv].c}">${esc(PG_NIV[niv].nom)}</span>`;
+const pgTitre = (n) => `${n}. ${esc(memoNom(n))} <small>${memoNb(n)} v.</small>`;
+
+/* Jour de travail le moins chargé entre J+de et J+a (pour étaler les sourates déclarées d'un coup). */
+function pgJourLeger(de, a) {
+  let best = null, bc = Infinity;
+  for (let k = de; k <= a; k++) {
+    const d = pgProchainTravail(pgPlus(dateJour(), k));
+    const c = pgNums().filter((n) => pgSuivi[n].niv >= 2 && pgSuivi[n].proch === d).length;
+    if (c < bc) { bc = c; best = d; }
+  }
+  return best;
+}
+
+function pgTaches() {
+  const auj = dateJour(), obj = PG_OBJ[pgReg.objectif], ordre = (n) => { const i = obj.indexOf(n); return i < 0 ? 999 + n : i; };
+  let appr = pgNums().filter((n) => pgSuivi[n].niv === 1).sort((a, b) => ordre(a) - ordre(b));
+  if (!appr.length) { const n = obj.find((x) => pgEtat(x).niv === 0); if (n) appr = [n]; }
+  const rev = pgNums().filter((n) => pgSuivi[n].niv >= 2 && pgSuivi[n].proch && pgSuivi[n].proch <= auj)
+    .sort((a, b) => pgSuivi[a].proch.localeCompare(pgSuivi[b].proch) || pgSuivi[a].niv - pgSuivi[b].niv);
+  const faites = pgNums().filter((n) => pgSuivi[n].niv >= 2 && pgSuivi[n].der === auj && !rev.includes(n));
+  return { appr, rev, faites };
+}
+
+/* Projection : les sourates restantes de l'objectif, au rythme de N nouveaux versets par jour de travail. */
+function pgProjection() {
+  const rest = PG_OBJ[pgReg.objectif].filter((n) => pgEtat(n).niv <= 1);
+  const vpj = Math.max(1, pgReg.vpj), plan = [], parJour = {};
+  let jour = pgProchainTravail(dateJour()), cap = vpj;
+  for (const n of rest) {
+    let v = memoNb(n), deb = jour, fin = jour;
+    while (v > 0) {
+      const pris = Math.min(v, cap);
+      v -= pris; cap -= pris; fin = jour;
+      (parJour[jour] ||= []).push(n);
+      if (cap === 0) { jour = pgProchainTravail(pgPlus(jour, 1)); cap = vpj; }
+    }
+    plan.push({ n, deb, fin });
+  }
+  return { plan, parJour, versets: rest.reduce((t, n) => t + memoNb(n), 0) };
+}
+
+function pgTache(n, mode, faite) {
+  const e = pgEtat(n), niv = Math.max(1, e.niv), reps = pgReps(niv);
+  const quoi = mode === "revision"
+    ? `Révision · sourate entière <b>×${reps}</b> = ${pgCalcul(niv)}${e.proch && e.proch < dateJour() ? " · en retard" : ""}`
+    : `${e.niv === 0 ? "Nouvelle sourate" : "Apprentissage"} · méthode cumulative puis sourate <b>×${reps}</b>`;
+  const fait = faite ? ` · faite, prochaine ${pgDans(e.proch)}` : "";
+  return `<div class="pg-tache${faite ? " faite" : ""}">
+    <span class="t">${pgTitre(n)} ${pgBadge(e.niv)}</span>
+    <span class="d">${quoi}${fait}</span>
+    <button type="button" data-pg-lancer="${n}" data-mode="${mode}" aria-label="Lancer ${esc(memoNom(n))}">▶</button>
+  </div>`;
+}
+
+function rendrePg() {
+  const auj = dateJour(), obj = PG_OBJ[pgReg.objectif], t = pgTaches(), proj = pgProjection();
+  const vTot = obj.reduce((s, n) => s + memoNb(n), 0);
+  const memNb = obj.filter((n) => pgEtat(n).niv >= 2).length;
+  const vMem = obj.filter((n) => pgEtat(n).niv >= 2).reduce((s, n) => s + memoNb(n), 0);
+  const finPrevue = proj.plan.length ? proj.plan[proj.plan.length - 1].fin : null;
+  $("#pgResume").innerHTML = `<b>${memNb}</b> / ${obj.length} sourates mémorisées · ${vMem} / ${vTot} versets<br>`
+    + (finPrevue ? `Objectif atteint le <b>${esc(pgFmt(finPrevue, true))}</b> à ce rythme` : "Objectif atteint, il reste à réviser. Bravo !");
+  $("#pgBarre").style.width = (vMem / vTot * 100) + "%";
+
+  // Aujourd'hui
+  const repos = !pgTravail(auj);
+  let h = repos ? `<p class="pg-vide">Jour de repos. Les révisions en retard restent disponibles.</p>` : "";
+  h += t.rev.map((n) => pgTache(n, "revision", false)).join("");
+  if (!repos) h += t.appr.map((n) => pgTache(n, "apprentissage", pgEtat(n).der === auj)).join("");
+  h += t.faites.map((n) => pgTache(n, "revision", true)).join("");
+  if (!h) h = `<p class="pg-vide">Rien de prévu aujourd'hui.</p>`;
+  else if (!repos && !t.rev.length && t.faites.length) h = `<p class="pg-vide">Toutes les révisions du jour sont faites.</p>` + h;
+  $("#pgJour").innerHTML = h;
+
+  // Calendrier : 14 prochains jours, puis le plan complet
+  const jours = [];
+  for (let k = 0; k < 14; k++) {
+    const d = pgPlus(auj, k);
+    if (!pgTravail(d)) { jours.push(`<div class="pg-cal-j repos"><span class="j">${esc(pgFmt(d))}</span><span>Repos</span></div>`); continue; }
+    const rev = pgNums().filter((n) => pgSuivi[n].niv >= 2 && pgSuivi[n].proch && (k === 0 ? pgSuivi[n].proch <= d : pgSuivi[n].proch === d));
+    const app = [...new Set(proj.parJour[d] || [])];
+    const parts = [];
+    if (rev.length) parts.push(`${rev.length} révision${rev.length > 1 ? "s" : ""} <small>(${rev.map((n) => esc(memoNom(n))).join(", ")})</small>`);
+    if (app.length) parts.push(`Apprendre : ${app.map((n) => esc(memoNom(n))).join(", ")}`);
+    jours.push(`<div class="pg-cal-j"><span class="j">${esc(pgFmt(d))}</span><span>${parts.join("<br>") || "<small>Libre</small>"}</span></div>`);
+  }
+  let alerte = "";
+  if (pgReg.cible && proj.versets) {
+    let nbJ = 0;
+    for (let d = auj; d <= pgReg.cible && nbJ < 5000; d = pgPlus(d, 1)) if (pgTravail(d)) nbJ++;
+    const besoin = nbJ ? Math.ceil(proj.versets / nbJ) : Infinity;
+    alerte = !nbJ ? "La date cible est déjà passée."
+      : finPrevue <= pgReg.cible ? `En avance sur la date cible (${esc(pgFmt(pgReg.cible, true))}). Il suffirait de ${besoin} versets par jour.`
+      : `Pour finir avant le ${esc(pgFmt(pgReg.cible, true))}, il faut ${besoin} nouveaux versets par jour de travail (actuellement ${pgReg.vpj}).`;
+  }
+  const plan = proj.plan.slice(0, 40).map((p) => `<li><span>${p.n}. ${esc(memoNom(p.n))}</span><span>${p.deb === p.fin ? esc(pgFmt(p.deb)) : esc(pgFmt(p.deb)) + " → " + esc(pgFmt(p.fin))}</span></li>`).join("");
+  $("#pgCal").innerHTML = jours.join("")
+    + (alerte ? `<p class="pg-alerte">${alerte}</p>` : "")
+    + (plan ? `<h2 class="pg-h">Plan d'apprentissage</h2><ol class="pg-plan">${plan}</ol>${proj.plan.length > 40 ? `<p class="memo-note">… et ${proj.plan.length - 40} autres sourates.</p>` : ""}` : "");
+
+  // Suivi
+  $("#pgLegende").innerHTML = PG_NIV.slice(1).map((N, i) => `<span class="pg-niv" style="--c:${N.c}">${esc(N.nom)} ×${String(N.coef).replace(".", ",")}</span>`).join("");
+  const liste = $("#pgTout").checked
+    ? [...obj, ...MEMO_SOURATES.map((s) => s[0]).filter((n) => !obj.includes(n))]
+    : [...obj, ...pgNums().filter((n) => !obj.includes(n) && pgSuivi[n].niv > 0).sort((a, b) => a - b)];
+  $("#pgSuivi").innerHTML = liste.map((n) => {
+    const e = pgEtat(n);
+    const d = e.niv >= 2 ? `Révision ${pgDans(e.proch)} · ${e.seances || 0} séance${(e.seances || 0) > 1 ? "s" : ""} · ×${pgReps(e.niv)}`
+      : e.niv === 1 ? "En cours d'apprentissage" : "";
+    return `<div class="pg-ligne" style="--c:${PG_NIV[e.niv].c}"><span class="t">${pgTitre(n)}</span><span class="d">${d}</span>
+      <select data-pg-niv="${n}" aria-label="Niveau pour ${esc(memoNom(n))}">${PG_NIV.map((N, i) => `<option value="${i}"${i === e.niv ? " selected" : ""}>${esc(N.nom)}</option>`).join("")}</select></div>`;
+  }).join("");
+
+  const r = pgReg.rappel;
+  $("#pgRappel").checked = r.on && notifAutorisee();
+  $("#pgRappelH").value = r.heure;
+  $("#pgRappelEtat").textContent = !notifPossible()
+    ? "Notifications non disponibles ici. Sur iPhone : Partager, puis « Sur l'écran d'accueil », et ouvrez l'application depuis l'icône."
+    : Notification.permission === "denied" ? "Notifications refusées dans les réglages du téléphone." : "";
+}
+
+function pgDefinirNiveau(n, niv) {
+  if (!niv) { delete pgSuivi[n]; pgSauver(); return rendrePg(); }
+  const e = Object.assign({ seances: 0 }, pgSuivi[n], { niv, interv: PG_NIV[niv].interv });
+  e.proch = niv === 1 ? dateJour() : pgJourLeger(1, Math.max(1, e.interv));
+  pgSuivi[n] = e; pgSauver(); rendrePg();
+}
+
+let pgEvalN = null;
+function pgFinSeance(n) {
+  pgEvalN = n;
+  $("#memoEval").hidden = false;
+  $("#memoEval").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+function pgEvaluer(n, k) {
+  const auj = dateJour(), e = Object.assign({ niv: 0, interv: 0, seances: 0 }, pgSuivi[n]), avant = e.niv;
+  if (avant <= 1) { e.niv = [1, 2, 3][k]; e.interv = [1, 1, 2][k]; }
+  else if (k === 0) { e.niv = Math.max(1, avant - 1); e.interv = 1; }
+  else if (k === 1) e.interv = PG_NIV[avant].interv;
+  else { e.niv = Math.min(5, avant + 1); e.interv = avant === 5 ? Math.min(60, Math.max(15, e.interv || 15) * 2) : PG_NIV[e.niv].interv; }
+  e.seances++; e.der = auj; e.proch = pgProchainTravail(pgPlus(auj, e.interv));
+  pgSuivi[n] = e; pgSauver();
+  $("#memoEval").hidden = true; pgEvalN = null; memo.prog = null; memoMaj();
+  rendrePg();
+  toast(`${memoNom(n)} : ${PG_NIV[e.niv].nom.toLowerCase()}. Prochaine séance ${pgFmt(e.proch, true)}.`);
+  $("#pg").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+async function pgLancer(n, mode) {
+  const e = pgEtat(n);
+  if (e.niv === 0) { pgSuivi[n] = { niv: 1, interv: 1, seances: 0, proch: dateJour() }; pgSauver(); rendrePg(); }
+  memo.prog = { mode, reps: pgReps(e.niv) };
+  $("#memoEval").hidden = true;
+  $("#memoSourate").value = n;
+  $("#memoLecteur").scrollIntoView({ behavior: "smooth", block: "start" });
+  await memoChoisir(n);
+  if (!memo.texte || memo.n !== n) return;
+  if (mode === "revision") memoAller(0, true); else memoReprendre();
+}
+
+async function pgVerifierRappel() {
+  const r = pgReg.rappel, auj = dateJour();
+  if (!r.on || !notifAutorisee() || r.envoye === auj || !pgTravail(auj)) return;
+  const debut = minutesDe(r.heure), m = maintenantMin();
+  if (m < debut || m >= debut + RAPPEL_DELAI_MIN) return;
+  const t = pgTaches();
+  if (!t.rev.length && !t.appr.length) return;
+  r.envoye = auj; pgSauver();
+  const body = [t.rev.length ? `${t.rev.length} sourate${t.rev.length > 1 ? "s" : ""} à réviser : ${t.rev.slice(0, 4).map(memoNom).join(", ")}` : "",
+    t.appr.length ? `À apprendre : ${memoNom(t.appr[0])}` : ""].filter(Boolean).join(" · ");
+  const options = { body, tag: "rappel-memo", icon: "alphabet/icons/icon-192.png", data: { url: location.href.split("#")[0] } };
+  try {
+    const reg = "serviceWorker" in navigator ? await navigator.serviceWorker.getRegistration() : null;
+    if (reg) await reg.showNotification("Révision des sourates", options); else new Notification("Révision des sourates", options);
+  } catch { toast("Rappel impossible à afficher sur cet appareil."); }
+}
+
+function initPg() {
+  $("#pgObjectif").value = pgReg.objectif;
+  $("#pgVpj").value = pgReg.vpj; $("#pgCible").value = pgReg.cible;
+  $("#pgBase").value = pgReg.base; $("#pgMult").value = String(pgReg.mult);
+  $("#pgJours").innerHTML = PG_JOURS.map(([d, l]) => `<label><input type="checkbox" value="${d}"${pgReg.jours.includes(d) ? " checked" : ""}>${l}</label>`).join("");
+  const borne = (v, min, max, d) => Math.min(max, Math.max(min, Number(v) || d));
+  const majReg = () => {
+    pgReg.objectif = $("#pgObjectif").value;
+    pgReg.vpj = borne($("#pgVpj").value, 1, 100, 5);
+    pgReg.cible = $("#pgCible").value;
+    pgReg.base = borne($("#pgBase").value, 1, 20, 3);
+    pgReg.mult = Number($("#pgMult").value) || 1;
+    pgReg.jours = [...document.querySelectorAll("#pgJours input:checked")].map((i) => Number(i.value));
+    pgSauver(); rendrePg();
+  };
+  ["#pgObjectif", "#pgVpj", "#pgCible", "#pgBase", "#pgMult", "#pgJours"].forEach((s) => $(s).addEventListener("change", majReg));
+  $("#pgTout").addEventListener("change", rendrePg);
+  $("#pgSuivi").addEventListener("change", (e) => { const s = e.target.closest("[data-pg-niv]"); if (s) pgDefinirNiveau(Number(s.dataset.pgNiv), Number(s.value)); });
+  $("#pgJour").addEventListener("click", (e) => { const b = e.target.closest("[data-pg-lancer]"); if (b) pgLancer(Number(b.dataset.pgLancer), b.dataset.mode); });
+  $("#memoEval").addEventListener("click", (e) => { const b = e.target.closest("[data-eval]"); if (b && pgEvalN) pgEvaluer(pgEvalN, Number(b.dataset.eval)); });
+  $("#pgRappel").addEventListener("change", async (e) => {
+    if (e.target.checked && !notifAutorisee()) {
+      const p = notifPossible() ? await Notification.requestPermission() : "unsupported";
+      if (p !== "granted") { e.target.checked = false; toast("Autorisez les notifications pour activer ce rappel."); }
+    }
+    pgReg.rappel.on = e.target.checked; pgSauver(); rendrePg(); pgVerifierRappel();
+  });
+  $("#pgRappelH").addEventListener("change", (e) => {
+    if (!/^\d{2}:\d{2}$/.test(e.target.value)) return;
+    pgReg.rappel.heure = e.target.value; pgReg.rappel.envoye = ""; pgSauver(); pgVerifierRappel();
+  });
+  rendrePg();
+  pgVerifierRappel();
+  setInterval(pgVerifierRappel, 60000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { pgVerifierRappel(); if (!$("#vueMemo").hidden) rendrePg(); } });
+}
+initPg();
+
 
 const VUES = ["mots", "duas", "savoir", "pensees", "ramadan", "omra", "recherche", "revision", "noms", "memo", "illustre"];
 afficherVue(location.hash === "#invocations" ? "duas" : location.hash === "#savoir" ? "savoir" : location.hash === "#illustre" ? "illustre" : VUES.includes(store.get("vc-vue", "mots")) ? store.get("vc-vue", "mots") : "mots");
