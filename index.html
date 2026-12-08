@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mots du Coran</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mots du Coran">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="alphabet/icons/apple-touch-icon.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -524,6 +528,16 @@
   </div>
 </div>
 <main class="gutter mx-auto max-w-6xl" style="padding-block: 24px 48px;">
+  <section id="rappels" class="rounded-2xl p-4 mb-6" style="border:1px solid var(--line);background:var(--surface)" aria-labelledby="rappelsTitre">
+    <h2 id="rappelsTitre" class="font-semibold mb-1">Rappels quotidiens</h2>
+    <p class="muted text-sm mb-3">Une notification pour les invocations du matin et du soir. Elle part quand l'application est ouverte à l'heure prévue, ou dans l'heure qui suit si vous l'ouvrez plus tard.</p>
+    <div id="rappelsLignes" class="grid gap-3 sm:grid-cols-2"></div>
+    <div class="flex flex-wrap gap-2 mt-3 items-center">
+      <button id="rappelsActiver" class="chip rounded-full px-4 py-2 text-sm" type="button" hidden>Autoriser les notifications</button>
+      <button id="rappelsTester" class="chip rounded-full px-4 py-2 text-sm" type="button" hidden>Tester une notification</button>
+    </div>
+    <p id="rappelsEtat" class="muted text-xs mt-3"></p>
+  </section>
   <p id="emptyDuas" class="muted text-center py-16" hidden>Aucune invocation ne correspond à votre recherche.</p>
   <div id="gridDuas" class="grid gap-6 lg:grid-cols-2"></div>
   <p class="muted text-xs mt-8 max-w-3xl">Quand l'invocation est un verset, le bouton ▶ joue sa récitation par le récitateur choisi. Les références renvoient aux recueils de hadiths (numérotation courante).</p>
@@ -5605,6 +5619,122 @@ $("#themeBtn").addEventListener("click", () => {
   majBoutonTheme();
 });
 majBoutonTheme();
+
+/* ---------- Rappels matin et soir ----------
+   Les notifications web ne peuvent pas être programmées à l'avance sans serveur : le rappel part
+   quand la page est ouverte (ou revient au premier plan) à l'heure prévue. Sur iPhone, il faut
+   ajouter l'application à l'écran d'accueil (iOS 16.4 ou plus récent). */
+const RAPPELS = {
+  matin: { titre: "Invocations du matin", heure: "07:00", ids: ["sayyid", "hasbiya", "bismillah", "kursi", "hamd-reveil"] },
+  soir:  { titre: "Invocations du soir", heure: "18:00", ids: ["sayyid", "hasbiya", "bismillah", "kursi", "kalimat"] }
+};
+const RAPPEL_DELAI_MIN = 60; // un rappel n'est plus envoyé plus d'une heure après l'heure prévue
+const rappelsEtat = store.get("vc-rappels", { matin: { on: false, heure: "07:00" }, soir: { on: false, heure: "18:00" }, envoye: {} });
+const sauverRappels = () => store.set("vc-rappels", rappelsEtat);
+const notifPossible = () => "Notification" in window;
+const notifAutorisee = () => notifPossible() && Notification.permission === "granted";
+const minutesDe = (h) => { const [a, b] = h.split(":").map(Number); return a * 60 + b; };
+const maintenantMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
+
+function invocationDuRappel(type) {
+  const ids = RAPPELS[type].ids;
+  const jour = Math.floor(Date.now() / 86400000); // change chaque jour
+  return INVOCATIONS.find((x) => x.id === ids[jour % ids.length]) || INVOCATIONS.find((x) => x.id === ids[0]);
+}
+
+async function envoyerRappel(type) {
+  const d = invocationDuRappel(type);
+  const titre = RAPPELS[type].titre;
+  const options = {
+    body: d.titre + (d.repetition ? " · " + d.repetition : ""),
+    tag: "rappel-" + type,
+    icon: "alphabet/icons/icon-192.png",
+    data: { url: location.href.split("#")[0] }
+  };
+  // Via le service worker (requis sur mobile), sinon notification directe
+  const reg = "serviceWorker" in navigator ? await navigator.serviceWorker.getRegistration() : null;
+  if (reg) return reg.showNotification(titre, options);
+  return new Notification(titre, options);
+}
+
+function verifierRappels() {
+  if (!notifAutorisee()) return;
+  const aujourdhui = dateJour();
+  const maint = maintenantMin();
+  for (const type of ["matin", "soir"]) {
+    const r = rappelsEtat[type];
+    if (!r.on || rappelsEtat.envoye[type] === aujourdhui) continue;
+    const debut = minutesDe(r.heure);
+    if (maint >= debut && maint < debut + RAPPEL_DELAI_MIN) {
+      rappelsEtat.envoye[type] = aujourdhui;
+      sauverRappels();
+      envoyerRappel(type).catch(() => toast("Rappel impossible à afficher sur cet appareil."));
+    }
+  }
+}
+
+function rendreRappels() {
+  $("#rappelsLignes").innerHTML = ["matin", "soir"].map((type) => {
+    const r = rappelsEtat[type];
+    return `<div class="flex items-center justify-between gap-3 rounded-xl px-3 py-2" style="border:1px solid var(--line)">
+      <label class="text-sm flex items-center gap-2"><input type="checkbox" data-rappel="${type}" ${r.on ? "checked" : ""}> ${esc(RAPPELS[type].titre)}</label>
+      <input type="time" data-heure="${type}" value="${r.heure}" class="field rounded-lg px-2 py-1 text-sm" aria-label="Heure du rappel ${type === "matin" ? "du matin" : "du soir"}">
+    </div>`;
+  }).join("");
+  const etat = $("#rappelsEtat");
+  const bAct = $("#rappelsActiver"), bTest = $("#rappelsTester");
+  bAct.hidden = true; bTest.hidden = true;
+  if (!notifPossible()) {
+    etat.textContent = "Notifications non disponibles dans ce navigateur. Sur iPhone : touchez Partager, puis « Sur l'écran d'accueil », et ouvrez l'application depuis cette icône.";
+  } else if (Notification.permission === "granted") {
+    etat.textContent = "Notifications autorisées.";
+    bTest.hidden = false;
+  } else if (Notification.permission === "denied") {
+    etat.textContent = "Notifications refusées. Réactivez-les dans les réglages du téléphone pour cette application.";
+  } else {
+    etat.textContent = "Autorisez les notifications pour recevoir les rappels.";
+    bAct.hidden = false;
+  }
+}
+
+$("#rappels").addEventListener("change", async (e) => {
+  const cb = e.target.closest("[data-rappel]");
+  if (cb) {
+    const type = cb.dataset.rappel;
+    if (cb.checked && !notifAutorisee()) {
+      const p = notifPossible() ? await Notification.requestPermission() : "unsupported";
+      if (p !== "granted") { cb.checked = false; toast("Autorisez les notifications pour activer ce rappel."); }
+    }
+    rappelsEtat[type].on = cb.checked;
+    sauverRappels();
+    rendreRappels();
+    verifierRappels();
+    return;
+  }
+  const h = e.target.closest("[data-heure]");
+  if (h && /^\d{2}:\d{2}$/.test(h.value)) {
+    const type = h.dataset.heure;
+    rappelsEtat[type].heure = h.value;
+    delete rappelsEtat.envoye[type];
+    sauverRappels();
+    verifierRappels();
+  }
+});
+$("#rappelsActiver").addEventListener("click", async () => {
+  if (!notifPossible()) return;
+  await Notification.requestPermission();
+  rendreRappels();
+  verifierRappels();
+});
+$("#rappelsTester").addEventListener("click", () => {
+  const type = new Date().getHours() < 12 ? "matin" : "soir";
+  envoyerRappel(type).catch(() => toast("Notification impossible à afficher sur cet appareil."));
+});
+rendreRappels();
+verifierRappels();
+setInterval(verifierRappels, 60000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) verifierRappels(); });
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 
 if ("speechSynthesis" in window) speechSynthesis.getVoices(); // précharge la liste des voix
 $("#noteLien").hidden = !MODE_LIEN;
