@@ -1,16 +1,21 @@
 /* Iqra : « Le Coran mot à mot »
    Données : coran/NNN.json (générées par outils/construire_coran.py) et coran/sourates.js.
-   Audio des versets : everyayah.com. Audio mot à mot : audio.qurancdn.com (quran.com). */
+   Audio des versets : everyayah.com. Audio mot à mot : audio.qurancdn.com (quran.com).
+   Lecture synchronisée : fichier de la sourate entière et minutage de chaque mot (api.quran.com),
+   pour surligner le mot récité en même temps que l'audio. */
 'use strict';
 
+/* qdc : identifiant de la récitation sur api.quran.com (audio de la sourate + minutage mot à mot). */
 const RECITATEURS = [
-  { id: 'husary-lent', nom: 'Al-Husary, lent (pour apprendre)', base: 'https://everyayah.com/data/Husary_Muallim_128kbps/' },
-  { id: 'husary', nom: 'Mahmoud Al-Husary', base: 'https://everyayah.com/data/Husary_128kbps/' },
-  { id: 'afasy', nom: 'Mishary Al-Afasy', base: 'https://everyayah.com/data/Alafasy_128kbps/' },
-  { id: 'sudais', nom: 'Abdul Rahman Al-Sudais', base: 'https://everyayah.com/data/Abdurrahmaan_As-Sudais_192kbps/' },
-  { id: 'minshawi', nom: 'Al-Minshawi', base: 'https://everyayah.com/data/Minshawy_Murattal_128kbps/' },
+  { id: 'husary-lent', nom: 'Al-Husary, lent (pour apprendre)', base: 'https://everyayah.com/data/Husary_Muallim_128kbps/', qdc: 12 },
+  { id: 'husary', nom: 'Mahmoud Al-Husary', base: 'https://everyayah.com/data/Husary_128kbps/', qdc: 6 },
+  { id: 'afasy', nom: 'Mishary Al-Afasy', base: 'https://everyayah.com/data/Alafasy_128kbps/', qdc: 7 },
+  { id: 'sudais', nom: 'Abdul Rahman Al-Sudais', base: 'https://everyayah.com/data/Abdurrahmaan_As-Sudais_192kbps/', qdc: 3 },
+  { id: 'minshawi', nom: 'Al-Minshawi', base: 'https://everyayah.com/data/Minshawy_Murattal_128kbps/', qdc: 9 },
 ];
 const AUDIO_MOT = 'https://audio.qurancdn.com/wbw/';
+const API_MINUTAGE = 'https://api.quran.com/api/v4/chapter_recitations/';
+const VITESSES = [1, 0.75, 0.5];
 const PAR_PAGE = 10;
 const NATURES = {
   N: { label: 'Nom', cls: 'nom' },
@@ -38,9 +43,11 @@ const Coran = {
   prefs() { return Store.state.coran || {}; },
   setPrefs(p) { Store.set({ coran: Object.assign({}, Store.state.coran, p) }); },
   stop() {
+    if (this.sync && this.sync.garde) { this.sync.garde = false; return; } // changement de page pendant la lecture suivie
+    Sync.fin();
     if (this.audio) { this.audio.onended = null; this.audio.onerror = null; this.audio.pause(); this.audio = null; }
     this.lecture = null;
-    $$('.verset.joue, .mot-ar.joue, .tuile.joue').forEach(e => e.classList.remove('joue'));
+    $$('.verset.joue, .mot-ar.joue, .tuile.joue, .eq-part.joue').forEach(e => e.classList.remove('joue'));
     $$('.btn-reciter.on').forEach(b => { b.classList.remove('on'); b.lastChild.textContent = b.dataset.label; });
     const g = $('#ecouter-tout'); if (g) { g.classList.remove('on'); g.lastChild.textContent = 'Écouter la sourate'; }
   },
@@ -68,6 +75,7 @@ const Coran = {
     });
   },
   jouerMot(s, v, w, el, texte) {
+    if (this.sync && this.sync.s === s && Sync.allerAuMot(v, w)) return;
     this.stop();
     $$('.mot-ar.joue, .tuile.joue').forEach(e => e.classList.remove('joue'));
     $$(`[data-mot="${s}:${v}:${w}"]`).forEach(e => e.classList.add('joue'));
@@ -75,7 +83,8 @@ const Coran = {
       $$(`[data-mot="${s}:${v}:${w}"]`).forEach(e => e.classList.remove('joue'));
     });
   },
-  async jouerVerset(s, v, suite) {
+  async jouerVerset(s, v, suite, sansSync) {
+    if (v > 0 && !sansSync && this.prefs().suivi !== false) return Sync.lire(s, v, suite);
     const el = $('#v-' + v);
     this.stop();
     this.lecture = { s, v, suite };
@@ -99,7 +108,7 @@ const Coran = {
       if (d && next <= d.v.length) {
         const page = Math.floor((next - 1) / PAR_PAGE) + 1;
         if (page !== UI.page) { UI.autoplay = next; go('#/coran/' + s + '/' + page); return; }
-        this.jouerVerset(s, next, true);
+        this.jouerVerset(s, next, true, true);
       } else this.stop();
     } else if (suite) this.stop();
   },
@@ -161,7 +170,7 @@ async function renderSourate() {
   const page = Math.max(1, Math.min(pages, UI.page || 1));
   const debut = (page - 1) * PAR_PAGE + 1, fin = Math.min(nv, page * PAR_PAGE);
 
-  const selRec = h('select', { class: 'select', 'aria-label': 'Récitateur', onchange: e => { Coran.setPrefs({ recitateur: e.target.value }); Coran.stop(); } },
+  const selRec = h('select', { class: 'select', 'aria-label': 'Récitateur', onchange: e => { Coran.setPrefs({ recitateur: e.target.value }); if (Coran.sync) Coran.sync.garde = false; Coran.stop(); } },
     RECITATEURS.map(r => h('option', { value: r.id, selected: r.id === Coran.recitateur().id }, r.nom)));
   const selVerset = h('select', { class: 'select', 'aria-label': 'Aller au verset', onchange: e => { const v = +e.target.value; const p = Math.floor((v - 1) / PAR_PAGE) + 1; UI.cible = v; go('#/coran/' + s + '/' + p); } },
     Array.from({ length: nv }, (_, i) => h('option', { value: i + 1, selected: i + 1 === debut }, 'Verset ' + (i + 1))));
@@ -186,14 +195,14 @@ async function renderSourate() {
     h('section', { class: 'card sourate-bar' },
       h('button', { class: 'btn btn-dark', id: 'ecouter-tout', onclick: () => { if (Coran.lecture && Coran.lecture.suite) Coran.stop(); else Coran.jouerVerset(s, debut, true); } }, icon('play'), h('span', null, 'Écouter la sourate')),
       h('div', { class: 'sb-selects' }, selRec, selVerset),
-      h('div', { class: 'chips' }, opt('trad', 'Traduction'), opt('mots', 'Mots en tuiles'), opt('compo', 'Mots composés'))),
+      h('div', { class: 'chips' }, opt('suivi', 'Suivre mot à mot'), opt('trad', 'Traduction'), opt('mots', 'Mots en tuiles'), opt('compo', 'Mots composés'))),
     nav(),
     liste,
     nav(),
     h('div', { class: 'legende' },
       h('span', { class: 'nat nom' }, 'Nom'), h('span', { class: 'nat verbe' }, 'Verbe'), h('span', { class: 'nat petit' }, 'Petit mot'),
       h('small', null, 'Petit mot : préposition, pronom, particule… Touche une tuile pour l\'écouter.')),
-    h('p', { class: 'foot muted' }, 'Traduction du sens : Muhammad Hamidullah. Nature des mots : Quranic Arabic Corpus. Récitation : everyayah.com, mots : quran.com.'),
+    h('p', { class: 'foot muted' }, 'Traduction du sens : Muhammad Hamidullah. Nature des mots : Quranic Arabic Corpus. Récitation : everyayah.com, mots et minutage mot à mot : quran.com.'),
   );
 
   let d;
@@ -218,7 +227,8 @@ async function renderSourate() {
   Coran.setPrefs({ lues, derniere: { s, v: debut } });
 
   if (UI.cible) { const el = $('#v-' + UI.cible); UI.cible = null; if (el) { el.scrollIntoView({ block: 'start' }); setTimeout(() => el.scrollIntoView({ block: 'start' }), 350); } }
-  if (UI.autoplay) { const v = UI.autoplay; UI.autoplay = null; Coran.jouerVerset(s, v, true); }
+  if (UI.autoplay) { const v = UI.autoplay; UI.autoplay = null; Coran.jouerVerset(s, v, true, true); }
+  Sync.rafraichir();
 }
 
 function carteVerset(s, v, data) {
@@ -238,7 +248,7 @@ function carteVerset(s, v, data) {
         if (Coran.lecture && Coran.lecture.v === v) Coran.stop(); else Coran.jouerVerset(s, v, false);
       } }, icon('play'), h('span', null, label))),
     ligne,
-    h('p', { class: 'v-astuce' }, 'Touche un mot du verset pour l\'entendre seul.'),
+    h('p', { class: 'v-astuce' }, 'Touche un mot pour l\'entendre seul. Pendant la lecture, il fait sauter la récitation à ce mot.'),
     h('blockquote', { class: 'v-trad' }, data.fr, h('small', null, 'Traduction du sens : Muhammad Hamidullah')),
     h('div', { class: 'v-mots' }, h('h4', null, 'Les mots de ce verset'), tuiles),
     composes.length ? h('div', { class: 'v-compo' }, h('h4', null, composes.length > 1 ? 'Les mots composés' : 'Le mot composé'),
@@ -285,6 +295,180 @@ function explication(m) {
   if (tige && m[2]) out.push(h('span', null, 'Le cœur du mot, ', h('b', { class: 'ar' }, tige[0]), ', veut dire « ' + m[2] + ' »' + (m[4] ? ' (racine ' : '.'), m[4] ? h('b', { class: 'ar' }, m[4].split('').join(' ')) : null, m[4] ? ').' : ''));
   return out.flatMap((x, i) => i ? [' ', x] : [x]);
 }
+
+/* ---------- Lecture synchronisée mot à mot ----------
+   Un seul fichier audio par sourate (quran.com) et, pour chaque verset, le début et la fin de chaque mot
+   en millisecondes. Une boucle suit l'audio et surligne le mot récité, dans le verset et dans les tuiles. */
+const Sync = {
+  minutages: {}, // 'qdc:s' -> { url, versets: { v: { de, a, mots: [[w, de, a]] } } }
+  async minutage(s, qdc) {
+    const k = qdc + ':' + s;
+    if (this.minutages[k]) return this.minutages[k];
+    const r = await fetch(API_MINUTAGE + qdc + '/' + s + '?segments=true');
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const af = (await r.json()).audio_file || {};
+    const versets = {};
+    (af.timestamps || []).forEach(t => {
+      const v = +String(t.verse_key).split(':')[1];
+      const mots = (t.segments || []).filter(g => g.length >= 3).map(g => g.slice(-3).map(Number));
+      if (mots.some(g => g[0] === 0)) mots.forEach(g => g[0]++); // numérotation à partir de 0 sur certaines récitations
+      versets[v] = { de: +t.timestamp_from, a: +t.timestamp_to, mots };
+    });
+    if (!af.audio_url || !versets[1]) throw new Error('minutage indisponible');
+    return (this.minutages[k] = { url: af.audio_url, versets });
+  },
+  async lire(s, v, suite) {
+    const rec = Coran.recitateur();
+    Coran.stop();
+    const jeton = {};
+    this.jeton = jeton;
+    Coran.lecture = { s, v, suite, sync: true };
+    this.marquerBoutons(v, suite);
+    let m;
+    try { m = await this.minutage(s, rec.qdc); }
+    catch (e) {
+      if (this.jeton !== jeton) return;
+      Coran.lecture = null;
+      toast('Suivi mot à mot indisponible : lecture verset par verset.');
+      return Coran.jouerVerset(s, v, suite, true);
+    }
+    if (this.jeton !== jeton || !m.versets[v]) return; // arrêté pendant le chargement
+    Sound.unlock(); Sound.stop();
+    const a = new Audio(m.url);
+    a.preload = 'auto';
+    a.playbackRate = Coran.prefs().vitesse || 1;
+    const st = { s, a, m, v, w: 0, fin: suite ? 0 : v, boucle: false, garde: false, cle: '' };
+    Coran.sync = st;
+    Coran.audio = a;
+    const depart = m.versets[v].de / 1000;
+    const placer = () => { if (Math.abs(a.currentTime - depart) > 0.3) a.currentTime = depart; };
+    if (a.readyState >= 1) placer(); else a.addEventListener('loadedmetadata', placer, { once: true });
+    a.onended = () => { if (Coran.sync === st) { st.garde = false; Coran.stop(); } };
+    a.onerror = () => { if (Coran.sync === st) { st.garde = false; Coran.stop(); toast('Récitation indisponible. Vérifie ta connexion Internet.'); } };
+    a.onplay = a.onpause = () => this.majBarre();
+    a.ontimeupdate = () => this.suivre(); // relais quand l'écran ne se rafraîchit plus (écran verrouillé, autre onglet)
+    a.play().catch(err => {
+      if (Coran.sync !== st || (err && err.name === 'AbortError')) return;
+      if (err && err.name === 'NotAllowedError') { this.majBarre(); return toast('Touche ▶ en bas pour lancer le son 🔊'); }
+      st.garde = false; Coran.stop(); toast('Récitation indisponible. Vérifie ta connexion Internet.');
+    });
+    this.barre();
+    const boucle = () => { if (Coran.sync !== st) return; this.suivre(); st.raf = requestAnimationFrame(boucle); };
+    st.raf = requestAnimationFrame(boucle);
+  },
+  suivre() {
+    const st = Coran.sync; if (!st) return;
+    const a = st.a, t = a.currentTime * 1000, V = st.m.versets;
+    if (a.readyState < 1 || (st.w === 0 && t + 300 < V[st.v].de)) return; // pas encore placé au bon endroit
+    let v = st.v;
+    while (V[v + 1] && t >= V[v].a) v++;
+    while (v > 1 && t < V[v].de) v--;
+    if ((st.fin || st.boucle) && v !== st.v || st.fin && t >= V[st.v].a) {
+      if (st.boucle) { a.currentTime = V[st.v].de / 1000; st.w = 0; return; }
+      st.garde = false; return Coran.stop();
+    }
+    const mots = V[v].mots;
+    let w = st.v === v ? st.w : 0;
+    for (const [n, de, fin] of mots) if (t >= de && t < fin) { w = n; break; }
+    if (v !== st.v) { st.v = v; this.versetChange(); }
+    st.w = w;
+    this.surligner();
+  },
+  versetChange() {
+    const st = Coran.sync;
+    if (Coran.lecture) Coran.lecture.v = st.v;
+    const page = Math.floor((st.v - 1) / PAR_PAGE) + 1;
+    if (UI.view === 'sourate' && UI.sourate === st.s && page !== UI.page) { st.garde = true; go('#/coran/' + st.s + '/' + page); }
+    const P = Coran.prefs();
+    Coran.setPrefs({ lues: Object.assign({}, P.lues, { [st.s]: Math.max(st.v, (P.lues || {})[st.s] || 0) }), derniere: { s: st.s, v: st.v } });
+    this.majBarre();
+  },
+  surligner() {
+    const st = Coran.sync;
+    const cle = st.v + ':' + st.w;
+    if (cle === st.cle) return;
+    const vAvant = st.cle.split(':')[0];
+    st.cle = cle;
+    $$('.mot-ar.joue, .tuile.joue, .eq-part.joue').forEach(e => e.classList.remove('joue'));
+    if (String(st.v) !== vAvant) {
+      $$('.verset.joue').forEach(e => e.classList.remove('joue'));
+      $$('.btn-reciter.on').forEach(b => { b.classList.remove('on'); b.lastChild.textContent = b.dataset.label; });
+      this.marquerBoutons(st.v, !st.fin);
+      const el = $('#v-' + st.v);
+      if (el) {
+        const r = el.getBoundingClientRect();
+        if (r.top < 60 || r.top > innerHeight * 0.55) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+    if (st.w) $$(`[data-mot="${st.s}:${st.v}:${st.w}"]`).forEach(e => e.classList.add('joue'));
+    const mot = $(`.mot-ar[data-mot="${st.s}:${st.v}:${st.w}"]`), tuile = $(`.tuile[data-mot="${st.s}:${st.v}:${st.w}"]`);
+    const bm = $('#sync-mot'); if (bm) bm.textContent = mot ? mot.textContent : '';
+    const bs = $('#sync-sens'); if (bs) bs.textContent = tuile && tuile.title ? tuile.title : '';
+  },
+  marquerBoutons(v, suite) {
+    const el = $('#v-' + v);
+    if (el) { el.classList.add('joue'); const b = $('.btn-reciter', el); if (b) { b.classList.add('on'); b.lastChild.textContent = 'Arrêter'; } }
+    if (suite) { const g = $('#ecouter-tout'); if (g) { g.classList.add('on'); g.lastChild.textContent = 'Arrêter'; } }
+  },
+  // Après l'affichage d'une nouvelle page pendant la lecture : remettre les surlignages.
+  rafraichir() {
+    const st = Coran.sync;
+    if (!st || st.s !== UI.sourate) return;
+    st.cle = '';
+    this.surligner();
+  },
+  allerAuMot(v, w) {
+    const st = Coran.sync, V = st.m.versets[v];
+    const seg = V && V.mots.find(g => g[0] === w);
+    if (!seg) return false;
+    if (st.fin) st.fin = v;
+    st.a.currentTime = seg[1] / 1000;
+    if (st.a.paused) st.a.play().catch(() => {});
+    if (v !== st.v) { st.v = v; this.versetChange(); }
+    st.w = w;
+    this.surligner();
+    return true;
+  },
+  barre() {
+    const ancienne = $('#sync-barre'); if (ancienne) ancienne.remove();
+    const st = Coran.sync;
+    const b = h('div', { id: 'sync-barre', class: 'sync-barre', role: 'region', 'aria-label': 'Lecture en cours' },
+      h('button', { class: 'round small', id: 'sync-pause', 'aria-label': 'Pause', onclick: () => { if (st.a.paused) st.a.play().catch(() => {}); else st.a.pause(); } }),
+      h('div', { class: 'sync-info' },
+        h('span', { class: 'sync-haut' }, h('b', { id: 'sync-v' }), h('span', { id: 'sync-sens' })),
+        h('span', { class: 'ar', id: 'sync-mot', dir: 'rtl' })),
+      h('button', { class: 'sync-chip', id: 'sync-vitesse', 'aria-label': 'Changer la vitesse', onclick: () => {
+        const i = (VITESSES.indexOf(st.a.playbackRate) + 1) % VITESSES.length;
+        st.a.playbackRate = VITESSES[i]; Coran.setPrefs({ vitesse: VITESSES[i] }); this.majBarre();
+      } }),
+      h('button', { class: 'sync-chip', id: 'sync-boucle', 'aria-label': 'Répéter ce verset en boucle', onclick: () => { st.boucle = !st.boucle; this.majBarre(); } }, '🔁'),
+      h('button', { class: 'round small sync-stop', 'aria-label': 'Arrêter', onclick: () => { st.garde = false; Coran.stop(); }, html: '<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/></svg>' }));
+    document.body.append(b);
+    document.body.classList.add('sync-on');
+    this.majBarre();
+  },
+  majBarre() {
+    const st = Coran.sync; if (!st) return;
+    const p = $('#sync-pause');
+    if (p) { p.innerHTML = st.a.paused ? ICON.play : '<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/></svg>'; p.setAttribute('aria-label', st.a.paused ? 'Reprendre' : 'Pause'); }
+    const v = $('#sync-v'); if (v) v.textContent = st.s + ':' + st.v;
+    const x = $('#sync-vitesse'); if (x) x.textContent = '×' + String(st.a.playbackRate).replace('.', ',');
+    const r = $('#sync-boucle'); if (r) { r.classList.toggle('on', st.boucle); r.setAttribute('aria-pressed', st.boucle); }
+  },
+  fin() {
+    this.jeton = null;
+    const st = Coran.sync;
+    if (st) {
+      cancelAnimationFrame(st.raf);
+      st.a.onended = st.a.onerror = st.a.onplay = st.a.onpause = st.a.ontimeupdate = null;
+      st.a.pause();
+      if (Coran.audio === st.a) Coran.audio = null;
+      Coran.sync = null;
+    }
+    const b = $('#sync-barre'); if (b) b.remove();
+    document.body.classList.remove('sync-on');
+  },
+};
 
 const numAr = n => String(n).replace(/\d/g, c => '٠١٢٣٤٥٦٧٨٩'[c]);
 

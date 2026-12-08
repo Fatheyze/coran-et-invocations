@@ -485,7 +485,7 @@ body.wide { padding-bottom: 40px; }
 .tuile.verbe, .eq-part.verbe, .nat.verbe { --c: #12A88F; --l: #E4F8F3; }
 .tuile.petit, .eq-part.petit, .nat.petit { --c: #EE9A00; --l: #FFF3DA; }
 .tuile.nom, .eq-part.nom, .nat.nom { --c: #4A6CFF; --l: #EEF2FF; }
-.tuile.joue { transform: translateY(-3px) scale(1.04); box-shadow: 0 6px 0 var(--c); }
+.tuile.joue { transform: translateY(-3px) scale(1.04); box-shadow: 0 6px 0 var(--c); background: #FFF0C7; }
 .t-ar { font-size: 26px; line-height: 1.5; }
 .t-nat { font-size: 11px; font-weight: 900; color: #fff; background: var(--c); border-radius: 999px; padding: 1px 8px; }
 .t-sens { font-size: 13px; font-weight: 800; color: var(--ink); text-align: center; line-height: 1.2; }
@@ -506,6 +506,21 @@ body.wide { padding-bottom: 40px; }
 .legende small { width: 100%; text-align: center; color: var(--muted); }
 .nat { font-size: 13px; font-weight: 900; color: #fff; background: var(--c); border-radius: 999px; padding: 2px 12px; }
 body.sans-trad .v-trad, body.sans-mots .v-mots, body.sans-compo .v-compo { display: none; }
+.eq-part.total.joue { transform: scale(1.06); box-shadow: 0 5px 0 var(--c); }
+
+/* Lecture suivie mot à mot : barre en bas de l'écran */
+body.sync-on { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+.sync-barre { position: fixed; left: 50%; bottom: calc(10px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 60; width: min(640px, calc(100% - 16px)); display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: var(--ink); color: #fff; border-radius: 22px; box-shadow: 0 6px 0 #0F0B2A, 0 18px 40px -12px rgba(20, 10, 60, .55); }
+.sync-barre .round { flex: none; color: var(--ink); }
+.sync-info { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.2; }
+.sync-haut { display: flex; gap: 8px; align-items: baseline; font-size: 13px; white-space: nowrap; overflow: hidden; }
+.sync-haut b { color: #FFD36E; }
+.sync-haut span { overflow: hidden; text-overflow: ellipsis; opacity: .85; }
+#sync-mot { font-size: 26px; line-height: 1.5; min-height: 1.5em; text-align: start; color: #FFF0C7; }
+.sync-chip { flex: none; min-width: 44px; min-height: 40px; padding: 0 10px; border-radius: 999px; border: 2px solid rgba(255, 255, 255, .25); background: transparent; color: #fff; font: inherit; font-weight: 900; font-size: 14px; }
+.sync-chip.on { background: #FFD36E; border-color: #FFD36E; color: var(--ink); }
+.sync-stop svg { fill: currentColor; }
+
 @media (min-width: 900px) {
   .verset { padding: 22px 28px; }
   .tuile { min-width: 96px; }
