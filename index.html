@@ -129,6 +129,17 @@
   .fiche-preuve { font-size: 13px; color: var(--muted); margin-top: 2px; }
   .fiche-preuve .ar { font-size: 19px; }
   .omra-step { border-top: 1px solid var(--line); padding-top: 16px; }
+  .bt-chiffres { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  @media (min-width: 768px) { .bt-chiffres { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .bt-chiffres > div { padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+  .bt-chiffres b { font-family: var(--font-display); font-size: 22px; color: var(--gold-strong); line-height: 1.2; }
+  .bt-chiffres span { font-size: 12px; color: var(--muted); }
+  .bt-ligne { list-style: none; margin: 0; padding: 0 0 0 22px; position: relative; display: grid; gap: 14px; }
+  .bt-ligne::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--gold), var(--line)); }
+  .bt-etape { position: relative; min-width: 0; scroll-margin-top: 90px; }
+  .bt-etape::before { content: ""; position: absolute; left: -21px; top: 24px; width: 12px; height: 12px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px var(--bg); }
+  .bt-date { font-size: 12px; font-weight: 700; color: var(--gold-strong); border: 1px solid var(--gold); background: var(--gold-soft); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
+  #battuta { scroll-margin-top: 90px; }
   .fiche-corr { font-size: 13px; margin-top: 6px; padding: 6px 10px; border-radius: 10px; background: var(--gold-soft); color: var(--ink); }
   :root[data-theme="dark"] .dua-src { color: var(--gold); }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dua-src { color: var(--gold); } }
@@ -4654,7 +4665,7 @@ $("#gridOmra").addEventListener("click", (e) => {
 
 /* ---------- Recherche globale ---------- */
 const etatRecherche = { texte: "" };
-const LIBELLES_RECHERCHE = { mots: "Vocabulaire", duas: "Invocations", savoir: "Savoir", omra: "Omra" };
+const LIBELLES_RECHERCHE = { mots: "Vocabulaire", duas: "Invocations", savoir: "Savoir", omra: "Omra", battuta: "Ibn Battûta" };
 const coupe = (s, n = 140) => (s && s.length > n ? s.slice(0, n).trimEnd() + "…" : s || "");
 
 /* Cherche dans les mots, les invocations et les fiches. Les accents, voyelles (tashkil) et apostrophes sont ignorés. */
@@ -4682,6 +4693,10 @@ function resultatsRecherche(q) {
   for (const r of OMRA) {
     const texte = [r.titre, r.intro, ...r.etapes.map((e) => [e.titre, e.texte || "", ...e.invocations.map((v) => [v.arabe, v.phonetique, v.francais, v.note || ""].join(" "))].join(" "))].join(" ");
     if (norm(texte).includes(q)) res.push({ cat: "omra", titre: r.titre, texte: r.intro, go: "omra", fiche: r.id });
+  }
+  for (const e of window.BATTUTA || []) {
+    if (norm([e.date, e.lieu, e.titre, e.texte, "Ibn Battuta Battouta voyage Rihla"].join(" ")).includes(q))
+      res.push({ cat: "battuta", titre: e.titre, texte: e.date + " · " + e.lieu + " : " + e.texte, go: "omra", fiche: "battuta-" + e.id });
   }
   return res;
 }
@@ -6039,6 +6054,7 @@ afficherVue(location.hash === "#invocations" ? "duas" : location.hash === "#savo
 
 <script src="ramadan/ramadan.js"></script>
 <script src="pensees/pensees.js"></script>
+<script src="omra/ibn-battuta.js"></script>
 <script>
 /* Pensée du jour : une citation par jour, « Autre pensée » parcourt la liste, la recherche filtre les pensées. */
 (function () {
