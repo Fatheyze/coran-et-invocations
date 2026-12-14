@@ -890,6 +890,163 @@ const VOCAB_GROUPS = [
 🗣️ | قُلْ | qoul | dis !
 🎁 | أَجْر | adjr | une récompense
 ` },
+      { id: 'coran-noms', titre: 'Les noms de Dieu', ar: 'أَسْمَاء اللَّه', emoji: '✨', mots: `
+☮️ | السَّلَام | as-salâm | le Pacifique, la Paix
+👂 | السَّمِيع | as-samî‘ | Celui qui entend tout
+🌟 | الْحَمِيد | al-ḥamîd | digne de toutes les louanges
+🙏 | الشَّكُور | ash-shakûr | Celui qui est reconnaissant
+💪 | الْعَزِيز | al-‘azîz | le Tout-Puissant
+🦉 | الْحَكِيم | al-ḥakîm | le Sage
+🌸 | الْحَلِيم | al-ḥalîm | le Longanime, le Doux
+🔍 | الْخَبِير | al-khabîr | le Parfaitement Informé
+🎓 | الْعَلِيم | al-‘alîm | le Très-Savant
+⛰️ | الْعَلِيّ | al-‘alî | le Très-Haut, l'Exalté
+🏔️ | الْعَظِيم | al-‘aẓîm | le Suprême, le Majestueux
+🌺 | الْكَرِيم | al-karîm | le Généreux, le Très-Noble
+⚡ | الْقَدِير | al-qadîr | celui qui est capable de toutes choses
+🤝 | الْوَكِيل | al-wakîl | le Garant, celui qui a la charge de tout
+👁️ | الْبَصِير | al-baṣîr | le Voyant, le Clairvoyant
+🛡️ | الْحَفِيظ | al-ḥafîẓ | le Gardien, le Protecteur
+🔄 | التَّوَّاب | at-tawwâb | celui qui accepte le repentir
+🫶 | الرَّحْمَٰن | ar-raḥmân | le Miséricordieux, le Compatissant
+` },
+      { id: 'coran-qualites', titre: 'Qualités et comparaisons', ar: 'الصِّفَات وَالْمُقَارَنَات', emoji: '📐', mots: `
+💥 | أَشَدّ | ashadd | plus sévère, plus dur, plus intense
+🧑‍🏫 | أَعْلَم | a‘lam | plus savant, plus informé
+🔝 | أَكْبَر | akbar | plus grand
+➕ | أَكْثَر | aktharu | plus, le plus
+🎯 | أَقْرَب | aqrab | plus proche
+🏅 | أَحْسَن | aḥsan | meilleur
+🏛️ | أَحَقّ | aḥaqq | plus digne, plus en droit
+🙅 | أَظْلَم | aẓlam | plus injuste
+📉 | أَدْنَى | adnâ | plus près, inférieur
+🥇 | أَوْلَى | awlâ | plus digne, plus proche
+👍 | خَيْر | khayr | bien, meilleur
+👎 | شَرّ | sharr | mauvais, pire
+🚫 | حَرَام | ḥarâm | interdit, illégal
+🪨 | شَدِيد | shadîd | sévère, dur, fort
+😣 | أَلِيم | alîm | douloureux
+🔆 | مُبِين | mubîn | clair, explicite
+🥵 | حَمِيم | ḥamîm | bouillant, brûlant
+🧩 | جَمِيع | jamî‘ | tout, tous, entier
+⚖️ | سَوَاء | sawâ’ | même, pareil, égal
+` },
+      { id: 'coran-creation', titre: 'La création et les signes', ar: 'الْخَلْق وَالْآيَات', emoji: '🌌', mots: `
+🌍 | الْأَرْض | al-arḍ | la Terre
+🌤️ | السَّمَاء | as-samâ’ | le ciel (pl. les cieux)
+☀️ | الشَّمْس | ash-shams | le Soleil
+🌙 | الْقَمَر | al-qamar | la Lune
+🌃 | اللَّيْل | al-layl | la nuit
+🌞 | النَّهَار | an-nahâr | le jour, la lumière du jour
+🌊 | الْبَحْر | al-baḥr | la mer, l'étendue d'eau
+⛰️ | الْجَبَل | al-jabal | la montagne
+🌫️ | الْغَيْب | al-ghayb | l'invisible, le monde inconnu
+🏯 | الْمُلْك | al-mulk | la royauté, la souveraineté
+🏛️ | سُلْطَان | sulṭân | l'autorité, le pouvoir
+🌷 | الْفَضْل | al-faḍl | la grâce, le bienfait
+🌺 | نِعْمَة | ni‘ma | un bienfait, une faveur
+🚪 | إِذْن | idhn | la permission, l'autorisation
+🏋️ | قُوَّة | qouwwa | la force
+🌪️ | فِتْنَة | fitna | une épreuve, une tentation
+🧺 | مَتَاع | matâ‘ | un plaisir, une provision
+🔚 | عَاقِبَة | ‘âqiba | la fin, l'issue
+⏳ | أَجَل | ajal | un terme, un délai
+` },
+      { id: 'coran-foi', titre: 'Religion, foi et actes', ar: 'الدِّين وَالْأَعْمَال', emoji: '🕋', mots: `
+☪️ | إِسْلَام | islâm | la soumission à Dieu, l'islam
+📝 | شَهَادَة | shahâda | le témoignage
+🧾 | شَهِيد | shahîd | un témoin
+🤝 | عَهْد | ‘ahd | un engagement, un pacte
+📜 | حِكْمَة | ḥikma | la sagesse
+🎶 | حَمْد | ḥamd | la louange
+🎭 | بَاطِل | bâṭil | faux, vain, caduc
+🫡 | تَقْوَى | taqwâ | la piété, la crainte de Dieu
+🙇 | تَوْبَة | tawba | le repentir
+🚷 | ذَنْب | dhanb | un péché, une faute
+❌ | إِثْم | ithm | le péché, la transgression
+🚧 | جُنَاح | junâḥ | une faute, un péché
+🎖️ | ثَوَاب | thawâb | la récompense
+🏅 | جَزَاء | jazâ’ | la rétribution, la récompense
+⛓️ | عِقَاب | ‘iqâb | le châtiment, la punition
+📯 | قِيَامَة | qiyâma | la résurrection
+🫱 | لِقَاء | liqâ’ | la rencontre
+📎 | بَيِّنَة | bayyina | la preuve, l'évidence
+🏗️ | خَلْق | khalq | la création
+🛠️ | أَعْمَال | a‘mâl | les actes, les œuvres
+✅ | طَيِّبَة | ṭayyiba | une bonne chose
+⚠️ | سَيِّئَة | sayyi’a | une mauvaise action
+` },
+      { id: 'coran-personnes', titre: 'Personnes et prophètes', ar: 'الْأَشْخَاص وَالْأَنْبِيَاء', emoji: '👥', mots: `
+🌋 | لُوط | Lût | Lot
+🐑 | شُعَيْب | Shu‘ayb | Chou‘ayb
+👩 | وَالِدَة | wâlida | une mère
+🦶 | رِجْل | rijl | le pied
+♀️ | أُنْثَى | unthâ | une femelle
+⚔️ | عَدُوّ | ‘aduww | un ennemi
+⛔ | كَافِر | kâfir | un mécréant, un infidèle
+🚨 | مُجْرِم | mujrim | un criminel
+🧑‍⚖️ | وَلِيّ | waliyy | un allié, un protecteur
+🫱 | شَرِيك | sharîk | un associé
+🧑‍🤝‍🧑 | أُمَّة | umma | une communauté, une nation
+` },
+      { id: 'coran-verbes', titre: 'Les verbes du Coran', ar: 'الْأَفْعَال فِي الْقُرْآن', emoji: '📜', mots: `
+🛠️ | فَعَلَ | fa‘ala | faire
+🧱 | جَعَلَ | ja‘ala | faire, mettre, rendre
+🥊 | ضَرَبَ | ḍaraba | frapper, donner (un exemple)
+👀 | نَظَرَ | naẓara | regarder, attendre
+💭 | عَقَلَ | ‘aqala | comprendre, raisonner
+✒️ | غَفَرَ | ghafara | pardonner, effacer
+🎯 | قَدَرَ | qadara | décréter, avoir le pouvoir
+🤥 | كَذَبَ | kadhaba | mentir
+🪙 | كَسَبَ | kasaba | acquérir, gagner
+💭 | ظَنَّ | ẓanna | penser, supposer
+🧮 | حَسِبَ | ḥasiba | penser, compter
+😢 | حَزِنَ | ḥazina | être triste, affligé
+🎙️ | شَهِدَ | shahida | être présent, témoigner
+😠 | كَرِهَ | kariha | détester
+🌱 | حَيِيَ | ḥayiya | vivre
+⚰️ | مَاتَ | mâta | mourir
+🪑 | قَعَدَ | qa‘ada | s'asseoir
+📜 | نَزَّلَ | nazzala | faire descendre, révéler
+📮 | أَرْسَلَ | arsala | envoyer, mandater
+📤 | بَعَثَ | ba‘atha | envoyer, faire ressusciter
+🕊️ | رَفَعَ | rafa‘a | élever, hisser
+🎒 | حَمَلَ | ḥamala | porter, supporter
+🙅 | ظَلَمَ | ẓalama | être injuste, nuire
+🎯 | بَلَغَ | balagha | atteindre, parvenir
+🍃 | تَرَكَ | taraka | laisser, abandonner
+📢 | أَمَرَ | amara | ordonner, commander
+🔐 | أَمِنَ | amina | être en sécurité
+⚔️ | قَتَلَ | qatala | tuer, combattre
+🫡 | أَطَاعَ | aṭâ‘a | obéir
+🧎 | سَجَدَ | sajada | se prosterner
+🙏 | شَكَرَ | shakara | être reconnaissant, remercier
+✔️ | صَدَقَ | ṣadaqa | dire la vérité, être vrai
+🖋️ | وَصَفَ | waṣafa | décrire
+👩‍🏫 | عَلَّمَ | ‘allama | enseigner
+💡 | بَيَّنَ | bayyana | expliquer, rendre clair
+✨ | زَيَّنَ | zayyana | embellir, orner
+🌌 | سَبَّحَ | sabbaha | glorifier
+⚠️ | أَنْذَرَ | andhara | avertir, alerter
+🎉 | بَشَّرَ | bashshara | annoncer une bonne nouvelle
+🔧 | أَصْلَحَ | aṣlaḥa | réformer, réparer
+🌪️ | أَفْسَدَ | afsada | corrompre, semer le désordre
+` },
+      { id: 'coran-petits-mots', titre: 'Les petits mots du Coran', ar: 'الْحُرُوف وَالْأَدَوَات', emoji: '🔗', mots: `
+⏪ | لَمْ | lam | ne... pas (passé)
+⏩ | لَنْ | lan | ne... pas (futur)
+🤷 | مَا | mâ | ne... pas, ce qui, ce que
+✅ | بَلَى | balâ | si, bien sûr (réponse positive)
+✂️ | إِلَّا | illâ | sauf, excepté
+🔀 | غَيْر | ghayr | autre, sans, hormis
+⬇️ | دُون | dûna | au-dessous de, sans
+📦 | وَرَاء | warâ’ | derrière, après
+⭕ | حَوْل | ḥawl | autour
+🗺️ | حَيْثُ | ḥaythu | là où, à l'endroit où
+📆 | يَوْمَئِذٍ | yawma’idhin | ce jour-là
+➡️ | أَيْمَن | aymân | droite
+⬅️ | شِمَال | shimâl | gauche
+` },
     ],
   },
   {
