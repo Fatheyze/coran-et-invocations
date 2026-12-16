@@ -490,45 +490,90 @@
   .il-niv-tag.n1 { background: color-mix(in srgb, var(--ok) 16%, transparent); color: var(--ok); }
   .il-niv-tag.n2 { background: var(--gold-soft); color: var(--gold-strong); }
   .il-niv-tag.n3 { background: color-mix(in srgb, var(--hl) 14%, transparent); color: var(--hl); }
+
+  /* ---------- Navigation : un accueil en grille, une seule barre, un menu sur ordinateur ---------- */
+  :root { --hdr: 56px; --menu: 252px; }
+  .band.barre { position: sticky; top: 0; z-index: 20; background: var(--surface); background-image: none; color: var(--ink); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top, 0px); }
+  .barre .in { height: var(--hdr); display: flex; align-items: center; gap: 8px; }
+  .barre .logo { font-family: var(--font-display); font-size: 19px; color: var(--ink); white-space: nowrap; }
+  .barre .titre { font-weight: 700; font-size: 16.5px; min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .barre .retour { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin-inline-start: -8px; border-radius: 12px; color: var(--gold-strong); font-size: 30px; line-height: 1; font-weight: 400; }
+  .barre .retour:hover { background: var(--gold-soft); }
+  .barre .outils { margin-inline-start: auto; display: flex; align-items: center; gap: 6px; flex: none; }
+  .barre .band-btn { border-color: var(--line); color: var(--ink); background: var(--surface); }
+  .barre .band-btn:hover { background: var(--gold-soft); }
+  .barre select { color: var(--ink); max-width: 140px; }
+  .barre select option { color: var(--ink); background: var(--surface); }
+  #themeBtn .lib { margin-inline-start: 4px; }
+  .barre [hidden] { display: none !important; }
+  body.sur-accueil .barre select { display: none; }
+  @media (max-width: 639px) { #themeBtn { width: 38px; height: 38px; padding: 0; } #themeBtn .lib { display: none; } .barre select { max-width: 112px; } }
+  .toolbar { top: calc(var(--hdr) + env(safe-area-inset-top, 0px)); }
+  :root:not([data-theme="dark"]) { --bg: #f7f5ef; --line: #e4e0d4; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #08122a; --line: #22345f; } }
+
+  /* Accueil */
+  .acc { padding-block: 22px 56px; }
+  .acc-hello { font-family: var(--font-display); font-size: 28px; line-height: 1.2; }
+  .acc-hello .ar { display: block; text-align: left; font-size: 22px; line-height: 1.5; color: var(--gold-strong); margin-top: 2px; }
+  .acc-cherche { position: relative; margin: 16px 0 14px; }
+  .acc-cherche span { position: absolute; inset-inline-start: 15px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+  .acc-cherche input { width: 100%; border-radius: 14px; padding: 13px 16px 13px 44px; font-size: 15.5px; }
+  .acc-rep { width: 100%; display: flex; align-items: center; gap: 14px; text-align: start; border-radius: 20px; padding: 16px 18px; background: var(--band); color: var(--band-ink); }
+  .acc-rep .e { font-size: 28px; flex: none; }
+  .acc-rep .t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .acc-rep small { opacity: .75; font-size: 12.5px; }
+  .acc-rep b { font-size: 16px; }
+  .acc-rep .barp { height: 6px; border-radius: 9px; background: rgba(255,255,255,.18); margin-top: 8px; overflow: hidden; }
+  .acc-rep .barp i { display: block; height: 100%; background: var(--band-gold); border-radius: 9px; }
+  .acc-rep .fl { font-size: 26px; opacity: .8; }
+  .acc-cols { display: grid; gap: 22px; margin-top: 24px; }
+  .acc-grp h2 { font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin: 0 0 8px 4px; }
+  .acc-liste { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .acc-item { display: flex; align-items: center; gap: 14px; width: 100%; text-align: start; padding: 12px 14px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+  .acc-item:last-child { border-bottom: 0; }
+  .acc-item:hover { background: color-mix(in srgb, var(--gold-soft) 45%, var(--surface)); }
+  .acc-item .i { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 20px; background: var(--gold-soft); }
+  .acc-item .t { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
+  .acc-item .t b { font-size: 15.5px; }
+  .acc-item .t small { color: var(--muted); font-size: 13px; }
+  .acc-item .fl { color: var(--muted); font-size: 24px; line-height: 1; }
+  @media (min-width: 760px) { .acc-cols { grid-template-columns: 1fr 1fr; align-items: start; } .acc-hello { font-size: 32px; } }
+
+  /* Menu latéral (ordinateur) */
+  .menu { display: none; }
+  @media (min-width: 1100px) {
+    body { padding-left: var(--menu); }
+    .menu { display: flex; flex-direction: column; position: fixed; z-index: 30; inset: 0 auto 0 0; width: var(--menu); background: var(--surface); border-right: 1px solid var(--line); padding: 18px 12px 24px; overflow-y: auto; }
+    .menu .logo { font-family: var(--font-display); font-size: 20px; padding: 4px 10px 16px; }
+    .menu h3 { font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin: 14px 10px 4px; }
+    .menu .m { display: flex; align-items: center; gap: 10px; width: 100%; text-align: start; padding: 7px 10px; border-radius: 10px; color: var(--ink); font-weight: 600; font-size: 14.5px; text-decoration: none; }
+    .menu .m:hover { background: color-mix(in srgb, var(--gold-soft) 55%, transparent); }
+    .menu .m[aria-selected="true"] { background: var(--band); color: var(--band-ink); }
+    .menu .m .ext { margin-inline-start: auto; opacity: .5; font-size: 12px; }
+    .barre .logo { display: none; }
+    body.sur-accueil .barre .titre-accueil { display: block; }
+  }
 </style>
 </head>
 <body>
 
-<header class="band">
-  <div class="gutter mx-auto max-w-6xl" style="padding-block: 28px 30px;">
-    <div class="flex flex-wrap items-start justify-between gap-4">
-      <div class="min-w-0">
-        <p class="eyebrow">Vocabulaire coranique · par fréquence</p>
-        <h1 class="text-3xl sm:text-4xl mt-1">Les mots qui reviennent le plus</h1>
-        <p class="mt-2 max-w-xl opacity-80">Apprenez d'abord les mots les plus fréquents du Coran. Écoutez chaque mot, puis un verset récité où il apparaît.</p>
-      </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <label for="reciter" class="sr-only">Récitateur</label>
-        <select id="reciter" class="band-btn rounded-full px-3 py-2 text-sm"></select>
-        <button id="themeBtn" class="band-btn rounded-full px-4 py-2 text-sm" type="button" aria-label="Changer de thème">Thème</button>
-      </div>
+<nav class="menu" id="menu" aria-label="Menu principal"></nav>
+
+<header class="band barre">
+  <div class="gutter mx-auto max-w-6xl in">
+    <button id="btnRetour" class="retour" type="button" aria-label="Retour à l'accueil" hidden>‹</button>
+    <span id="barreLogo" class="logo">Coran &amp; Invocations</span>
+    <span id="barreTitre" class="titre" hidden></span>
+    <div class="outils">
+      <label for="reciter" class="sr-only">Récitateur</label>
+      <select id="reciter" class="band-btn rounded-full px-3 py-2 text-sm"></select>
+      <button id="themeBtn" class="band-btn rounded-full px-3 py-2 text-sm" type="button" aria-label="Changer de thème">☾</button>
     </div>
   </div>
 </header>
 
-<nav class="tabs" aria-label="Sections">
-  <div class="gutter mx-auto max-w-6xl flex gap-2 sm:gap-3" role="tablist" style="padding-block: 12px 14px;">
-    <button class="tab rounded-2xl px-2 py-2" type="button" role="tab" data-vue="mots" aria-selected="true"><span class="ic" aria-hidden="true">📖</span>Vocabulaire</button>
-    <button class="tab rounded-2xl px-2 py-2" type="button" role="tab" data-vue="duas" aria-selected="false"><span class="ic" aria-hidden="true">🤲</span>Invocations</button>
-    <button class="tab rounded-2xl px-2 py-2" type="button" role="tab" data-vue="savoir" aria-selected="false"><span class="ic" aria-hidden="true">💡</span>Savoir</button>
-    <button class="tab rounded-2xl px-2 py-2" type="button" role="tab" data-vue="pensees" aria-selected="false"><span class="ic" aria-hidden="true">✨</span>Pensée du jour</button>
-    <button class="tab rounded-2xl px-2 py-2" type="button" role="tab" data-vue="meditations" aria-selected="false"><span class="ic" aria-hidden="true">🕯️</span>Méditations</button>
-    <button class="tab rounded-2xl px-2 py-2" type="button" role="tab" data-vue="ramadan" aria-selected="false"><span class="ic" aria-hidden="true">🌙</span>Ramadan</button>
-    <button class="tab rounded-2xl px-2 py-2" type="button" role="tab" data-vue="noms" aria-selected="false"><span class="ic" aria-hidden="true">📿</span>99 Noms</button>
-    <button class="tab rounded-2xl px-2 py-2" type="button" role="tab" data-vue="omra" aria-selected="false"><span class="ic" aria-hidden="true">🕋</span>Omra</button>
-    <button class="tab rounded-2xl px-2 py-2" type="button" role="tab" data-vue="recherche" aria-selected="false"><span class="ic" aria-hidden="true">🔎</span>Recherche</button>
-    <button class="tab rounded-2xl px-2 py-2" type="button" role="tab" data-vue="revision" aria-selected="false"><span class="ic" aria-hidden="true">🔁</span>Révision</button>
-    <button class="tab rounded-2xl px-2 py-2" type="button" role="tab" data-vue="illustre" aria-selected="false"><span class="ic" aria-hidden="true">🎨</span>Coran illustré</button>
-    <button class="tab rounded-2xl px-2 py-2" type="button" role="tab" data-vue="memo" aria-selected="false"><span class="ic" aria-hidden="true">🧠</span>Mémoire</button>
-    <a class="tab rounded-2xl px-2 py-2" href="./alphabet/"><span class="ic" aria-hidden="true">🔤</span>Apprendre l'arabe</a>
-    <a class="tab rounded-2xl px-2 py-2" href="./alphabet/#/coran"><span class="ic" aria-hidden="true">🕌</span>Coran mot à mot</a>
-  </div>
-</nav>
+<div id="vueAccueil" hidden></div>
 
 <div id="vueMots">
 <div class="gutter mx-auto max-w-6xl flex gap-2" style="padding-top: 12px;" role="group" aria-label="Affichage du vocabulaire">
@@ -5967,7 +6012,8 @@ function medOuvrir(id) {
 function afficherVue(vue) {
   stopTout();
   document.querySelectorAll("[data-vue]").forEach((t) => t.setAttribute("aria-selected", t.dataset.vue === vue));
-  document.querySelector(`[data-vue="${vue}"]`)?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  $("#vueAccueil").hidden = vue !== "accueil";
+  majBarre(vue);
   $("#vueMots").hidden = vue !== "mots";
   $("#vueDuas").hidden = vue !== "duas";
   $("#vueSavoir").hidden = vue !== "savoir";
@@ -5986,16 +6032,114 @@ function afficherVue(vue) {
   if (vue === "memo" && !memo.texte) memoChoisir(Number($("#memoSourate").value));
   if (vue === "memo" && typeof rendrePg === "function") rendrePg();
   if (vue === "revision") rendreRevision();
-  store.set("vc-vue", vue);
+  if (vue === "accueil") rendreAccueil();
+  vueCourante = vue;
+  if (vue !== "accueil" && vue !== "recherche") store.set("vc-vue", vue);
 }
-document.querySelectorAll("[data-vue]").forEach((t) => t.addEventListener("click", () => { afficherVue(t.dataset.vue); window.scrollTo(0, 0); }));
+
+/* ---------- Accueil en grille, barre unique et menu ---------- */
+const RUBRIQUES = [
+  { nom: "Apprendre", items: [
+    { vue: "mots", ic: "📖", t: "Vocabulaire", s: "Les mots du Coran, du plus fréquent au plus rare" },
+    { href: "./alphabet/", ic: "🔤", t: "Lire l'arabe", s: "Alphabet, grammaire et phrases (Iqra)" },
+    { vue: "revision", ic: "🔁", t: "Révision", s: "Les cartes à revoir aujourd'hui" },
+    { vue: "memo", ic: "🧠", t: "Mémoriser", s: "Apprendre une sourate par cœur" } ] },
+  { nom: "Coran", items: [
+    { href: "./alphabet/#/coran", ic: "🕌", t: "Coran mot à mot", s: "Les 114 sourates, mot par mot, avec le son" },
+    { vue: "illustre", ic: "🎨", t: "Coran illustré", s: "Le Coran résumé en fiches et en quiz" } ] },
+  { nom: "Invocations", items: [
+    { vue: "duas", ic: "🤲", t: "Invocations", s: "Matin, soir, prière et vie de tous les jours" },
+    { vue: "noms", ic: "📿", t: "Les 99 Noms", s: "Les noms d'Allah, leur sens et le son" } ] },
+  { nom: "Méditer", items: [
+    { vue: "pensees", ic: "✨", t: "Pensée du jour", s: "Une parole à méditer chaque jour" },
+    { vue: "meditations", ic: "🕯️", t: "Méditations", s: "Ibn al-Qayyim, versets commentés" },
+    { vue: "savoir", ic: "💡", t: "Savoir", s: "Des fiches courtes à retenir" } ] },
+  { nom: "Saisons", items: [
+    { vue: "ramadan", ic: "🌙", t: "Ramadan", s: "Récits des pieux prédécesseurs" },
+    { vue: "omra", ic: "🕋", t: "Omra et Hajj", s: "Le guide et les récits de voyage" } ] },
+];
+const VUE_INFO = { recherche: { ic: "🔎", t: "Recherche" } };
+RUBRIQUES.forEach((r) => r.items.forEach((it) => { if (it.vue) VUE_INFO[it.vue] = it; }));
+let vueCourante = null;
+
+function majBarre(vue) {
+  const accueil = vue === "accueil";
+  document.body.classList.toggle("sur-accueil", accueil);
+  $("#btnRetour").hidden = accueil;
+  $("#barreLogo").hidden = !accueil;
+  $("#barreTitre").hidden = accueil;
+  $("#barreTitre").textContent = accueil ? "" : (VUE_INFO[vue]?.t || "");
+  document.title = accueil ? "Coran & Invocations" : `${VUE_INFO[vue]?.t || ""} · Coran & Invocations`;
+  document.querySelectorAll("#menu [data-vue]").forEach((t) => t.setAttribute("aria-selected", t.dataset.vue === vue));
+}
+
+function lienRubrique(it, cls, contenu) {
+  return it.href
+    ? `<a class="${cls}" href="${it.href}">${contenu}</a>`
+    : `<button class="${cls}" type="button" data-vue="${it.vue}">${contenu}</button>`;
+}
+
+function rendreMenu() {
+  $("#menu").innerHTML = `<div class="logo">Coran &amp; Invocations</div>
+    <button class="m" type="button" data-vue="accueil"><span>🏠</span>Accueil</button>
+    <button class="m" type="button" data-vue="recherche"><span>🔎</span>Rechercher</button>
+    ${RUBRIQUES.map((r) => `<h3>${r.nom}</h3>${r.items.map((it) => lienRubrique(it, "m", `<span>${it.ic}</span>${it.t}${it.href ? '<span class="ext" aria-hidden="true">↗</span>' : ""}`)).join("")}`).join("")}`;
+}
+
+function rendreAccueil() {
+  const der = VUE_INFO[store.get("vc-vue", "mots")] && store.get("vc-vue", "mots") !== "recherche" ? store.get("vc-vue", "mots") : "mots";
+  const info = VUE_INFO[der];
+  let detail = info.s, barre = "";
+  if (der === "mots") {
+    const n = Number($("#learnedCount")?.textContent || 0), tot = Number($("#totalCount")?.textContent || 0);
+    if (tot) { detail = `${n} mot${n > 1 ? "s" : ""} appris sur ${tot}`; barre = `<div class="barp"><i style="width:${Math.round((n / tot) * 100)}%"></i></div>`; }
+  }
+  $("#vueAccueil").innerHTML = `<main class="gutter mx-auto max-w-6xl acc">
+    <h1 class="acc-hello">As-salâmu ʿalaykum<span class="ar" lang="ar">السَّلَامُ عَلَيْكُمْ</span></h1>
+    <div class="acc-cherche"><span aria-hidden="true">🔎</span>
+      <label for="accRecherche" class="sr-only">Rechercher partout</label>
+      <input id="accRecherche" type="search" autocomplete="off" class="field" placeholder="Rechercher un mot, une invocation…">
+    </div>
+    <button class="acc-rep" type="button" data-vue="${der}">
+      <span class="e" aria-hidden="true">${info.ic}</span>
+      <span class="t"><small>Reprendre</small><b>${info.t}</b><small>${detail}</small>${barre}</span>
+      <span class="fl" aria-hidden="true">›</span>
+    </button>
+    <div class="acc-cols">${RUBRIQUES.map((r) => `<section class="acc-grp"><h2>${r.nom}</h2><div class="acc-liste">${r.items.map((it) => lienRubrique(it, "acc-item", `<span class="i" aria-hidden="true">${it.ic}</span><span class="t"><b>${it.t}</b><small>${it.s}</small></span><span class="fl" aria-hidden="true">›</span>`)).join("")}</div></section>`).join("")}</div>
+  </main>`;
+  $("#accRecherche").addEventListener("input", (e) => {
+    const q = e.target.value;
+    if (!q.trim()) return;
+    e.target.value = "";
+    aller("recherche");
+    const g = $("#searchGlobal");
+    g.value = q; g.dispatchEvent(new Event("input")); g.focus();
+  });
+}
+
+function aller(vue) {
+  if (vue === vueCourante) { window.scrollTo(0, 0); return; }
+  afficherVue(vue);
+  history.pushState({ vue, p: 1 }, "", location.pathname + location.search);
+  window.scrollTo(0, 0);
+}
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-vue]");
+  if (t) aller(t.dataset.vue);
+});
+$("#btnRetour").addEventListener("click", () => { if (history.state && history.state.p) history.back(); else aller("accueil"); });
+addEventListener("popstate", (e) => {
+  if (e.state && e.state.vue) { afficherVue(e.state.vue); window.scrollTo(0, 0); }
+  else if (!location.hash) afficherVue("accueil");
+});
+rendreMenu();
 
 /* ---------- Thème clair / sombre ---------- */
 const root = document.documentElement;
 const themeSauve = store.get("vc-theme", null);
 if (themeSauve) root.dataset.theme = themeSauve;
 const estSombre = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-const majBoutonTheme = () => ($("#themeBtn").textContent = estSombre() ? "☀ Mode clair" : "☾ Mode sombre");
+const majBoutonTheme = () => ($("#themeBtn").innerHTML = estSombre() ? '☀<span class="lib">Mode clair</span>' : '☾<span class="lib">Mode sombre</span>');
 $("#themeBtn").addEventListener("click", () => {
   root.dataset.theme = estSombre() ? "light" : "dark";
   store.set("vc-theme", root.dataset.theme);
@@ -6701,8 +6845,13 @@ function initPg() {
 initPg();
 
 
-const VUES = ["mots", "duas", "savoir", "pensees", "meditations", "ramadan", "omra", "recherche", "revision", "noms", "memo", "illustre"];
-afficherVue(location.hash === "#invocations" ? "duas" : location.hash === "#savoir" ? "savoir" : location.hash === "#illustre" ? "illustre" : location.hash.startsWith("#meditations") ? "meditations" : VUES.includes(store.get("vc-vue", "mots")) ? store.get("vc-vue", "mots") : "mots");
+const VUES = ["accueil", "mots", "duas", "savoir", "pensees", "meditations", "ramadan", "omra", "recherche", "revision", "noms", "memo", "illustre"];
+{
+  const h = location.hash;
+  const init = h === "#invocations" ? "duas" : h === "#savoir" ? "savoir" : h === "#illustre" ? "illustre" : h === "#vocabulaire" ? "mots" : h.startsWith("#meditations") ? "meditations" : "accueil";
+  afficherVue(init);
+  history.replaceState({ vue: init }, "", h.startsWith("#meditations/") ? location.href : location.pathname + location.search);
+}
 if (location.hash.startsWith("#meditations/")) medOuvrir(decodeURIComponent(location.hash.slice(13)));
 addEventListener("hashchange", () => { if (location.hash.startsWith("#meditations")) { afficherVue("meditations"); if (location.hash.length > 13) medOuvrir(decodeURIComponent(location.hash.slice(13))); } });
 </script>

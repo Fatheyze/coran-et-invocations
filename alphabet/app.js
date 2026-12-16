@@ -173,6 +173,7 @@ function renderHome() {
   const cur = Store.state.currentStep;
 
   put(app, 
+    h('a', { class: 'retour-site', href: '../' }, h('span', { 'aria-hidden': 'true' }, '‹'), 'Accueil général'),
     h('header', { class: 'home-head' },
       h('div', { class: 'brand' },
         h('div', { class: 'logo' }, h('span', { class: 'ar' }, 'ح')),
@@ -219,7 +220,7 @@ function renderHome() {
 
     typeof Gram !== 'undefined' ? Gram.homeSection() : null,
 
-    h('a', { class: 'card link-card', href: '../index.html' },
+    h('a', { class: 'card link-card', href: '../#vocabulaire' },
       h('span', { class: 'emoji' }, '📖'),
       h('span', null, h('b', null, 'Les mots du Coran'), h('small', null, 'Une fois les lettres connues, entraîne-toi avec le vocabulaire coranique.')),
       h('span', { class: 'ic', html: ICON.arrowR })),
