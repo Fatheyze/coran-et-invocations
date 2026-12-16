@@ -575,3 +575,7 @@ body.sync-on { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 /* Choix de la voix (réglages) */
 .voice-pick { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 10px 0; flex-wrap: wrap; }
 .voice-pick .seg { display: flex; gap: 6px; }
+
+/* Lien vers l'accueil général (Coran & Invocations) */
+.retour-site { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 10px; padding: 6px 12px 6px 8px; border-radius: 999px; font-weight: 800; font-size: 14px; color: var(--ink, #221a3d); background: rgba(255,255,255,.7); border: 1px solid rgba(0,0,0,.08); text-decoration: none; }
+.retour-site span { font-size: 22px; line-height: 1; }
