@@ -2393,6 +2393,12 @@ const INVOCATIONS = [
     francais: "Seigneur, accorde-nous une belle part dans ce monde, une belle part dans l'au-delà, et protège-nous du châtiment du Feu.",
     source: "Sourate Al-Baqara 2:201",
     coran: { sourate: 2, versets: [201] } },
+  { id: "naft-mouawwidhat", theme: "Protection", titre: "Le naft avec les Mu'awwidhât quand quelqu'un de la famille est malade",
+    arabe: "كَانَ رَسُولُ اللَّهِ ﷺ إِذَا مَرِضَ أَحَدٌ مِنْ أَهْلِهِ نَفَثَ عَلَيْهِ بِالْمُعَوِّذَاتِ",
+    phonetique: "Kâna Rasûlu-llâhi ṣallâ-llâhu 'alayhi wa sallam, idhâ marida aḥadun min ahlihi, nafatha 'alayhi bi-l-mu'awwidhât.",
+    francais: "D'après 'Âïcha (qu'Allah l'agrée) : lorsque l'un des membres de sa famille tombait malade, le Messager d'Allah ﷺ soufflait sur lui en récitant les sourates protectrices.",
+    source: "Sahîh Muslim 2192",
+    note: "Naft : un souffle léger, sans salive, moindre que le tafl. Manière de procéder : joindre les paumes, souffler légèrement dedans, réciter Al-Ikhlâs et les deux Mu'awwidhât (Al-Falaq et An-Nâs), puis passer les mains sur le corps. Les Mu'awwidhât sont Al-Falaq et An-Nâs ; elles ont été regroupées ainsi car on y cherche protection auprès d'Allah." },
   { id: "lailaha100", theme: "Protection", titre: "À répéter 100 fois par jour : une protection totale", repetition: "100 fois par jour",
     arabe: "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
     phonetique: "Lâ ilâha illa-llâhu wahdahu lâ sharîka lah, lahu-l-mulku wa lahu-l-hamdu, wa huwa 'alâ kulli shay'in qadîr.",
@@ -2716,6 +2722,20 @@ const SAVOIR = [
       { arabe: "", phonetique: "", role: "Protection quotidienne : récite Âyat al-Kursî avant de dormir, et les trois Qul (Al-Ikhlâs, Al-Falaq, An-Nâs) matin et soir.",
         preuve: "Fiche Arkann, protection matin et soir" }
     ] },
+  { id: "routine-matin", titre: "Routine du matin : les pratiques religieuses",
+    intro: "Les pratiques religieuses d'une journée qui commence tôt. Les conseils médicaux de la même publication (bicarbonate, antiparasitaire, shot au curcuma, guérison du cancer) ne sont pas repris : leur efficacité n'est pas établie.",
+    items: [
+      { arabe: "", phonetique: "", role: "Tahajjud : la prière de la nuit, avant l'aube (Fajr). Voir la fiche « La prière de la nuit : Salat at-Tahajjud ».",
+        preuve: "Fiche Salat at-Tahajjud" },
+      { arabe: "آيَةُ الْكُرْسِيِّ", phonetique: "Âyat al-Kursî", role: "Après la prière du Fajr, réciter Âyat al-Kursî. Celui qui la récite le matin est protégé jusqu'au soir.",
+        preuve: "Sahîh Al-Bukhârî 2311 (récit d'Abû Hurayra) · voir aussi la fiche « Âyat al-Kursî »", coran: { sourate: 2, versets: [255] } },
+      { arabe: "قُلْ هُوَ اللَّهُ أَحَدٌ · قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ · قُلْ أَعُوذُ بِرَبِّ النَّاسِ", phonetique: "Qul huwa-llâhu aḥad · Qul a'ûdhu bi-Rabbi-l-falaq · Qul a'ûdhu bi-Rabbi-n-nâs", role: "Réciter Al-Ikhlâs, Al-Falaq et An-Nâs, trois fois chacune, le matin et le soir.",
+        preuve: "Sunan Abî Dâwûd 5082 · Sunan At-Tirmidhî 3575 (à vérifier)", coran: { sourate: 112, versets: [1, 2, 3, 4] } },
+      { arabe: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ", phonetique: "Subhâna-llâhi wa bi-hamdih", role: "Dhikr à répéter pendant la marche du matin. Le dire cent fois par jour est une grande récompense.",
+        preuve: "Sahîh Al-Bukhârî 6405 · Sahîh Muslim 2691 (à vérifier)" },
+      { arabe: "", phonetique: "", role: "Marche de dhikr d'environ 30 minutes : pendant la marche, répéter le dhikr et penser à Allah, sans y mêler les conseils médicaux de la capture.",
+        preuve: "Conseil pratique" }
+    ] },
   { id: "gratitude", titre: "La gratitude, une cause de bienfaits",
     intro: "Apprendre à reconnaître les bienfaits d'Allah, à les apprécier et à Le remercier au quotidien.",
     items: [
@@ -2735,7 +2755,7 @@ const SAVOIR = [
         preuve: "Sources" }
     ] },
   { id: "purification-fluides", titre: "Purification : les fluides qui sortent de l'homme",
-    intro: "Résumé de la règle de purification selon la capture. Chaque fluide a son propre traitement. Les références sont à vérifier auprès d'un savant avant d'être diffusées.",
+    intro: "Résumé des règles de purification d'après le cheikh Muhammad ibn Sâlih al-'Uthaymin (12e rencontre mensuelle, reprise dans la capture). Chaque fluide a son propre traitement. Les références sont à vérifier auprès d'un savant avant d'être diffusées.",
     items: [
       { arabe: "وَدْي", phonetique: "Wadî", role: "Liquide épais qui sort parfois après un effort ou à l'idée de ce qui est aimé. Il rend nécessaire de laver le sexe et de refaire les ablutions (wudû').",
         preuve: "La capture indique « le nettoyage de l'organe suffit » ; le wadî demande aussi de refaire les ablutions. Référence à vérifier." },
