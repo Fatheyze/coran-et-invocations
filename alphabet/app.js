@@ -138,6 +138,7 @@ window.addEventListener('hashchange', render);
 
 function render() {
   document.body.classList.remove('g-mode');
+  if (typeof Entr !== 'undefined' && Entr.route()) return; // Entraînement des lettres (entrainement.js)
   if (typeof Trad !== 'undefined' && Trad.route()) return; // Fiches de traduction (traduction.js)
   if (typeof Phrases !== 'undefined' && Phrases.route()) return; // Une phrase en arabe (phrases.js)
   if (typeof Vocab !== 'undefined' && Vocab.route()) return; // partie Vocabulaire (vocab.js)
@@ -225,6 +226,10 @@ function renderHome() {
         h('b', null, 'Le Coran mot à mot'),
         h('small', null, 'Les 114 sourates : écoute chaque verset, touche un mot pour l\'entendre, vois sa nature, son sens et sa décomposition.'),
         h('span', { class: 'bl-ar ar' }, 'بِسْمِ ٱللَّهِ')),
+      h('a', { class: 'big-link entr', href: '#/entrainement' },
+        h('b', null, 'Entraînement des lettres'),
+        h('small', null, 'Les 28 lettres avec leurs formes (début, milieu, fin, isolée). Touche une carte pour l\'entendre, puis marque-la « Appris ».'),
+        h('span', { class: 'bl-ar ar' }, 'ألف با تا')),
       h('a', { class: 'big-link vocab', href: '#/vocab' },
         h('b', null, 'Le vocabulaire'),
         h('small', null, typeof VOCAB_THEMES !== 'undefined' ? VOCAB_THEMES.reduce((a, t) => a + t.words.length, 0) + ' mots du quotidien en ' + VOCAB_THEMES.length + ' thèmes, en images et avec le son, et des jeux à étoiles.' : 'Des mots du quotidien en images, avec le son.'),
