@@ -1,7 +1,7 @@
 /* Service worker : met l'app en cache pour qu'elle marche hors ligne.
    Change VERSION à chaque mise à jour des fichiers. */
-const VERSION = 'iqra-v26';
-const CORE = ['./', 'index.html', 'app.css', 'app.js', 'data.js', 'store.js', 'config.js', 'account.js', 'audio.js', 'coran.js', 'vocab-data.js', 'vocab.js', 'vocab.css', 'coran/sourates.js', 'gram-data.js', 'grammaire.js', 'grammaire.css', 'phrases-data.js', 'phrases.js', 'phrases.css', 'traduction-data.js', 'traduction.js', 'traduction.css', 'onboarding.js', 'onboarding.css', 'mot-du-jour.js', 'mot-du-jour.css', 'alphabet-formes.js', 'alphabet-formes.css', 'decoupe.js', 'decoupe.css', 'manifest.webmanifest', 'survie.js', 'survie.css', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
+const VERSION = 'iqra-v27';
+const CORE = ['./', 'index.html', 'app.css', 'app.js', 'data.js', 'store.js', 'config.js', 'account.js', 'audio.js', 'coran.js', 'vocab-data.js', 'vocab.js', 'vocab.css', 'coran/sourates.js', 'gram-data.js', 'grammaire.js', 'grammaire.css', 'phrases-data.js', 'phrases.js', 'phrases.css', 'traduction-data.js', 'traduction.js', 'traduction.css', 'onboarding.js', 'onboarding.css', 'mot-du-jour.js', 'mot-du-jour.css', 'alphabet-formes.js', 'alphabet-formes.css', 'decoupe.js', 'decoupe.css', 'coran-quiz.js', 'coran-quiz.css', 'manifest.webmanifest', 'survie.js', 'survie.css', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));

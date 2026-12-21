@@ -141,6 +141,7 @@ function render() {
   if (typeof Trad !== 'undefined' && Trad.route()) return; // Fiches de traduction (traduction.js)
   if (typeof Phrases !== 'undefined' && Phrases.route()) return; // Une phrase en arabe (phrases.js)
   if (typeof Vocab !== 'undefined' && Vocab.route()) return; // partie Vocabulaire (vocab.js)
+  if (typeof CoranQuiz !== 'undefined' && CoranQuiz.route()) return; // quiz d'une sourate (coran-quiz.js)
   if (typeof Decoupe !== 'undefined' && Decoupe.route()) return; // découpe de lettres (decoupe.js)
   if (typeof Survie !== 'undefined' && Survie.route()) return; // mode survie (survie.js)
   if (typeof MotDuJour !== 'undefined' && MotDuJour.route()) return; // mot du jour (mot-du-jour.js)
