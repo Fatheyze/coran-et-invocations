@@ -1,0 +1,91 @@
+/* Iqra · Fiches de traduction (préfixe tr-). Bleu nuit et doré, comme l'app Coran. */
+
+:root {
+  --tr-bg: #0B1A3A; --tr-card: #112453; --tr-card-2: #1A2F63; --tr-line: #2A3F78;
+  --tr-gold: #D4A94F; --tr-gold-l: #F1D38E; --tr-ink: #F5EEDC; --tr-mute: #A9B6D6;
+}
+body.tr-page { background: var(--tr-bg); color: var(--tr-ink); }
+body.tr-page .blobs { display: none; }
+body.tr-page #app { max-width: 720px; padding-bottom: 40px; }
+.tr-head .vb-back, .tr-head .icon-btn { background: var(--tr-card); color: var(--tr-ink); border-color: var(--tr-line); box-shadow: 0 3px 0 #071229; }
+
+.tr-card { background: linear-gradient(160deg, #13295C 0%, var(--tr-card) 60%, #0F2049 100%); border: 1px solid #3A4A70; border-radius: 26px; padding: 22px 20px; box-shadow: 0 18px 40px -20px rgba(0, 0, 0, .6); }
+.tr-kicker { color: var(--tr-gold); font-weight: 800; font-size: 13px; letter-spacing: 1.6px; text-transform: uppercase; }
+.tr-card h1 { font-family: var(--title); font-size: 30px; line-height: 1.15; margin: 8px 0 4px; color: var(--tr-ink); overflow-wrap: anywhere; }
+.tr-sub { color: var(--tr-mute); margin: 0 0 16px; font-size: 15px; }
+.tr-card .ar { font-family: 'Noto Naskh Arabic', serif; }
+
+/* Accueil */
+.tr-hero p { color: var(--tr-mute); font-size: 15px; line-height: 1.5; margin: 6px 0 14px; }
+.tr-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 20px; border-radius: 14px; background: var(--tr-gold); color: #0B1A3A; font-weight: 900; font-size: 16px; box-shadow: 0 4px 0 #9C7A2E; text-align: center; }
+.tr-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #9C7A2E; }
+.tr-btn .ic { width: 18px; height: 18px; }
+.tr-group { display: flex; align-items: center; gap: 8px; font-family: var(--title); font-size: 21px; margin: 26px 4px 10px; color: var(--tr-gold-l); }
+.tr-group small { margin-left: auto; font-family: inherit; font-size: 13px; color: var(--tr-mute); font-weight: 800; }
+.tr-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.tr-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 16px; background: var(--tr-card); border: 1px solid var(--tr-line); color: var(--tr-ink); text-align: start; min-width: 0; }
+.tr-item:hover { border-color: var(--tr-gold); }
+.tr-item-n { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 14px; color: var(--tr-gold); border: 1.5px solid var(--tr-gold); }
+.tr-item.done .tr-item-n { background: var(--tr-gold); color: #0B1A3A; }
+.tr-item-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.tr-item-txt b { font-size: 16px; line-height: 1.25; overflow-wrap: anywhere; }
+.tr-item-txt .ar { font-size: 17px; line-height: 1.8; color: var(--tr-mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: right; }
+.tr-item > .ic { flex: none; width: 20px; height: 20px; color: var(--tr-gold); }
+.tr-foot { color: var(--tr-mute); }
+
+/* Fiche */
+.tr-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.tr-check { flex: none; width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--tr-gold); color: var(--tr-gold); font-size: 20px; font-weight: 900; background: transparent; }
+.tr-check.on { background: var(--tr-gold); color: #0B1A3A; }
+.tr-rule { background: var(--tr-card-2); border-left: 4px solid var(--tr-gold); border-radius: 12px; padding: 12px 14px; font-size: 16px; line-height: 1.6; }
+.tr-rule b { color: var(--tr-gold-l); }
+.tr-label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; color: var(--tr-gold); font-weight: 800; font-size: 13px; letter-spacing: 1.6px; text-transform: uppercase; margin: 22px 0 8px; }
+.tr-label small { color: var(--tr-mute); font-size: 12px; letter-spacing: 0; text-transform: none; font-weight: 700; }
+.tr-fr { background: var(--tr-card-2); border-radius: 14px; padding: 14px 16px; font-size: 19px; line-height: 1.4; }
+.tr-ar-row { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 14px; }
+.tr-ar { font-size: 34px; line-height: 1.9; text-align: center; color: var(--tr-ink); min-width: 0; overflow-wrap: anywhere; }
+.tr-phon { text-align: center; color: var(--tr-mute); font-size: 17px; margin: 0; font-style: italic; }
+.tr-verif { text-align: center; color: #F0B27A; font-size: 13px; margin: 8px 0 0; }
+
+.tr-play { flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--tr-gold); color: #0B1A3A; padding: 11px; box-shadow: 0 3px 0 #9C7A2E; }
+.tr-play.big { width: 50px; height: 50px; padding: 13px; }
+.tr-play .ic { width: 100%; height: 100%; }
+.tr-play.on { animation: readpulse 1.2s ease-in-out infinite; background: var(--tr-gold-l); }
+
+.tr-words { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.tr-word { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 76px; max-width: 46%; padding: 6px 10px 10px; border-radius: 14px; background: var(--tr-card-2); border: 1px solid var(--tr-line); color: var(--tr-ink); }
+.tr-word:active { border-color: var(--tr-gold); }
+.tr-word .ar { font-size: 26px; line-height: 1.8; color: var(--tr-gold-l); }
+.tr-w-tr { font-size: 14px; color: var(--tr-mute); font-style: italic; text-align: center; overflow-wrap: anywhere; }
+.tr-w-fr { font-size: 14px; font-weight: 800; text-align: center; line-height: 1.25; overflow-wrap: anywhere; }
+.tr-cons { margin: 12px 0 0; font-size: 15px; line-height: 1.5; color: var(--tr-ink); }
+.tr-cons b { color: var(--tr-gold-l); }
+
+.tr-others { display: flex; flex-direction: column; gap: 10px; }
+.tr-other { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; background: var(--tr-card-2); }
+.tr-other-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.tr-other-fr { font-size: 15px; }
+.tr-other .ar { font-size: 24px; line-height: 1.8; text-align: right; color: var(--tr-gold-l); overflow-wrap: anywhere; }
+.tr-other-tr { font-size: 14px; color: var(--tr-mute); font-style: italic; overflow-wrap: anywhere; }
+
+.tr-learn { width: 100%; margin-top: 22px; }
+.tr-learn.on { background: transparent; color: var(--tr-gold); border: 2px solid var(--tr-gold); box-shadow: none; }
+.tr-prog { margin-top: 18px; display: flex; flex-direction: column; gap: 6px; color: var(--tr-mute); font-size: 14px; }
+.tr-bar { height: 8px; border-radius: 999px; background: var(--tr-line); overflow: hidden; }
+.tr-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--tr-gold), var(--tr-gold-l)); border-radius: inherit; }
+.tr-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 12px; }
+.tr-nav button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 4px; color: var(--tr-ink); font-weight: 800; font-size: 15px; background: none; }
+.tr-nav .ic { width: 18px; height: 18px; }
+
+/* Carte sur l'accueil de Iqra */
+.big-link.trad { background: linear-gradient(135deg, #0F2049, #1A2F63); box-shadow: 0 6px 0 #071229; }
+.big-link.trad b { color: #F1D38E; }
+.big-link.trad .bl-tag { background: #D4A94F; color: #0B1A3A; }
+@media (min-width: 640px) { .big-link.trad { grid-column: 1 / -1; min-height: 150px; } .big-link.trad small { max-width: 52ch; } }
+
+@media (max-width: 420px) {
+  .tr-card { padding: 18px 14px; border-radius: 22px; }
+  .tr-card h1 { font-size: 26px; }
+  .tr-ar { font-size: 28px; }
+  .tr-kicker, .tr-label { letter-spacing: 1px; }
+}
