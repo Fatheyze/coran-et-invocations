@@ -25,6 +25,14 @@ const Vocab = (() => {
     Store.set({ vocabSeen: Object.assign({}, seenMap(), { [w.ar]: 1 }) });
   }
   const seenCount = t => t.words.filter(isSeen).length;
+  // « Appris » : marque volontaire, distincte du simple fait d'avoir touché la carte
+  const learnedMap = () => Store.state.vocabLearned || {};
+  const isLearned = w => !!learnedMap()[w.ar];
+  function toggleLearned(w) {
+    const m = Object.assign({}, learnedMap());
+    if (m[w.ar]) delete m[w.ar]; else m[w.ar] = 1;
+    Store.set({ vocabLearned: m });
+  }
   const themeStars = t => LEVELS.reduce((a, l) => a + Store.getStars(starKey(t), l.id), 0);
   const allStars = () => VOCAB_THEMES.reduce((a, t) => a + themeStars(t), 0);
   const showTr = () => !!Store.state.vocabTr;
@@ -145,13 +153,18 @@ const Vocab = (() => {
         h('label', { class: 'vb-switch' }, trInput, h('i'), h('span', null, 'Aide à la lecture (phonétique)'))),
       h('p', { class: 'vb-hint muted' }, 'Touche une carte pour entendre le mot.'),
       h('div', { class: 'vb-grid' }, t.words.map((w, k) => h('button', {
-        class: 'vb-card' + (isSeen(w) ? ' seen' : ''), 'data-k': k,
+        class: 'vb-card' + (isSeen(w) ? ' seen' : '') + (isLearned(w) ? ' learned' : ''), 'data-k': k,
         onclick: e => { stopAll(); sayWord(w, e.currentTarget); },
       },
         h('span', { class: 'vb-img' + (/^[\d½]+$/.test(w.img) ? ' num' : '') }, w.img),
         h('span', { class: 'vb-ar ar', dir: 'rtl', lang: 'ar' }, w.ar),
         h('span', { class: 'vb-tr' }, w.tr),
-        h('span', { class: 'vb-fr' }, w.fr)))),
+        h('span', { class: 'vb-fr' }, w.fr),
+        h('span', {
+          class: 'vb-appris' + (isLearned(w) ? ' on' : ''), role: 'button', tabindex: '0',
+          'aria-pressed': isLearned(w) ? 'true' : 'false',
+          onclick: e => { e.stopPropagation(); toggleLearned(w); e.currentTarget.closest('.vb-card').classList.toggle('learned', isLearned(w)); e.currentTarget.classList.toggle('on', isLearned(w)); e.currentTarget.textContent = isLearned(w) ? '✓ Appris' : 'Appris'; e.currentTarget.setAttribute('aria-pressed', isLearned(w) ? 'true' : 'false'); },
+        }, isLearned(w) ? '✓ Appris' : 'Appris')))),
       h('button', { class: 'btn btn-primary wide', onclick: () => go('#/vocab/' + t.id + '/exos') }, icon('trophy'), 'Passer aux exercices'));
   }
 
