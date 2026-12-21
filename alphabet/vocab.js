@@ -25,9 +25,25 @@ const Vocab = (() => {
     Store.set({ vocabSeen: Object.assign({}, seenMap(), { [w.ar]: 1 }) });
   }
   const seenCount = t => t.words.filter(isSeen).length;
+  // « Appris » : marque volontaire, distincte du simple fait d'avoir touché la carte
+  const learnedMap = () => Store.state.vocabLearned || {};
+  const isLearned = w => !!learnedMap()[w.ar];
+  function toggleLearned(w) {
+    const m = Object.assign({}, learnedMap());
+    if (m[w.ar]) delete m[w.ar]; else m[w.ar] = 1;
+    Store.set({ vocabLearned: m });
+  }
   const themeStars = t => LEVELS.reduce((a, l) => a + Store.getStars(starKey(t), l.id), 0);
   const allStars = () => VOCAB_THEMES.reduce((a, t) => a + themeStars(t), 0);
   const showTr = () => !!Store.state.vocabTr;
+  // Thèmes à débloquer : le premier est ouvert, puis le suivant s'ouvre dès que le précédent est commencé
+  // (un mot écouté ou une étoile). La progression déjà acquise reste ouverte.
+  const themeUnlocked = t => {
+    const i = VOCAB_THEMES.indexOf(t);
+    if (i <= 0 || Store.state.unlockAll) return true;
+    const prev = VOCAB_THEMES[i - 1];
+    return seenCount(prev) > 0 || themeStars(prev) > 0;
+  };
 
   /* ---------- Routeur ---------- */
   function route() {
@@ -46,6 +62,7 @@ const Vocab = (() => {
     if (S.theme !== t || (m[2] || 'decouvrir') !== S.tab) S.quiz = null;
     S.theme = t || null;
     S.tab = m[2] === 'exos' ? 'exos' : 'decouvrir';
+    if (t && !themeUnlocked(t)) { location.replace('#/vocab'); toast('Écoute un mot du thème précédent pour ouvrir celui-ci 🔒'); return true; }
     if (t) renderTheme(); else renderIndex();
     window.scrollTo(0, 0);
     return true;
@@ -79,6 +96,13 @@ const Vocab = (() => {
         h('h2', { class: 'vb-group', style: { '--c': g.color } }, h('span', null, g.emoji), g.titre),
         h('div', { class: 'vb-themes' }, g.themes.map(t => {
           const n = seenCount(t), st = themeStars(t);
+          const open = themeUnlocked(t);
+          const prev = VOCAB_THEMES[VOCAB_THEMES.indexOf(t) - 1];
+          if (!open) return h('button', { class: 'vb-theme locked', style: { '--c': g.color }, onclick: () => toast('Commence « ' + prev.titre + ' » pour ouvrir celui-ci 🔒') },
+            h('span', { class: 'vb-theme-emo' }, h('span', { class: 'ic lock', html: ICON.lock })),
+            h('span', { class: 'vb-theme-txt' },
+              h('b', null, t.titre),
+              h('small', null, 'Commence « ' + prev.titre + ' »')));
           return h('button', { class: 'vb-theme' + (n === t.words.length ? ' done' : ''), style: { '--c': g.color }, onclick: () => go('#/vocab/' + t.id) },
             h('span', { class: 'vb-theme-emo' }, t.emoji),
             h('span', { class: 'vb-theme-txt' },
@@ -129,13 +153,18 @@ const Vocab = (() => {
         h('label', { class: 'vb-switch' }, trInput, h('i'), h('span', null, 'Aide à la lecture (phonétique)'))),
       h('p', { class: 'vb-hint muted' }, 'Touche une carte pour entendre le mot.'),
       h('div', { class: 'vb-grid' }, t.words.map((w, k) => h('button', {
-        class: 'vb-card' + (isSeen(w) ? ' seen' : ''), 'data-k': k,
+        class: 'vb-card' + (isSeen(w) ? ' seen' : '') + (isLearned(w) ? ' learned' : ''), 'data-k': k,
         onclick: e => { stopAll(); sayWord(w, e.currentTarget); },
       },
         h('span', { class: 'vb-img' + (/^[\d½]+$/.test(w.img) ? ' num' : '') }, w.img),
         h('span', { class: 'vb-ar ar', dir: 'rtl', lang: 'ar' }, w.ar),
         h('span', { class: 'vb-tr' }, w.tr),
-        h('span', { class: 'vb-fr' }, w.fr)))),
+        h('span', { class: 'vb-fr' }, w.fr),
+        h('span', {
+          class: 'vb-appris' + (isLearned(w) ? ' on' : ''), role: 'button', tabindex: '0',
+          'aria-pressed': isLearned(w) ? 'true' : 'false',
+          onclick: e => { e.stopPropagation(); toggleLearned(w); e.currentTarget.closest('.vb-card').classList.toggle('learned', isLearned(w)); e.currentTarget.classList.toggle('on', isLearned(w)); e.currentTarget.textContent = isLearned(w) ? '✓ Appris' : 'Appris'; e.currentTarget.setAttribute('aria-pressed', isLearned(w) ? 'true' : 'false'); },
+        }, isLearned(w) ? '✓ Appris' : 'Appris')))),
       h('button', { class: 'btn btn-primary wide', onclick: () => go('#/vocab/' + t.id + '/exos') }, icon('trophy'), 'Passer aux exercices'));
   }
 

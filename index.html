@@ -304,6 +304,9 @@
   .memo-v .memo-num { grid-row: span 2; color: #d9b45a; font-weight: 700; font-size: 14px; padding-top: 6px; }
   .memo-v .memo-ar2 { font-family: var(--font-ar); direction: rtl; text-align: right; font-size: 24px; line-height: 1.9; }
   .memo-v .memo-fr2 { color: #9ba8c4; font-size: 14px; }
+  .memo-mot { cursor: pointer; border-radius: 6px; padding: 0 3px; transition: background .15s; }
+  .memo-mot:hover, .memo-mot:focus-visible { background: rgba(217, 180, 90, .22); outline: none; }
+  .memo-mot-actif { background: rgba(217, 180, 90, .45) !important; }
 
   /* Programme de mémorisation : suivi par sourate, révision espacée, calendrier. */
   .pg { text-align: start; }
@@ -2194,6 +2197,24 @@ const INVOCATIONS = [
     francais: "Je demande pardon à Allah et je me repens à Lui.",
     source: "Sahîh Muslim 2702 · Sahîh Al-Bukhârî 6307",
     note: "Le Prophète ﷺ se repentait à Allah cent fois par jour." },
+  { id: "afuww", theme: "Pardon des péchés", titre: "Le pardon que Allah aime accorder",
+    arabe: "اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",
+    phonetique: "Allâhumma innaka 'afuwwun tuhibbu-l-'afwa, fa'fu 'annî.",
+    francais: "Ô Allah, Tu es Pardonneur, Tu aimes le pardon : pardonne-moi.",
+    source: "Sunan At-Tirmidhî 3513 · Sunan Ibn Mâjah 3850 (rapporté par 'Â'isha)",
+    note: "Invocation conseillée pour la nuit du Destin (Laylat al-Qadr), si l'on sait qu'elle tombe ce soir-là." },
+  { id: "a-inni", theme: "Foi et adoration", titre: "Demander à Allah de nous aider à L'adorer",
+    arabe: "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ",
+    phonetique: "Allâhumma a'innî 'alâ dhikrika wa shukrika wa husni 'ibâdatik.",
+    francais: "Ô Allah, aide-moi à T'évoquer, Te remercier et T'adorer au mieux.",
+    source: "Sunan Abî Dâwûd 1522 (rapporté par Mu'âdh ibn Jabal) · Sunan An-Nasâ'î (à vérifier)",
+    note: "Le Prophète ﷺ a recommandé cette invocation à Mu'âdh ibn Jabal après la prière." },
+  { id: "muqallib", theme: "Foi et adoration", titre: "Demander la fermeté du cœur",
+    arabe: "يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ",
+    phonetique: "Yâ muqallib al-qulûb, thabbit qalbî 'alâ dînik.",
+    francais: "Ô Toi qui retournes les cœurs, affermis mon cœur sur Ta religion.",
+    source: "Sunan At-Tirmidhî 2140 (rapporté par Anas ibn Mâlik)",
+    note: "Le Prophète ﷺ disait souvent cette invocation." },
 
   { id: "bismillah", theme: "Bien commencer sa journée", titre: "Pour une protection absolue", repetition: "3 fois matin et soir",
     arabe: "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
@@ -2487,6 +2508,12 @@ const INVOCATIONS = [
     source: "Invocation générale pour le vendredi · aucune source de hadith indiquée",
     note: "Moment : le vendredi, en particulier pendant la journée et la prière du Jumu'a. Pourquoi : elle rassemble des demandes générales (pardon, pureté du cœur, subsistance licite, guérison, miséricorde pour les défunts). Cette formule circule sans référence authentique précise : elle n'est donc pas rattachée à un hadith vérifié. Audio extrait d'un reel du compte pathofhidayah.official, non vérifié par ailleurs.",
     audio: "audio/invocations/vendredi.aac" },
+  { id: "entre-prosternations", theme: "Foi et prière", titre: "Invocation entre les deux prosternations",
+    arabe: "رَبِّ اغْفِرْ لِي وَارْحَمْنِي وَعَافِنِي وَارْفَعْنِي وَاجْبُرْنِي وَارْزُقْنِي وَاهْدِنِي",
+    phonetique: "Rabbi ghfir lî, wa-rhamnî, wa-âfinî, wa-rfa'nî, wa-jburnî, wa-rzuqnî, wa-hdinî.",
+    francais: "Seigneur, pardonne-moi, fais-moi miséricorde, préserve-moi, élève-moi, répare mes manquements, accorde-moi ma subsistance et guide-moi.",
+    source: "Rapportée par Abû Dâwûd · numéro du hadith à vérifier",
+    note: "Moment : entre les deux prosternations (jalsa bayna as-sajdatayn), pendant la prière. Pourquoi : marquer un temps d'arrêt pour laisser chaque os reprendre sa place (at-tuma'nîna) avant la prosternation suivante." },
   { id: "subhan-100", theme: "Pardon des péchés", titre: "Cent louanges par jour", repetition: "100 fois par jour",
     arabe: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
     phonetique: "Subhâna-llâhi wa bihamdih.",
@@ -2505,6 +2532,12 @@ const INVOCATIONS = [
     francais: "Ô Allah, je Te demande la santé, le bien-être et la protection.",
     source: "Invocation citée par la capture (source exacte non indiquée, à vérifier)",
     note: "Moments : après la prière du Fajr, avant la prière du Maghrib, quand tu te sens anxieux, et à chaque prosternation (sujûd). Pourquoi : demander à Allah une santé et une sérénité durables, pour le corps comme pour le cœur." },
+  { id: "naft-mouawwidhat", theme: "Maladie et épreuve", titre: "Le naft sur le malade : souffler en récitant les protectrices",
+    arabe: "كَانَ رَسُولُ اللَّهِ ﷺ إِذَا مَرِضَ أَحَدٌ مِنْ أَهْلِهِ نَفَثَ عَلَيْهِ بِالْمُعَوِّذَاتِ",
+    phonetique: "Kâna Rasûlu-llâhi ﷺ idhâ mariḍa aḥadun min ahlihi nafatha 'alayhi bi-l-mu'awwidhât.",
+    francais: "Lorsque l'un des membres de sa famille tombait malade, le Messager d'Allah ﷺ soufflait sur lui en récitant les sourates protectrices.",
+    source: "Sahîh Muslim 2192 · hadith rapporté par 'Aïsha (qu'Allah l'agrée)",
+    note: "Le naft (نَفْث) est un souffle léger, sans salive, moindre que le tafl (crachotement très léger avec un peu de salive). Les mou'awwidhât (المعوذات) sont les sourates Al-Falaq (113) et An-Nâs (114), regroupées ainsi car on y cherche protection auprès d'Allah. Procédure : joindre les paumes des deux mains, souffler légèrement dedans, réciter Al-Ikhlâs (112) et les deux mou'awwidhât, puis passer les mains sur le corps du malade." },
   { id: "nuhur", theme: "Protection", titre: "Contre un ennemi ou ceux qui veulent du mal",
     arabe: "اللَّهُمَّ إِنَّا نَجْعَلُكَ فِي نُحُورِهِمْ وَنَعُوذُ بِكَ مِنْ شُرُورِهِمْ",
     phonetique: "Allâhumma innâ naj'aluka fî nuhûrihim wa na'ûdhu bika min shurûrihim.",
@@ -2541,6 +2574,7 @@ const INVOCATIONS = [
   { id: "cit-21", theme: "Citadelle du musulman", titre: "14. En sortant de la mosquée · n°21", arabe: "بِسْمِ اللَّهِ وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ، اللَّهُمَّ اعْصِمْنِي مِنَ الشَّيْطَانِ الرَّجِيمِ", phonetique: "Bismi-l-lâhi wa-s-salâtu wa-s-salâmu 'alâ rasûli-l-lâh. Allâhumma innî as'aluka min fadlik. Allâhumma-'simnî mina-ch-chaytâni-r-rajîm.", francais: "Au nom d'Allah, que la prière et le salut soient sur le Messager d'Allah. Ô Allah, je Te demande de Ta grâce. Ô Allah, préserve-moi de Satan le maudit.", source: "Citadelle du musulman n°21 · Sahîh Muslim 713 · Ibn Mâjah 773", note: "Moment : en sortant de la mosquée, pied gauche en premier. L'ajout « préserve-moi de Satan le maudit » est rapporté par Ibn Mâjah.", audio: "audio/invocations/citadelle/ch14-sortir-mosquee.mp3" },
   { id: "cit-22", theme: "Citadelle du musulman", titre: "15. En entendant l'appel à la prière · n°22", arabe: "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ", phonetique: "Lâ hawla wa lâ quwwata illâ bi-l-lâh.", francais: "Il n'y a de force ni de puissance qu'en Allah.", source: "Citadelle du musulman n°22 · Sahîh Al-Bukhârî 611 · Sahîh Muslim 385", note: "Moment : pendant l'adhân, on répète chaque phrase du muezzin, sauf « Hayya 'ala-s-salâh » et « Hayya 'ala-l-falâh », où l'on dit cette phrase.", audio: "audio/invocations/citadelle/ch15-adhan.mp3" },
   { id: "cit-23", theme: "Citadelle du musulman", titre: "15. En entendant l'appel à la prière · n°23", arabe: "وَأَنَا أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ، رَضِيتُ بِاللَّهِ رَبًّا، وَبِمُحَمَّدٍ رَسُولًا، وَبِالْإِسْلَامِ دِينًا", phonetique: "Wa anâ ach-hadu an lâ ilâha illa-l-lâhu wahdahu lâ charîka lah, wa anna Muhammadan 'abduhu wa rasûluh. Radîtu bi-l-lâhi rabban, wa bi-Muhammadin rasûlan, wa bi-l-islâmi dînâ.", francais: "Et moi aussi, j'atteste qu'il n'y a de divinité qu'Allah, Seul, sans associé, et que Muhammad est Son serviteur et Son messager. Je suis satisfait d'Allah comme Seigneur, de Muhammad comme messager et de l'islam comme religion.", source: "Citadelle du musulman n°23 · Sahîh Muslim 386", note: "Moment : juste après que le muezzin a prononcé les deux attestations. Mérite : les péchés de celui qui la dit sont pardonnés.", audio: "audio/invocations/citadelle/ch15-adhan.mp3" },
+  { id: "cit-24", theme: "Citadelle du musulman", titre: "15. En entendant l'appel à la prière · n°24", arabe: "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ", phonetique: "Allâhumma salli 'alâ Muhammad.", francais: "Ô Allah, accorde Ta prière à Muhammad.", source: "Citadelle du musulman n°24 · Sahîh Muslim 384", note: "Moment : après l'adhân, prier sur le Prophète ﷺ. Mérite : Allah accorde dix bénédictions à celui qui prie une fois sur lui.", audio: "audio/invocations/citadelle/ch15-adhan.mp3" },
   { id: "cit-25", theme: "Citadelle du musulman", titre: "15. En entendant l'appel à la prière · n°25", arabe: "اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلَاةِ الْقَائِمَةِ، آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ، [إِنَّكَ لَا تُخْلِفُ الْمِيعَادَ]", phonetique: "Allâhumma rabba hâdhihi-d-da'wati-t-tâmmah, wa-s-salâti-l-qâ'imah, âti Muhammadani-l-wasîlata wa-l-fadîlah, wa-b'ath-hu maqâman mahmûdani-l-ladhî wa'adtah, [innaka lâ tukhlifu-l-mî'âd].", francais: "Ô Allah, Seigneur de cet appel parfait et de la prière qui va être accomplie, accorde à Muhammad le rang d'intercesseur (al-wasîla) et l'excellence, et ressuscite-le au rang louable que Tu lui as promis. [Certes, Tu ne manques pas à Ta promesse.]", source: "Citadelle du musulman n°25 · Sahîh Al-Bukhârî 614", note: "Moment : après l'adhân, après avoir prié sur le Prophète ﷺ (Muslim 384). Mérite : l'intercession du Prophète ﷺ est acquise à celui qui la dit. Ensuite, on invoque Allah pour soi entre l'adhân et l'iqâma : l'invocation n'y est pas rejetée (At-Tirmidhî 212). L'ajout entre crochets est d'Al-Bayhaqî.", audio: "audio/invocations/citadelle/ch15-adhan.mp3" },
   { id: "cit-27", theme: "Citadelle du musulman", titre: "16. Ouverture de la prière · n°27", arabe: "اللَّهُمَّ بَاعِدْ بَيْنِي وَبَيْنَ خَطَايَايَ كَمَا بَاعَدْتَ بَيْنَ الْمَشْرِقِ وَالْمَغْرِبِ، اللَّهُمَّ نَقِّنِي مِنْ خَطَايَايَ كَمَا يُنَقَّى الثَّوْبُ الْأَبْيَضُ مِنَ الدَّنَسِ، اللَّهُمَّ اغْسِلْنِي مِنْ خَطَايَايَ بِالثَّلْجِ وَالْمَاءِ وَالْبَرَدِ", phonetique: "Allâhumma bâ'id baynî wa bayna khatâyâya kamâ bâ'adta bayna-l-machriqi wa-l-maghrib. Allâhumma naqqinî min khatâyâya kamâ yunaqqa-th-thawbu-l-abyadu mina-d-danas. Allâhumma-ghsilnî min khatâyâya bi-th-thalji wa-l-mâ'i wa-l-barad.", francais: "Ô Allah, éloigne-moi de mes péchés comme Tu as éloigné l'Orient de l'Occident. Ô Allah, purifie-moi de mes péchés comme on nettoie le vêtement blanc de sa saleté. Ô Allah, lave-moi de mes péchés avec la neige, l'eau et la grêle.", source: "Citadelle du musulman n°27 · Sahîh Al-Bukhârî 744 · Sahîh Muslim 598", note: "Moment : après le takbîr d'ouverture, avant Al-Fâtiha. On choisit une des invocations d'ouverture.", audio: "audio/invocations/citadelle/ch16-ouverture-priere.mp3" },
   { id: "cit-28", theme: "Citadelle du musulman", titre: "16. Ouverture de la prière · n°28", arabe: "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، وَتَبَارَكَ اسْمُكَ، وَتَعَالَى جَدُّكَ، وَلَا إِلَهَ غَيْرُكَ", phonetique: "Subhânaka-l-lâhumma wa bi-hamdik, wa tabâraka-smuk, wa ta'âlâ jadduk, wa lâ ilâha ghayruk.", francais: "Gloire et pureté à Toi, ô Allah, et à Toi la louange. Que Ton nom soit béni, que Ta majesté soit élevée, et il n'y a de divinité que Toi.", source: "Citadelle du musulman n°28 · Abû Dâwûd, At-Tirmidhî, An-Nasâ'î et Ibn Mâjah · voir Sahîh At-Tirmidhî (1/77)", audio: "audio/invocations/citadelle/ch16-ouverture-priere.mp3" },
@@ -2654,6 +2688,55 @@ const INVOCATIONS = [
     source: "Sourate Ash-Sharh 94:1-8",
     note: "À méditer quand une chose paraît difficile : la facilité accompagne la difficulté.",
     coran: { sourate: 94, versets: [1, 2, 3, 4, 5, 6, 7, 8] } },
+  { id: "paradis-3", theme: "Ce monde et l'au-delà", titre: "Demander le Paradis trois fois", repetition: "3 fois",
+    arabe: "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْجَنَّةَ",
+    phonetique: "Allâhumma innî as'aloukal-jannah.",
+    francais: "Ô Allah, je Te demande le Paradis.",
+    source: "Jâmi' At-Tirmidhî 2572 (hadith authentique)",
+    note: "Le Prophète ﷺ a enseigné que celui qui demande trois fois le Paradis à Allah voit le Paradis invoquer en sa faveur : « Ô Allah, fais-le entrer au Paradis. »" },
+  { id: "quatre-paroles", theme: "Bien commencer sa journée", titre: "Quatre paroles au mérite immense", repetition: "3 fois le matin",
+    arabe: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ عَدَدَ خَلْقِهِ وَرِضَا نَفْسِهِ وَزِنَةَ عَرْشِهِ وَمِدَادَ كَلِمَاتِهِ",
+    phonetique: "Soubhânallâhi wa bihamdihi, 'adada khalqihi, wa ridâ nafsihi, wa zinata 'arshihi, wa midâda kalimâtihi.",
+    francais: "Gloire et louange à Allah, autant que le nombre de Ses créatures, autant que Sa satisfaction, autant que le poids de Son Trône, autant que l'encre de Ses paroles.",
+    source: "Sahîh Muslim 2726a",
+    note: "L'histoire de Jouwayriya : après la prière de Fajr, le Prophète ﷺ la quitta, et la trouva à son retour toujours assise au même endroit. Il lui dit avoir prononcé quatre paroles, trois fois, qui pèseraient plus que tout ce qu'elle avait dit depuis le matin." },
+  { id: "coeurs-souffrance", theme: "Angoisse et tristesse", titre: "Pour les cœurs en souffrance, et contre la tristesse",
+    arabe: "لَا إِلَٰهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيمُ، لَا إِلَٰهَ إِلَّا اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لَا إِلَٰهَ إِلَّا اللَّهُ رَبُّ السَّمَاوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ",
+    phonetique: "Lâ ilâha illa-Llâh al-'Azîmu-l-Halîm, lâ ilâha illa-Llâh Rabbu-l-'Arshi-l-'Azîm, lâ ilâha illa-Llâh Rabbu-s-samâwâti wa Rabbu-l-ard, wa Rabbu-l-'Arshi-l-Karîm.",
+    francais: "Il n'y a de divinité qu'Allah, l'Immense, le Très Doux. Il n'y a de divinité qu'Allah, Seigneur du Trône immense. Il n'y a de divinité qu'Allah, Seigneur des cieux, Seigneur de la terre et Seigneur du Trône noble.",
+    source: "Sahîh Al-Bukhârî 6346 et Sahîh Muslim 2730",
+    note: "Quand la dire ? À réciter lors d'une difficulté, d'une épreuve, d'une peur ou d'une grande détresse." },
+  { id: "ecume-coucher", theme: "Pardon des péchés", titre: "Pardon même si les péchés sont aussi nombreux que l'écume de la mer", repetition: "En se couchant",
+    arabe: "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ، سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ",
+    phonetique: "Lâ ilâha illa-llâhu wahdahu lâ charîka lah, lahu-l-moulkou wa lahu-l-hamd, wa houwa 'alâ koulli chay'in qadîr. Lâ hawla wa lâ quwwata illâ billâh. Soubhânallâh, wal-hamdou lillâh, wa lâ ilâha illa-Llâh, wallâhou akbar.",
+    francais: "Il n'y a de divinité qu'Allah, Seul, sans associé. À Lui la royauté et la louange, et Il est capable de toute chose. Il n'y a de force ni de puissance qu'en Allah. Gloire à Allah, louange à Allah, il n'y a de divinité qu'Allah, Allah est le plus grand.",
+    source: "As-Silsilah As-Sahîhah 3414",
+    note: "Celui qui récite cette invocation en se couchant obtient le pardon de ses péchés, même s'ils sont aussi abondants que l'écume de la mer." },
+  { id: "tayammum", theme: "Foi et prière", titre: "Comment faire le tayammum (ablutions sèches)",
+    etapes: [
+      { texte: "L'intention, puis Bismillah." },
+      { texte: "Frapper une fois le sol propre." },
+      { texte: "Souffler légèrement sur les mains." },
+      { texte: "Passer les mains sur le visage." },
+      { texte: "Puis sur le dos des mains." }],
+    source: "Fiche pratique",
+    note: "À faire quand il n'y a pas d'eau pour prier." },
+  { id: "calendrier-mois", theme: "Calendrier islamique", titre: "Les douze mois du calendrier musulman", repetition: "Lire 3 fois par jour pendant 15 jours",
+    etapes: [
+      { texte: "Muharram", arabe: "مُحَرَّم" },
+      { texte: "Safar", arabe: "صَفَر" },
+      { texte: "Rabi' al-awwal", arabe: "رَبِيعُ الْأَوَّلِ" },
+      { texte: "Rabi' al-akhir", arabe: "رَبِيعُ الْآخِرِ" },
+      { texte: "Jumada al-ula", arabe: "جُمَادَى الْأُولَى" },
+      { texte: "Jumada al-akhira", arabe: "جُمَادَى الْآخِرَةِ" },
+      { texte: "Rajab", arabe: "رَجَب" },
+      { texte: "Cha'ban", arabe: "شَعْبَان" },
+      { texte: "Ramadan", arabe: "رَمَضَان" },
+      { texte: "Chawwal", arabe: "شَوَّال" },
+      { texte: "Dhou al-qi'da", arabe: "ذُو الْقَعْدَةِ" },
+      { texte: "Dhou al-hijja", arabe: "ذُو الْحِجَّةِ" }],
+    source: "Fiche Al Kanz",
+    note: "En rouge, les quatre mois sacrés en islam : Muharram, Rajab, Dhou al-qi'da et Dhou al-hijja. Contrairement à une idée reçue, Ramadan n'en fait pas partie." },
 ];
 
 /* Fiches de connaissances générales. « coran » permet d'écouter le verset cité. */
@@ -2740,6 +2823,20 @@ const SAVOIR = [
       { arabe: "", phonetique: "", role: "Protection quotidienne : récite Âyat al-Kursî avant de dormir, et les trois Qul (Al-Ikhlâs, Al-Falaq, An-Nâs) matin et soir.",
         preuve: "Fiche Arkann, protection matin et soir" }
     ] },
+  { id: "routine-matin", titre: "Routine du matin : les pratiques religieuses",
+    intro: "Les pratiques religieuses d'une journée qui commence tôt. Les conseils médicaux de la même publication (bicarbonate, antiparasitaire, shot au curcuma, guérison du cancer) ne sont pas repris : leur efficacité n'est pas établie.",
+    items: [
+      { arabe: "", phonetique: "", role: "Tahajjud : la prière de la nuit, avant l'aube (Fajr). Voir la fiche « La prière de la nuit : Salat at-Tahajjud ».",
+        preuve: "Fiche Salat at-Tahajjud" },
+      { arabe: "آيَةُ الْكُرْسِيِّ", phonetique: "Âyat al-Kursî", role: "Après la prière du Fajr, réciter Âyat al-Kursî. Celui qui la récite le matin est protégé jusqu'au soir.",
+        preuve: "Sahîh Al-Bukhârî 2311 (récit d'Abû Hurayra) · voir aussi la fiche « Âyat al-Kursî »", coran: { sourate: 2, versets: [255] } },
+      { arabe: "قُلْ هُوَ اللَّهُ أَحَدٌ · قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ · قُلْ أَعُوذُ بِرَبِّ النَّاسِ", phonetique: "Qul huwa-llâhu aḥad · Qul a'ûdhu bi-Rabbi-l-falaq · Qul a'ûdhu bi-Rabbi-n-nâs", role: "Réciter Al-Ikhlâs, Al-Falaq et An-Nâs, trois fois chacune, le matin et le soir.",
+        preuve: "Sunan Abî Dâwûd 5082 · Sunan At-Tirmidhî 3575 (à vérifier)", coran: { sourate: 112, versets: [1, 2, 3, 4] } },
+      { arabe: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ", phonetique: "Subhâna-llâhi wa bi-hamdih", role: "Dhikr à répéter pendant la marche du matin. Le dire cent fois par jour est une grande récompense.",
+        preuve: "Sahîh Al-Bukhârî 6405 · Sahîh Muslim 2691 (à vérifier)" },
+      { arabe: "", phonetique: "", role: "Marche de dhikr d'environ 30 minutes : pendant la marche, répéter le dhikr et penser à Allah, sans y mêler les conseils médicaux de la capture.",
+        preuve: "Conseil pratique" }
+    ] },
   { id: "gratitude", titre: "La gratitude, une cause de bienfaits",
     intro: "Apprendre à reconnaître les bienfaits d'Allah, à les apprécier et à Le remercier au quotidien.",
     items: [
@@ -2759,7 +2856,7 @@ const SAVOIR = [
         preuve: "Sources" }
     ] },
   { id: "purification-fluides", titre: "Purification : les fluides qui sortent de l'homme",
-    intro: "Résumé de la règle de purification selon la capture. Chaque fluide a son propre traitement. Les références sont à vérifier auprès d'un savant avant d'être diffusées.",
+    intro: "Résumé des règles de purification d'après le cheikh Muhammad ibn Sâlih al-'Uthaymin (12e rencontre mensuelle, reprise dans la capture). Chaque fluide a son propre traitement. Les références sont à vérifier auprès d'un savant avant d'être diffusées.",
     items: [
       { arabe: "وَدْي", phonetique: "Wadî", role: "Liquide épais qui sort parfois après un effort ou à l'idée de ce qui est aimé. Il rend nécessaire de laver le sexe et de refaire les ablutions (wudû').",
         preuve: "La capture indique « le nettoyage de l'organe suffit » ; le wadî demande aussi de refaire les ablutions. Référence à vérifier." },
@@ -2786,6 +2883,24 @@ const SAVOIR = [
       { arabe: "", phonetique: "", role: "Cette semaine, lorsque vous êtes confrontés à une difficulté, prenez le temps d'accomplir deux unités de prière avec concentration et demandez à Allah de vous accorder Son aide.",
         preuve: "Défi de la semaine" },
       { arabe: "", phonetique: "", role: "'Iddat as-Sâbirîn d'Ibn al-Qayyim ; Tafsîr as-Sa'dî.",
+        preuve: "Sources" }
+    ] },
+  { id: "repentir", titre: "Le repentir : ne jamais désespérer de la miséricorde d'Allah",
+    intro: "Même après de nombreuses erreurs, la porte du repentir reste ouverte.",
+    items: [
+      { arabe: "قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنْفُسِهِمْ لَا تَقْنَطُوا مِنْ رَحْمَةِ اللَّهِ ۚ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا", phonetique: "Qul yâ 'ibâdiya-lladhîna asrafû 'alâ anfusihim lâ taqnatû min rahmati-llâh, inna-llâha yaghfiru-dh-dhunûba jamî'â", role: "Dis : « Ô Mes serviteurs, vous qui avez outrepassé les limites envers vous-mêmes, ne perdez pas espoir en la miséricorde d'Allah. Allah pardonne tous les péchés, car Il est le Pardonneur, le Miséricordieux. »",
+        preuve: "Sourate Az-Zumar 39:53", coran: { sourate: 39, versets: [53] } },
+      { arabe: "", phonetique: "", role: "Même lorsqu'une personne a multiplié ses péchés, Allah continue de l'appeler « Mon serviteur ». Cette parole donne de l'espoir à celui qui regrette ses fautes et souhaite revenir vers Lui. Les savants nous mettent aussi en garde contre le désespoir de Sa miséricorde : quels que soient nos péchés, nous ne devons jamais penser que le pardon d'Allah nous est inaccessible.",
+        preuve: "La méditation" },
+      { arabe: "", phonetique: "", role: "1. Ne laisse pas tes regrets t'empêcher d'avancer : après une faute, regrette sincèrement, demande pardon à Allah et décide de changer sans attendre.",
+        preuve: "3 leviers d'application" },
+      { arabe: "", phonetique: "", role: "2. Ne ferme pas la porte à celui qui veut revenir : une personne au passé difficile qui souhaite sincèrement se repentir mérite un accueil bienveillant, plutôt que d'être découragée ou jugée.",
+        preuve: "3 leviers d'application" },
+      { arabe: "", phonetique: "", role: "3. Même si tu rechutes, reviens vers Allah : si tu retombes dans le même péché après avoir tenté de changer, ne désespère pas. Repens-toi à nouveau, avec sincérité et la volonté de ne pas recommencer.",
+        preuve: "3 leviers d'application" },
+      { arabe: "", phonetique: "", role: "Accomplis deux unités de prière du repentir (Salât at-Tawba). Pense à une faute qui pèse sur ta conscience et demande-la sincèrement pardon à Allah, avec la volonté de t'en éloigner.",
+        preuve: "Défi de la semaine" },
+      { arabe: "", phonetique: "", role: "Tafsîr al-Qur'ân al-'Adhîm d'Ibn Kathîr ; Fath al-Majîd de Cheikh 'Abd ar-Rahmân ibn Hasan.",
         preuve: "Sources" }
     ] },
   { id: "etapes-vie", titre: "Les étapes de la vie",
@@ -2886,9 +3001,11 @@ const OMRA = [
 
 /* Récitateurs disponibles (fichiers mp3 verset par verset sur everyayah.com). */
 const RECITATEURS = [
-  { nom: "Abdul Rahman Al-Sudais", base: "https://everyayah.com/data/Abdurrahmaan_As-Sudais_192kbps/" },
-  { nom: "Mishary Al-Afasy",       base: "https://everyayah.com/data/Alafasy_128kbps/" },
-  { nom: "Mahmoud Al-Husary",      base: "https://everyayah.com/data/Husary_128kbps/" }
+  { nom: "Abdul Rahman Al-Sudais",        base: "https://everyayah.com/data/Abdurrahmaan_As-Sudais_192kbps/" },
+  { nom: "Al-Husary, lent (pour apprendre)", base: "https://everyayah.com/data/Husary_Muallim_128kbps/" },
+  { nom: "Mahmoud Al-Husary",             base: "https://everyayah.com/data/Husary_128kbps/" },
+  { nom: "Mishary Al-Afasy",              base: "https://everyayah.com/data/Alafasy_128kbps/" },
+  { nom: "Al-Minshawi",                   base: "https://everyayah.com/data/Minshawy_Murattal_128kbps/" }
 ];
 const TOTAL_MOTS_CORAN = 77430;
 const BASE_MOT_A_MOT = "https://audio.qurancdn.com/wbw/";
@@ -6341,6 +6458,59 @@ const memoNb = (n) => MEMO_SOURATES.find((s) => s[0] === n)[2];
 const memoNom = (n) => MEMO_SOURATES.find((s) => s[0] === n)[1];
 const memo = { prog: null, n: 112, texte: null, unites: [], u: 0, p: 0, i: 0, lecture: false, phase: "", fin: null, sess: 0, verrou: null };
 const memoAudio = new Audio();
+/* Lecture d'un mot touché : mot-à-mot (quran.com), indépendante de la lecture du verset. */
+const motAudioEl = new Audio();
+motAudioEl.preload = "auto";
+let motFin = null, motJeton = 0;
+motAudioEl.addEventListener("timeupdate", () => {
+  if (motFin !== null && motAudioEl.currentTime >= motFin) { motAudioEl.pause(); motFin = null; }
+});
+const sudaisQuran = { id: null };
+/* Repères temporels de Sudais (API quran.com) : [position du mot, début ms, fin ms] pour un verset.
+   Renvoie null si l'API ne répond pas ou ne contient pas ces repères. */
+async function segmentsSudais(s, v) {
+  try {
+    if (!sudaisQuran.id) {
+      const r = await (await fetch("https://api.quran.com/api/v4/resources/recitations")).json();
+      const x = (r.recitations || []).find((x) => /sudais/i.test(x.reciter_name || ""));
+      if (!x) return null;
+      sudaisQuran.id = x.id;
+    }
+    const j = await (await fetch(`https://api.quran.com/api/v4/recitations/${sudaisQuran.id}/by_ayah/${s}:${v}?segments=true`)).json();
+    const af = (j.audio_files || []).find((a) => a.verse_key === `${s}:${v}`) || (j.audio_files || [])[0];
+    if (!af || !af.url || !Array.isArray(af.segments)) return null;
+    const url = /^https?:/.test(af.url) ? af.url : "https://verses.quran.com/" + af.url.replace(/^\/+/, "");
+    return { url, segments: af.segments };
+  } catch { return null; }
+}
+/* Mot touché : la voix de Sudais, coupée aux repères du mot ; à défaut, le mot-à-mot quran.com (récitation fixe). */
+async function jouerMot(span) {
+  memoPause();
+  const jeton = ++motJeton;
+  document.querySelectorAll(".memo-mot-actif").forEach((m) => m.classList.remove("memo-mot-actif"));
+  span.classList.add("memo-mot-actif");
+  const v = Number(span.dataset.v), w = Number(span.dataset.w);
+  const sud = await segmentsSudais(memo.n, v);
+  if (jeton !== motJeton) return;
+  const seg = sud && sud.segments.find((x) => Array.isArray(x) && x[0] === w);
+  const echec = () => toast("Mot indisponible. Vérifiez votre connexion Internet.");
+  if (seg) {
+    motFin = seg[2] / 1000;
+    if (motAudioEl.src === sud.url) {
+      motAudioEl.currentTime = seg[1] / 1000;
+      motAudioEl.play().catch(echec);
+    } else {
+      motAudioEl.onloadedmetadata = () => { motAudioEl.currentTime = seg[1] / 1000; motAudioEl.play().catch(echec); };
+      motAudioEl.src = sud.url;
+    }
+    return;
+  }
+  motFin = null;
+  motAudioEl.onloadedmetadata = null;
+  motAudioEl.src = BASE_MOT_A_MOT + [memo.n, v, w].map(pad3).join("_") + ".mp3";
+  motAudioEl.currentTime = 0;
+  motAudioEl.play().catch(echec);
+}
 memoAudio.preload = "auto";
 memoAudio.onended = () => { const f = memo.fin; memo.fin = null; if (f) f(); };
 memoAudio.onerror = () => { if (!memo.lecture) return; memoPause(); toast("Récitation indisponible. Vérifiez votre connexion Internet."); };
@@ -6576,7 +6746,17 @@ function memoListe() {
     const b = document.createElement("button");
     b.type = "button"; b.className = "memo-v"; b.dataset.i = i;
     const num = document.createElement("span"); num.className = "memo-num"; num.textContent = i + 1;
-    const ar = document.createElement("span"); ar.className = "memo-ar2"; ar.lang = "ar"; ar.textContent = a;
+    const ar = document.createElement("span"); ar.className = "memo-ar2"; ar.lang = "ar";
+    // Chaque mot est touchable : il se joue seul, et se rejoue à chaque toucher.
+    a.split(" ").filter(Boolean).forEach((mot, k, mots) => {
+      const s = document.createElement("span");
+      s.className = "memo-mot"; s.dataset.v = i + 1; s.dataset.w = k + 1;
+      s.setAttribute("role", "button"); s.tabIndex = 0;
+      s.setAttribute("aria-label", `Mot ${k + 1} du verset ${i + 1}`);
+      s.textContent = mot;
+      ar.append(s);
+      if (k < mots.length - 1) ar.append(" ");
+    });
     const fr = document.createElement("span"); fr.className = "memo-fr2"; fr.textContent = memo.texte.fr[i];
     b.append(num, ar, fr);
     L.append(b);
@@ -6626,8 +6806,13 @@ function initMemo() {
   $("#memoRestart").addEventListener("click", () => { if (memo.texte) memoAller(0, true); });
   $("#memoRetry").addEventListener("click", () => memoChoisir(memo.n));
   $("#memoListe").addEventListener("click", (e) => {
+    const mot = e.target.closest(".memo-mot");
+    if (mot) return jouerMot(mot);
     const b = e.target.closest(".memo-v");
     if (b) memoAller(Number(b.dataset.i), true);
+  });
+  $("#memoListe").addEventListener("keydown", (e) => {
+    if ((e.key === "Enter" || e.key === " ") && e.target.closest(".memo-mot")) { e.preventDefault(); jouerMot(e.target.closest(".memo-mot")); }
   });
 }
 initMemo();

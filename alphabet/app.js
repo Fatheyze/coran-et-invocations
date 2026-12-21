@@ -141,8 +141,11 @@ function render() {
   if (typeof Trad !== 'undefined' && Trad.route()) return; // Fiches de traduction (traduction.js)
   if (typeof Phrases !== 'undefined' && Phrases.route()) return; // Une phrase en arabe (phrases.js)
   if (typeof Vocab !== 'undefined' && Vocab.route()) return; // partie Vocabulaire (vocab.js)
+  if (typeof MotDuJour !== 'undefined' && MotDuJour.route()) return; // mot du jour (mot-du-jour.js)
+  if (typeof AlphabetFormes !== 'undefined' && AlphabetFormes.route()) return; // lettres et formes (alphabet-formes.js)
   if (typeof Gram !== 'undefined' && Gram.handles(location.hash)) { UI.view = 'gram'; Sound.stop(); if (typeof Coran !== 'undefined') Coran.stop(); endTuto(false); return Gram.render(); }
   const r = parseHash();
+  if (r.view === 'home' && typeof Onboarding !== 'undefined' && Onboarding.needed()) { UI.view = 'home'; Sound.stop(); return Onboarding.start(); } // parcours d'accueil (onboarding.js)
   const stepChanged = r.step !== UI.step || UI.view !== 'step';
   Object.assign(UI, r);
   Sound.stop();
@@ -156,6 +159,7 @@ function render() {
   else if (UI.view === 'step') {
     if (stepChanged || !UI.atelier) UI.atelier = newAtelier();
     if (Store.state.currentStep !== UI.step) Store.set({ currentStep: UI.step });
+    if (typeof Onboarding !== 'undefined') Onboarding.markPractice();
     if (UI.tab !== 'exos') UI.quiz = null;
     renderStep();
   } else {
@@ -180,13 +184,16 @@ function renderHome() {
         h('div', null, h('h1', null, 'Iqra'), h('p', null, 'Apprends à lire l\'arabe, lettre après lettre'))),
       h('button', { class: 'icon-btn', 'aria-label': 'Tester le son', onclick: soundHelp, html: ICON.sound })),
 
+    typeof Onboarding !== 'undefined' ? Onboarding.homeBanner() : null,
     h('section', { class: 'hero card' },
       h('div', { class: 'hero-ring', style: { '--p': (done / 16) } }, h('b', null, done), h('small', null, '/16')),
       h('div', { class: 'hero-txt' },
-        h('h2', null, done === 0 ? 'Bienvenue ! On commence ?' : done === 16 ? 'Tu sais lire, bravo ! 🎉' : 'Continue, tu avances bien !'),
+        h('h2', null, done === 0 ? (Store.state.profile && Store.state.profile.name ? 'Bienvenue, ' + Store.state.profile.name + ' ! On commence ?' : 'Bienvenue ! On commence ?') : done === 16 ? 'Tu sais lire, bravo ! 🎉' : 'Continue, tu avances bien !'),
         h('p', null, h('span', { class: 'star-pill', html: ICON.star + ' ' + total }), ' étoiles gagnées · étape ', h('b', null, cur), ' en cours'),
         h('button', { class: 'btn btn-primary', onclick: () => go('#/step/' + cur) }, cur === 1 && total === 0 ? 'Commencer l\'étape 1' : 'Continuer l\'étape ' + cur, h('span', { class: 'ic', html: ICON.arrowR })))),
 
+    typeof MotDuJour !== 'undefined' ? MotDuJour.homeCard() : null,
+    typeof AlphabetFormes !== 'undefined' ? AlphabetFormes.homeCard() : null,
     h('h2', { class: 'section-title' }, 'Alphabet, prononciation, lecture'),
     h('p', { class: 'section-sub' }, 'Toutes les lettres et leur son, les voyelles, puis les règles qui te font lire seul n\'importe quel mot, en 16 étapes.'),
     h('div', { class: 'steps-grid' }, STEPS.map(st => {
@@ -246,6 +253,7 @@ function renderHome() {
         h('div', { class: 'seg' },
           h('button', { class: 'btn small' + (Sound.voiceChoice() === 'homme' ? ' btn-dark' : ''), onclick: () => { Sound.setVoice('homme'); renderHome(); } }, 'Homme'),
           h('button', { class: 'btn small' + (Sound.voiceChoice() === 'femme' ? ' btn-dark' : ''), onclick: () => { Sound.setVoice('femme'); renderHome(); } }, 'Femme'))),
+      typeof Onboarding !== 'undefined' ? Onboarding.settingsRow() : null,
       h('button', { class: 'btn btn-ghost small', onclick: () => { if (confirm('Effacer toute ta progression ?')) { Store.reset(); renderHome(); } } }, 'Remettre ma progression à zéro')),
     h('p', { class: 'foot muted' }, 'Iqra · partie 1 : alphabet, prononciation, lecture'),
   );
