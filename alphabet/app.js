@@ -190,6 +190,8 @@ function renderHome() {
         h('p', null, h('span', { class: 'star-pill', html: ICON.star + ' ' + total }), ' étoiles gagnées · étape ', h('b', null, cur), ' en cours'),
         h('button', { class: 'btn btn-primary', onclick: () => go('#/step/' + cur) }, cur === 1 && total === 0 ? 'Commencer l\'étape 1' : 'Continuer l\'étape ' + cur, h('span', { class: 'ic', html: ICON.arrowR })))),
 
+    Carrousel.homeCarousel(),
+
     h('h2', { class: 'section-title' }, 'Alphabet, prononciation, lecture'),
     h('p', { class: 'section-sub' }, 'Toutes les lettres et leur son, les voyelles, puis les règles qui te font lire seul n\'importe quel mot, en 16 étapes.'),
     h('div', { class: 'steps-grid' }, STEPS.map(st => {
