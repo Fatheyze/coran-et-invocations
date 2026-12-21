@@ -1,0 +1,13 @@
+/* Découpe de lettres (#/decoupe) */
+.dc-page { max-width: 560px; margin: 0 auto; padding: 16px; text-align: center; }
+.dc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.dc-stats { display: flex; justify-content: space-between; font-weight: 700; }
+.dc-ask { margin: 8px 0; }
+.dc-target { font-size: 28px; }
+.dc-feedback { color: #c0392b; font-weight: 700; min-height: 1.4em; }
+.dc-field { position: relative; height: 420px; overflow: hidden; border-radius: 18px;
+  background: linear-gradient(#fff7ef, #fde7d6); margin-top: 8px; }
+.dc-item { position: absolute; width: 64px; height: 64px; border-radius: 50%; border: 0; cursor: pointer;
+  font-family: 'Noto Naskh Arabic', serif; font-size: 34px; background: #fff; box-shadow: 0 3px 8px rgba(0,0,0,.15); }
+.dc-item.cut { transform: scale(.2); opacity: 0; transition: all .18s; }
+.dc-score { font-size: 20px; font-weight: 700; }
