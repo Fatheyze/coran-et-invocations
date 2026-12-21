@@ -28,12 +28,13 @@ const Vocab = (() => {
   const themeStars = t => LEVELS.reduce((a, l) => a + Store.getStars(starKey(t), l.id), 0);
   const allStars = () => VOCAB_THEMES.reduce((a, t) => a + themeStars(t), 0);
   const showTr = () => !!Store.state.vocabTr;
-  // Thèmes à débloquer : le premier est ouvert, chaque suivant demande 6 étoiles sur le précédent
-  const VOCAB_UNLOCK_STARS = 6;
+  // Thèmes à débloquer : le premier est ouvert, puis le suivant s'ouvre dès que le précédent est commencé
+  // (un mot écouté ou une étoile). La progression déjà acquise reste ouverte.
   const themeUnlocked = t => {
     const i = VOCAB_THEMES.indexOf(t);
     if (i <= 0 || Store.state.unlockAll) return true;
-    return themeStars(VOCAB_THEMES[i - 1]) >= VOCAB_UNLOCK_STARS;
+    const prev = VOCAB_THEMES[i - 1];
+    return seenCount(prev) > 0 || themeStars(prev) > 0;
   };
 
   /* ---------- Routeur ---------- */
@@ -53,7 +54,7 @@ const Vocab = (() => {
     if (S.theme !== t || (m[2] || 'decouvrir') !== S.tab) S.quiz = null;
     S.theme = t || null;
     S.tab = m[2] === 'exos' ? 'exos' : 'decouvrir';
-    if (t && !themeUnlocked(t)) { location.replace('#/vocab'); toast('Fais ' + VOCAB_UNLOCK_STARS + ' ★ dans le thème précédent pour ouvrir celui-ci 🔒'); return true; }
+    if (t && !themeUnlocked(t)) { location.replace('#/vocab'); toast('Écoute un mot du thème précédent pour ouvrir celui-ci 🔒'); return true; }
     if (t) renderTheme(); else renderIndex();
     window.scrollTo(0, 0);
     return true;
@@ -89,11 +90,11 @@ const Vocab = (() => {
           const n = seenCount(t), st = themeStars(t);
           const open = themeUnlocked(t);
           const prev = VOCAB_THEMES[VOCAB_THEMES.indexOf(t) - 1];
-          if (!open) return h('button', { class: 'vb-theme locked', style: { '--c': g.color }, onclick: () => toast('Fais ' + VOCAB_UNLOCK_STARS + ' ★ dans « ' + prev.titre + ' » pour ouvrir celui-ci 🔒') },
+          if (!open) return h('button', { class: 'vb-theme locked', style: { '--c': g.color }, onclick: () => toast('Commence « ' + prev.titre + ' » pour ouvrir celui-ci 🔒') },
             h('span', { class: 'vb-theme-emo' }, h('span', { class: 'ic lock', html: ICON.lock })),
             h('span', { class: 'vb-theme-txt' },
               h('b', null, t.titre),
-              h('small', null, VOCAB_UNLOCK_STARS + ' ★ dans « ' + prev.titre + ' »')));
+              h('small', null, 'Commence « ' + prev.titre + ' »')));
           return h('button', { class: 'vb-theme' + (n === t.words.length ? ' done' : ''), style: { '--c': g.color }, onclick: () => go('#/vocab/' + t.id) },
             h('span', { class: 'vb-theme-emo' }, t.emoji),
             h('span', { class: 'vb-theme-txt' },
