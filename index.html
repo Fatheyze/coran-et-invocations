@@ -6358,15 +6358,56 @@ const memo = { prog: null, n: 112, texte: null, unites: [], u: 0, p: 0, i: 0, le
 const memoAudio = new Audio();
 /* Lecture d'un mot touché : mot-à-mot (quran.com), indépendante de la lecture du verset. */
 const motAudioEl = new Audio();
-motAudioEl.preload = "none";
-function jouerMot(span) {
+motAudioEl.preload = "auto";
+let motFin = null, motJeton = 0;
+motAudioEl.addEventListener("timeupdate", () => {
+  if (motFin !== null && motAudioEl.currentTime >= motFin) { motAudioEl.pause(); motFin = null; }
+});
+const sudaisQuran = { id: null };
+/* Repères temporels de Sudais (API quran.com) : [position du mot, début ms, fin ms] pour un verset.
+   Renvoie null si l'API ne répond pas ou ne contient pas ces repères. */
+async function segmentsSudais(s, v) {
+  try {
+    if (!sudaisQuran.id) {
+      const r = await (await fetch("https://api.quran.com/api/v4/resources/recitations")).json();
+      const x = (r.recitations || []).find((x) => /sudais/i.test(x.reciter_name || ""));
+      if (!x) return null;
+      sudaisQuran.id = x.id;
+    }
+    const j = await (await fetch(`https://api.quran.com/api/v4/recitations/${sudaisQuran.id}/by_ayah/${s}:${v}?segments=true`)).json();
+    const af = (j.audio_files || []).find((a) => a.verse_key === `${s}:${v}`) || (j.audio_files || [])[0];
+    if (!af || !af.url || !Array.isArray(af.segments)) return null;
+    const url = /^https?:/.test(af.url) ? af.url : "https://verses.quran.com/" + af.url.replace(/^\/+/, "");
+    return { url, segments: af.segments };
+  } catch { return null; }
+}
+/* Mot touché : la voix de Sudais, coupée aux repères du mot ; à défaut, le mot-à-mot quran.com (récitation fixe). */
+async function jouerMot(span) {
   memoPause();
+  const jeton = ++motJeton;
   document.querySelectorAll(".memo-mot-actif").forEach((m) => m.classList.remove("memo-mot-actif"));
   span.classList.add("memo-mot-actif");
-  const url = BASE_MOT_A_MOT + [memo.n, Number(span.dataset.v), Number(span.dataset.w)].map(pad3).join("_") + ".mp3";
-  motAudioEl.src = url;
+  const v = Number(span.dataset.v), w = Number(span.dataset.w);
+  const sud = await segmentsSudais(memo.n, v);
+  if (jeton !== motJeton) return;
+  const seg = sud && sud.segments.find((x) => Array.isArray(x) && x[0] === w);
+  const echec = () => toast("Mot indisponible. Vérifiez votre connexion Internet.");
+  if (seg) {
+    motFin = seg[2] / 1000;
+    if (motAudioEl.src === sud.url) {
+      motAudioEl.currentTime = seg[1] / 1000;
+      motAudioEl.play().catch(echec);
+    } else {
+      motAudioEl.onloadedmetadata = () => { motAudioEl.currentTime = seg[1] / 1000; motAudioEl.play().catch(echec); };
+      motAudioEl.src = sud.url;
+    }
+    return;
+  }
+  motFin = null;
+  motAudioEl.onloadedmetadata = null;
+  motAudioEl.src = BASE_MOT_A_MOT + [memo.n, v, w].map(pad3).join("_") + ".mp3";
   motAudioEl.currentTime = 0;
-  motAudioEl.play().catch(() => toast("Mot indisponible. Vérifiez votre connexion Internet."));
+  motAudioEl.play().catch(echec);
 }
 memoAudio.preload = "auto";
 memoAudio.onended = () => { const f = memo.fin; memo.fin = null; if (f) f(); };
