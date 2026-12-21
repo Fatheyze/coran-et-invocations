@@ -150,3 +150,8 @@ body.quiz-on .sound-banner { bottom: calc(12px + env(safe-area-inset-bottom)); }
 .vb-theme.locked { opacity: .55; filter: grayscale(.6); cursor: pointer; }
 .vb-theme.locked .lock { width: 28px; height: 28px; color: var(--muted); }
 .vb-theme.locked small { color: var(--muted); font-weight: 700; }
+
+/* Bouton « Appris » sur une carte de mot */
+.vb-appris { display: inline-block; margin-top: 4px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #eef2f7; cursor: pointer; }
+.vb-appris.on { background: #3cb371; color: #fff; }
+.vb-card.learned { outline: 2px solid #3cb371; }
