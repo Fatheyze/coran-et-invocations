@@ -1,0 +1,21 @@
+/* Mot du jour (mot-du-jour.js) : même palette que l'app */
+.mdj-card { border-color: #FFE3A3; background: linear-gradient(135deg, #fff 0%, #FFF8E6 100%); }
+.mdj-card-main { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 22px 18px; text-align: center; }
+.mdj-head .star-pill { white-space: nowrap; }
+.mdj-word { margin: 0; font-family: var(--ar); font-size: 60px; line-height: 1.6; }
+.mdj-tr { margin: 0; color: var(--muted); font-weight: 800; font-size: 18px; }
+.mdj-hint { color: var(--ink-2); font-weight: 800; }
+.mdj-hint-emo { font-size: 44px; }
+.mdj-hint-btn { margin-top: 4px; }
+.mdj-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.mdj-choice { min-height: 60px; padding: 10px; border-radius: 18px; background: #fff; border: 2px solid var(--line-2); box-shadow: 0 4px 0 var(--line-2); font-weight: 900; font-size: 16px; }
+.mdj-choice:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--line-2); }
+.mdj-choice.good { border-color: var(--good); background: var(--good-l); }
+.mdj-choice[disabled] { cursor: default; }
+.mdj-done { margin-top: 14px; padding: 16px; text-align: center; }
+.mdj-done p { margin: 6px 0 0; color: var(--ink-2); }
+.mdj-shake { animation: mdj-shake .35s; }
+.mdj-win { animation: mdj-pop .35s; }
+@keyframes mdj-shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@keyframes mdj-pop { 50% { transform: scale(1.03); } }
+@media (prefers-reduced-motion: reduce) { .mdj-shake, .mdj-win { animation: none; } }
