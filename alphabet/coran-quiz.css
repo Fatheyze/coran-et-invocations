@@ -1,0 +1,10 @@
+/* Quiz d'une sourate (#/quiz-coran/N) */
+.cq-page { max-width: 560px; margin: 0 auto; padding: 16px; text-align: center; }
+.cq-count { color: var(--muted, #666); font-size: 14px; }
+.cq-ar { font-family: 'Noto Naskh Arabic', serif; font-size: 28px; line-height: 1.8; margin: 12px 0; }
+.cq-ask { font-weight: 700; }
+.cq-opts { display: grid; gap: 8px; margin: 12px 0; }
+.cq-opt { padding: 12px; border: 0; border-radius: 14px; background: #fff; text-align: left; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.08); font-size: 15px; }
+.cq-opt.right { background: #3cb371; color: #fff; }
+.cq-opt.wrong { background: #e57373; color: #fff; }
+.cq-score { font-size: 20px; font-weight: 700; }
