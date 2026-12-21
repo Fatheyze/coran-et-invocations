@@ -5,3 +5,8 @@
 .car-emoji { font-size: 34px; }
 .car-label { color: var(--muted, #666); font-weight: 700; margin-top: 6px; }
 .car-text { font-size: 15px; }
+/* Sur tablette et ordinateur : les modes forment une grille pleine largeur, sans rognage */
+@media (min-width: 640px) {
+  .car-track { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); overflow: visible; padding: 4px 0 12px; }
+  .car-card { flex: none; max-width: none; }
+}

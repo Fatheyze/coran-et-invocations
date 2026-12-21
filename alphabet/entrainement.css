@@ -17,3 +17,6 @@ body.en-page #app { max-width: 720px; padding-bottom: 40px; }
 .en-bas small { opacity: .7; }
 .en-appris { border: 1px solid rgba(255,255,255,.3); background: transparent; color: inherit; border-radius: 999px; padding: 4px 10px; font-size: 13px; cursor: pointer; }
 .en-appris.on { background: #e8c76a; color: #1b1030; border-color: #e8c76a; }
+/* Carte d'accueil « Entraînement des lettres » : fond et texte visibles */
+.big-link.entr { background: linear-gradient(135deg, #1F7A6E, #2BA58F); box-shadow: 0 6px 0 #14534A; }
+.big-link.entr b { color: #FFF4D6; }
