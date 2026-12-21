@@ -141,6 +141,7 @@ function render() {
   if (typeof Trad !== 'undefined' && Trad.route()) return; // Fiches de traduction (traduction.js)
   if (typeof Phrases !== 'undefined' && Phrases.route()) return; // Une phrase en arabe (phrases.js)
   if (typeof Vocab !== 'undefined' && Vocab.route()) return; // partie Vocabulaire (vocab.js)
+  if (typeof CoranQuiz !== 'undefined' && CoranQuiz.route()) return; // quiz d'une sourate (coran-quiz.js)
   if (typeof Gram !== 'undefined' && Gram.handles(location.hash)) { UI.view = 'gram'; Sound.stop(); if (typeof Coran !== 'undefined') Coran.stop(); endTuto(false); return Gram.render(); }
   const r = parseHash();
   if (r.view === 'home' && typeof Onboarding !== 'undefined' && Onboarding.needed()) { UI.view = 'home'; Sound.stop(); return Onboarding.start(); } // parcours d'accueil (onboarding.js)
