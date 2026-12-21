@@ -403,6 +403,10 @@ a { color: inherit; }
    Grand écran (Mac, PC) : pages plus larges, survol à la souris
    ========================================================= */
 body.wide #app { max-width: 1120px; }
+@media (min-width: 900px) {
+  #app { max-width: 1400px; padding-left: 32px; padding-right: 32px; }
+  body.wide #app { max-width: 1600px; }
+}
 body.wide { padding-bottom: 40px; }
 @media (hover: hover) and (pointer: fine) {
   .btn:hover { filter: brightness(1.06); }
