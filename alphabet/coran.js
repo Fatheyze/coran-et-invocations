@@ -195,6 +195,7 @@ async function renderSourate() {
     h('section', { class: 'card sourate-bar' },
       h('button', { class: 'btn btn-dark', id: 'ecouter-tout', onclick: () => { if (Coran.lecture && Coran.lecture.suite) Coran.stop(); else Coran.jouerVerset(s, debut, true); } }, icon('play'), h('span', null, 'Écouter la sourate')),
       h('div', { class: 'sb-selects' }, selRec, selVerset),
+      h('a', { class: 'btn btn-dark', href: '#/quiz-coran/' + s }, h('span', null, 'Quiz de la sourate')),
       h('div', { class: 'chips' }, opt('suivi', 'Suivre mot à mot'), opt('trad', 'Traduction'), opt('mots', 'Mots en tuiles'), opt('compo', 'Mots composés'))),
     nav(),
     liste,
