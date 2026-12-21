@@ -304,6 +304,9 @@
   .memo-v .memo-num { grid-row: span 2; color: #d9b45a; font-weight: 700; font-size: 14px; padding-top: 6px; }
   .memo-v .memo-ar2 { font-family: var(--font-ar); direction: rtl; text-align: right; font-size: 24px; line-height: 1.9; }
   .memo-v .memo-fr2 { color: #9ba8c4; font-size: 14px; }
+  .memo-mot { cursor: pointer; border-radius: 6px; padding: 0 3px; transition: background .15s; }
+  .memo-mot:hover, .memo-mot:focus-visible { background: rgba(217, 180, 90, .22); outline: none; }
+  .memo-mot-actif { background: rgba(217, 180, 90, .45) !important; }
 
   /* Programme de mémorisation : suivi par sourate, révision espacée, calendrier. */
   .pg { text-align: start; }
@@ -2900,9 +2903,7 @@ const OMRA = [
 
 /* Récitateurs disponibles (fichiers mp3 verset par verset sur everyayah.com). */
 const RECITATEURS = [
-  { nom: "Abdul Rahman Al-Sudais", base: "https://everyayah.com/data/Abdurrahmaan_As-Sudais_192kbps/" },
-  { nom: "Mishary Al-Afasy",       base: "https://everyayah.com/data/Alafasy_128kbps/" },
-  { nom: "Mahmoud Al-Husary",      base: "https://everyayah.com/data/Husary_128kbps/" }
+  { nom: "Abdul Rahman Al-Sudais", base: "https://everyayah.com/data/Abdurrahmaan_As-Sudais_192kbps/" }
 ];
 const TOTAL_MOTS_CORAN = 77430;
 const BASE_MOT_A_MOT = "https://audio.qurancdn.com/wbw/";
@@ -6355,6 +6356,18 @@ const memoNb = (n) => MEMO_SOURATES.find((s) => s[0] === n)[2];
 const memoNom = (n) => MEMO_SOURATES.find((s) => s[0] === n)[1];
 const memo = { prog: null, n: 112, texte: null, unites: [], u: 0, p: 0, i: 0, lecture: false, phase: "", fin: null, sess: 0, verrou: null };
 const memoAudio = new Audio();
+/* Lecture d'un mot touché : mot-à-mot (quran.com), indépendante de la lecture du verset. */
+const motAudioEl = new Audio();
+motAudioEl.preload = "none";
+function jouerMot(span) {
+  memoPause();
+  document.querySelectorAll(".memo-mot-actif").forEach((m) => m.classList.remove("memo-mot-actif"));
+  span.classList.add("memo-mot-actif");
+  const url = BASE_MOT_A_MOT + [memo.n, Number(span.dataset.v), Number(span.dataset.w)].map(pad3).join("_") + ".mp3";
+  motAudioEl.src = url;
+  motAudioEl.currentTime = 0;
+  motAudioEl.play().catch(() => toast("Mot indisponible. Vérifiez votre connexion Internet."));
+}
 memoAudio.preload = "auto";
 memoAudio.onended = () => { const f = memo.fin; memo.fin = null; if (f) f(); };
 memoAudio.onerror = () => { if (!memo.lecture) return; memoPause(); toast("Récitation indisponible. Vérifiez votre connexion Internet."); };
@@ -6590,7 +6603,17 @@ function memoListe() {
     const b = document.createElement("button");
     b.type = "button"; b.className = "memo-v"; b.dataset.i = i;
     const num = document.createElement("span"); num.className = "memo-num"; num.textContent = i + 1;
-    const ar = document.createElement("span"); ar.className = "memo-ar2"; ar.lang = "ar"; ar.textContent = a;
+    const ar = document.createElement("span"); ar.className = "memo-ar2"; ar.lang = "ar";
+    // Chaque mot est touchable : il se joue seul, et se rejoue à chaque toucher.
+    a.split(" ").filter(Boolean).forEach((mot, k, mots) => {
+      const s = document.createElement("span");
+      s.className = "memo-mot"; s.dataset.v = i + 1; s.dataset.w = k + 1;
+      s.setAttribute("role", "button"); s.tabIndex = 0;
+      s.setAttribute("aria-label", `Mot ${k + 1} du verset ${i + 1}`);
+      s.textContent = mot;
+      ar.append(s);
+      if (k < mots.length - 1) ar.append(" ");
+    });
     const fr = document.createElement("span"); fr.className = "memo-fr2"; fr.textContent = memo.texte.fr[i];
     b.append(num, ar, fr);
     L.append(b);
@@ -6640,8 +6663,13 @@ function initMemo() {
   $("#memoRestart").addEventListener("click", () => { if (memo.texte) memoAller(0, true); });
   $("#memoRetry").addEventListener("click", () => memoChoisir(memo.n));
   $("#memoListe").addEventListener("click", (e) => {
+    const mot = e.target.closest(".memo-mot");
+    if (mot) return jouerMot(mot);
     const b = e.target.closest(".memo-v");
     if (b) memoAller(Number(b.dataset.i), true);
+  });
+  $("#memoListe").addEventListener("keydown", (e) => {
+    if ((e.key === "Enter" || e.key === " ") && e.target.closest(".memo-mot")) { e.preventDefault(); jouerMot(e.target.closest(".memo-mot")); }
   });
 }
 initMemo();
