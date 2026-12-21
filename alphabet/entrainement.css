@@ -1,0 +1,19 @@
+/* Entraînement des lettres : grille simple, une carte par lettre */
+body.en-page { background: var(--tr-bg, #1b1030); color: var(--tr-ink, #f4efff); }
+body.en-page .blobs { display: none; }
+body.en-page #app { max-width: 720px; padding-bottom: 40px; }
+.en-head { display: flex; align-items: center; gap: 12px; }
+.en-intro { opacity: .8; margin: 8px 0 16px; }
+.en-grille { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+@media (min-width: 560px) { .en-grille { grid-template-columns: repeat(3, 1fr); } }
+.en-carte { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.en-carte.ok { border-color: #e8c76a; }
+.en-ecoute { all: unset; cursor: pointer; display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
+.en-ecoute > b { text-align: center; font-weight: 600; }
+.en-formes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; text-align: center; }
+.en-forme small { display: block; font-size: 11px; opacity: .65; }
+.en-lettre { font-size: 26px; line-height: 1.6; }
+.en-bas { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.en-bas small { opacity: .7; }
+.en-appris { border: 1px solid rgba(255,255,255,.3); background: transparent; color: inherit; border-radius: 999px; padding: 4px 10px; font-size: 13px; cursor: pointer; }
+.en-appris.on { background: #e8c76a; color: #1b1030; border-color: #e8c76a; }
