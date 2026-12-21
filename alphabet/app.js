@@ -142,6 +142,8 @@ function render() {
   if (typeof Phrases !== 'undefined' && Phrases.route()) return; // Une phrase en arabe (phrases.js)
   if (typeof Vocab !== 'undefined' && Vocab.route()) return; // partie Vocabulaire (vocab.js)
   if (typeof Decoupe !== 'undefined' && Decoupe.route()) return; // découpe de lettres (decoupe.js)
+  if (typeof MotDuJour !== 'undefined' && MotDuJour.route()) return; // mot du jour (mot-du-jour.js)
+  if (typeof AlphabetFormes !== 'undefined' && AlphabetFormes.route()) return; // lettres et formes (alphabet-formes.js)
   if (typeof Gram !== 'undefined' && Gram.handles(location.hash)) { UI.view = 'gram'; Sound.stop(); if (typeof Coran !== 'undefined') Coran.stop(); endTuto(false); return Gram.render(); }
   const r = parseHash();
   if (r.view === 'home' && typeof Onboarding !== 'undefined' && Onboarding.needed()) { UI.view = 'home'; Sound.stop(); return Onboarding.start(); } // parcours d'accueil (onboarding.js)
@@ -193,6 +195,8 @@ function renderHome() {
 
     h('a', { class: 'card link-card', href: '#/decoupe' }, h('span', { class: 'emoji' }, '🗡️'), h('span', null, h('b', null, 'Découpe de lettres'), h('small', null, 'Touche seulement la lettre demandée')), h('span', { class: 'ic', html: ICON.arrowR })),
 
+    typeof MotDuJour !== 'undefined' ? MotDuJour.homeCard() : null,
+    typeof AlphabetFormes !== 'undefined' ? AlphabetFormes.homeCard() : null,
     h('h2', { class: 'section-title' }, 'Alphabet, prononciation, lecture'),
     h('p', { class: 'section-sub' }, 'Toutes les lettres et leur son, les voyelles, puis les règles qui te font lire seul n\'importe quel mot, en 16 étapes.'),
     h('div', { class: 'steps-grid' }, STEPS.map(st => {
