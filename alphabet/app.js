@@ -141,6 +141,7 @@ function render() {
   if (typeof Trad !== 'undefined' && Trad.route()) return; // Fiches de traduction (traduction.js)
   if (typeof Phrases !== 'undefined' && Phrases.route()) return; // Une phrase en arabe (phrases.js)
   if (typeof Vocab !== 'undefined' && Vocab.route()) return; // partie Vocabulaire (vocab.js)
+  if (typeof Decoupe !== 'undefined' && Decoupe.route()) return; // découpe de lettres (decoupe.js)
   if (typeof Gram !== 'undefined' && Gram.handles(location.hash)) { UI.view = 'gram'; Sound.stop(); if (typeof Coran !== 'undefined') Coran.stop(); endTuto(false); return Gram.render(); }
   const r = parseHash();
   if (r.view === 'home' && typeof Onboarding !== 'undefined' && Onboarding.needed()) { UI.view = 'home'; Sound.stop(); return Onboarding.start(); } // parcours d'accueil (onboarding.js)
@@ -189,6 +190,8 @@ function renderHome() {
         h('h2', null, done === 0 ? (Store.state.profile && Store.state.profile.name ? 'Bienvenue, ' + Store.state.profile.name + ' ! On commence ?' : 'Bienvenue ! On commence ?') : done === 16 ? 'Tu sais lire, bravo ! 🎉' : 'Continue, tu avances bien !'),
         h('p', null, h('span', { class: 'star-pill', html: ICON.star + ' ' + total }), ' étoiles gagnées · étape ', h('b', null, cur), ' en cours'),
         h('button', { class: 'btn btn-primary', onclick: () => go('#/step/' + cur) }, cur === 1 && total === 0 ? 'Commencer l\'étape 1' : 'Continuer l\'étape ' + cur, h('span', { class: 'ic', html: ICON.arrowR })))),
+
+    h('a', { class: 'card link-card', href: '#/decoupe' }, h('span', { class: 'emoji' }, '🗡️'), h('span', null, h('b', null, 'Découpe de lettres'), h('small', null, 'Touche seulement la lettre demandée')), h('span', { class: 'ic', html: ICON.arrowR })),
 
     h('h2', { class: 'section-title' }, 'Alphabet, prononciation, lecture'),
     h('p', { class: 'section-sub' }, 'Toutes les lettres et leur son, les voyelles, puis les règles qui te font lire seul n\'importe quel mot, en 16 étapes.'),
