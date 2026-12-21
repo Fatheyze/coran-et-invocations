@@ -60,6 +60,8 @@ const Store = {
       currentStep: Math.max(local.currentStep || 1, remote.currentStep || 1),
       tutoDone: !!(local.tutoDone || remote.tutoDone),
       unlockAll: !!(local.unlockAll || remote.unlockAll),
+      profile: local.profile || remote.profile || null,
+      lastPractice: [local.lastPractice, remote.lastPractice].filter(Boolean).sort().pop() || null,
       updatedAt: Date.now(),
     });
     this.adapter.save(this.state);
