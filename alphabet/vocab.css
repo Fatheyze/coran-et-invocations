@@ -146,3 +146,7 @@ body.vb-page.quiz-on #app { max-width: 760px; }
 .quiz-on .vb-head, .quiz-on .vb-title { display: none; }
 /* Pendant un jeu (sans barre du bas), le bandeau du son descend pour ne pas cacher les réponses */
 body.quiz-on .sound-banner { bottom: calc(12px + env(safe-area-inset-bottom)); }
+/* Thèmes verrouillés : la suite se débloque avec des étoiles sur le thème précédent */
+.vb-theme.locked { opacity: .55; filter: grayscale(.6); cursor: pointer; }
+.vb-theme.locked .lock { width: 28px; height: 28px; color: var(--muted); }
+.vb-theme.locked small { color: var(--muted); font-weight: 700; }
