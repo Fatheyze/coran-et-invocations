@@ -141,6 +141,7 @@ function render() {
   if (typeof Trad !== 'undefined' && Trad.route()) return; // Fiches de traduction (traduction.js)
   if (typeof Phrases !== 'undefined' && Phrases.route()) return; // Une phrase en arabe (phrases.js)
   if (typeof Vocab !== 'undefined' && Vocab.route()) return; // partie Vocabulaire (vocab.js)
+  if (typeof Decoupe !== 'undefined' && Decoupe.route()) return; // découpe de lettres (decoupe.js)
   if (typeof Survie !== 'undefined' && Survie.route()) return; // mode survie (survie.js)
   if (typeof MotDuJour !== 'undefined' && MotDuJour.route()) return; // mot du jour (mot-du-jour.js)
   if (typeof AlphabetFormes !== 'undefined' && AlphabetFormes.route()) return; // lettres et formes (alphabet-formes.js)
@@ -193,6 +194,7 @@ function renderHome() {
         h('p', null, h('span', { class: 'star-pill', html: ICON.star + ' ' + total }), ' étoiles gagnées · étape ', h('b', null, cur), ' en cours'),
         h('button', { class: 'btn btn-primary', onclick: () => go('#/step/' + cur) }, cur === 1 && total === 0 ? 'Commencer l\'étape 1' : 'Continuer l\'étape ' + cur, h('span', { class: 'ic', html: ICON.arrowR })))),
 
+    h('a', { class: 'card link-card', href: '#/decoupe' }, h('span', { class: 'emoji' }, '🗡️'), h('span', null, h('b', null, 'Découpe de lettres'), h('small', null, 'Touche seulement la lettre demandée')), h('span', { class: 'ic', html: ICON.arrowR })),
     h('a', { class: 'card link-card', href: '#/survie' }, h('span', { class: 'emoji' }, '❤️'), h('span', null, h('b', null, 'Survie'), h('small', null, '3 vies, chrono, trophées par vague')), h('span', { class: 'ic', html: ICON.arrowR })),
 
     typeof MotDuJour !== 'undefined' ? MotDuJour.homeCard() : null,
