@@ -1,8 +1,11 @@
-/* Révision des lettres (#/revision) : des questions courtes, une à la fois.
-   Deux sortes : « Écoute et touche la bonne lettre » (on entend le nom) et « Quel son fait cette lettre ? »
-   (on voit la lettre). Une bonne réponse du premier coup donne une étoile. Une erreur donne un indice,
-   sans perte de vie, et la lettre revient vite : elle passe en tête de la prochaine série.
+/* Révision (#/revision) : des questions courtes, une à la fois.
+   Trois sortes, en alternance : « Écoute, puis touche la bonne lettre » (on entend le nom),
+   « Quel son fait cette lettre ? » (on voit la lettre), et des mots déjà vus dans le vocabulaire :
+   « Comment dit-on « maison » ? » (une image, trois mots arabes) et « Que veut dire ce mot ? »
+   (un mot arabe, trois images). Une bonne réponse du premier coup donne une étoile. Une erreur donne
+   un indice, sans perte de vie, et la lettre revient vite : elle passe en tête de la prochaine série.
    Les lettres révisées sont celles des étapes commencées, plus celles marquées « Je la connais ».
+   Les mots viennent de Store « vocabSeen » (mots déjà ouverts dans Vocabulaire).
    Progression dans Store : « revision » (par lettre : boîte et date de la prochaine révision)
    et « revisionEtoiles » (total des étoiles). */
 'use strict';
@@ -34,6 +37,13 @@ const Revision = {
     return [...new Set([...vues, ...apprises])].filter(ch => LETTERS[ch]);
   },
 
+  // Mots déjà vus dans le vocabulaire, un par mot arabe, avec une image
+  mots() {
+    const vus = Store.state.vocabSeen || {};
+    const tous = (typeof VOCAB_THEMES !== 'undefined' ? VOCAB_THEMES : []).flatMap(t => t.words).filter(w => w.img && w.ar && w.fr && vus[w.ar]);
+    return [...new Map(tous.map(w => [w.ar, w])).values()];
+  },
+
   start() {
     const pool = this.pool();
     if (!pool.length) { this.run = null; this.show(); return; }
@@ -42,10 +52,40 @@ const Revision = {
     const choisies = [...shuffle(pool)]
       .sort((a, b) => ((fiches[a] || {}).due || 0) - ((fiches[b] || {}).due || 0))
       .slice(0, this.SIZE);
-    const queue = shuffle(choisies.map((ch, i) => this.question(ch, i % 2 === 1)));
+    const mots = this.mots();
+    const queue = shuffle(choisies.map((ch, i) => {
+      if (i % 3 === 2 && mots.length >= 3) { const q = this.questionMot(mots); if (q) return q; }
+      return this.question(ch, i % 3 === 1);
+    }));
     this.run = { queue, idx: 0, gagnees: 0, fini: false, rate: [], msg: '' };
     this.ecouter();
     this.show();
+  },
+
+  // Trois choix distincts pour une question : des leurres pris parmi les mots vus, dont la clé diffère
+  leurres(mots, w, cle) {
+    const out = [];
+    for (const x of shuffle(mots)) {
+      if (x[cle] === w[cle] || out.some(y => y[cle] === x[cle])) continue;
+      out.push(x);
+      if (out.length === 2) break;
+    }
+    return out;
+  },
+
+  // Mot vu : « Comment dit-on… ? » (image → mot arabe) ou « Que veut dire ce mot ? » (mot arabe → image)
+  questionMot(mots) {
+    const w = pick(mots);
+    if (Math.random() < 0.5) {
+      const autres = this.leurres(mots, w, 'ar');
+      if (autres.length < 2) return null;
+      return { type: 'mot-image', w, cls: 'ar', bonne: w.ar, options: shuffle([w.ar, ...autres.map(x => x.ar)]),
+        ok: 'Oui ! ' + w.ar + ' veut dire « ' + w.fr + ' ».', indice: 'Pas tout à fait. Regarde bien l\'image.', son: null };
+    }
+    const autres = this.leurres(mots, w, 'img');
+    if (autres.length < 2) return null;
+    return { type: 'mot-sens', w, cls: 'em', bonne: w.img, options: shuffle([w.img, ...autres.map(x => x.img)]),
+      ok: 'Oui ! ' + w.ar + ' veut dire « ' + w.fr + ' ».', indice: 'Pas tout à fait. Écoute le mot et essaie encore.', son: () => Sound.say(w.ar, { rate: 0.7 }), auto: true };
   },
 
   // Une question pour une lettre. « nom » : quel son (si la lettre a un son latin), sinon « écoute »
@@ -58,16 +98,18 @@ const Revision = {
         autres.push(c);
         if (autres.length === 2) break;
       }
-      return { type: 'nom', ch, bonne: L.tr, options: shuffle([L.tr, ...autres.map(c => LETTERS[c].tr)]) };
+      return { type: 'nom', ch, cls: 'tr', bonne: L.tr, options: shuffle([L.tr, ...autres.map(c => LETTERS[c].tr)]),
+        ok: 'Oui ! ' + L.name + (L.tip ? ' : ' + L.tip : ''), indice: 'Pas tout à fait. Indice : ' + L.tip, son: null, lettre: ch };
     }
     // Les mauvaises réponses viennent de préférence des lettres déjà vues
     const vues = this.pool().filter(c => c !== ch);
     const reste = LETTER_ORDER.filter(c => c !== ch && !vues.includes(c));
     const leurres = [...shuffle(vues), ...shuffle(reste)].slice(0, 2);
-    return { type: 'ecoute', ch, bonne: ch, options: shuffle([ch, ...leurres]) };
+    return { type: 'ecoute', ch, cls: 'ar', bonne: ch, options: shuffle([ch, ...leurres]),
+      ok: 'Oui ! ' + L.name + (L.tip ? ' : ' + L.tip : ''), indice: 'Pas tout à fait. Réécoute la lettre et essaie encore.', son: () => sayName(ch), auto: true, lettre: ch };
   },
 
-  // Enregistre une réponse : une bonne réponse du premier coup fait monter la lettre d'une boîte
+  // Enregistre une réponse de lettre : une bonne réponse du premier coup fait monter la lettre d'une boîte
   // et donne une étoile ; une erreur la remet en boîte 1, à réviser tout de suite.
   noter(ch, premierEssai) {
     const f = Object.assign({}, this.fiches());
@@ -80,31 +122,32 @@ const Revision = {
 
   courante() { return this.run && this.run.queue[this.run.idx]; },
 
-  // La lettre dont on cherche le nom se fait entendre
+  // Le son de la question se fait entendre tout de suite (lettre à écouter, mot arabe)
   ecouter() {
     const q = this.courante();
-    if (q && q.type === 'ecoute') sayName(q.ch);
+    if (q && q.auto && q.son) q.son();
   },
 
   answer(v) {
     const r = this.run;
     if (!r || r.fini) return;
     const q = this.courante();
-    const L = LETTERS[q.ch];
     if (v === q.bonne) {
       const premier = !r.rate.length;
       r.fini = true;
-      this.noter(q.ch, premier);
-      if (premier) r.gagnees += 1;
+      if (premier) {
+        r.gagnees += 1;
+        if (q.lettre) this.noter(q.lettre, true); else Store.set({ revisionEtoiles: this.etoiles() + 1 });
+      } else if (q.lettre) this.noter(q.lettre, false);
       Sound.fx('good');
-      r.msg = (premier ? 'Oui ! ' : 'Oui, c\'est ça. ') + L.name + (L.tip ? ' : ' + L.tip : '');
-      sayName(q.ch);
+      r.msg = (premier ? '' : 'Oui, c\'est ça. ') + q.ok;
+      if (q.lettre) sayName(q.lettre); else if (q.w) Sound.say(q.w.ar, { rate: 0.7 });
     } else {
       r.rate.push(v);
-      this.noter(q.ch, false);
+      if (q.lettre) this.noter(q.lettre, false);
       Sound.fx('bad');
-      r.msg = 'Pas tout à fait. ' + (q.type === 'ecoute' ? 'Réécoute la lettre et essaie encore.' : 'Indice : ' + L.tip);
-      if (q.type === 'ecoute') sayName(q.ch);
+      r.msg = q.indice;
+      if (q.auto && q.son) q.son();
     }
     this.show();
   },
@@ -148,18 +191,22 @@ const Revision = {
     }
 
     const q = this.courante();
-    const ecoute = q.type === 'ecoute';
-    const consigne = ecoute ? 'Écoute, puis touche la bonne lettre' : 'Quel son fait cette lettre ?';
-    const contenu = ecoute
-      ? h('button', { class: 'rv-son', 'aria-label': 'Réécouter la lettre', onclick: () => sayName(q.ch) }, icon('sound'), ' Réécouter')
-      : h('div', { class: 'rv-big', lang: 'ar' }, q.ch);
+    const sonBouton = () => h('button', { class: 'rv-son', 'aria-label': 'Réécouter', onclick: () => q.son() }, icon('sound'), ' Réécouter');
+    const consigne = { ecoute: 'Écoute, puis touche la bonne lettre', nom: 'Quel son fait cette lettre ?',
+      'mot-image': 'Comment dit-on « ' + q.w?.fr + ' » ?', 'mot-sens': 'Que veut dire ce mot ?' }[q.type];
+    const contenu = {
+      ecoute: () => sonBouton(),
+      nom: () => h('div', { class: 'rv-big', lang: 'ar' }, q.ch),
+      'mot-image': () => h('div', { class: 'rv-big rv-em' }, q.w.img),
+      'mot-sens': () => h('div', null, h('div', { class: 'rv-big', lang: 'ar' }, q.w.ar), sonBouton()),
+    }[q.type]();
 
     const boutons = q.options.map(v => {
       const bonne = r.fini && v === q.bonne;
       const rate = r.rate.includes(v);
       return h('button', {
-        class: 'rv-opt ' + (ecoute ? 'ar' : 'tr') + (bonne ? ' ok' : '') + (rate ? ' no' : ''),
-        lang: ecoute ? 'ar' : null,
+        class: 'rv-opt ' + q.cls + (bonne ? ' ok' : '') + (rate ? ' no' : ''),
+        lang: q.cls === 'ar' ? 'ar' : null,
         disabled: r.fini || rate,
         onclick: () => this.answer(v),
       }, v);
@@ -176,11 +223,11 @@ const Revision = {
   },
 };
 
-// Clavier : 1 à 3 pour répondre, R pour réécouter la lettre
+// Clavier : 1 à 3 pour répondre, R pour réécouter le son de la question
 document.addEventListener('keydown', e => {
   const q = Revision.courante();
   if (UI.view !== 'revision' || !q || Revision.run.fini || e.metaKey || e.ctrlKey || e.altKey) return;
   const n = parseInt(e.key, 10);
   if (n >= 1 && n <= q.options.length) Revision.answer(q.options[n - 1]);
-  else if (e.key.toLowerCase() === 'r' && q.type === 'ecoute') sayName(q.ch);
+  else if (e.key.toLowerCase() === 'r' && q.son) q.son();
 });
