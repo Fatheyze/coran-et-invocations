@@ -10,6 +10,9 @@ App web (PWA) distincte de l'app Coran : alphabet, prononciation et lecture en 1
     À la souris, survoler une lettre montre d'où sort le son (schéma de la bouche).
   - Exercices : « +1 », confettis et mot d'encouragement à chaque bonne réponse.
     Au clavier : 1 à 4 pour répondre, R pour réécouter, Retour arrière pour la dictée, Échap pour quitter.
+- Accueil (`#/`) : quatre portes (Lettres, Vocabulaire, Coran, Révision), trois jeux, et le reste dans « Plus tard ».
+  Pensé pour un enfant comme pour un adulte débutant : garder peu de choix et des textes courts.
+- Lettres (`#/alphabet`) : les 16 étapes. `alphabet-formes.js` (`#/lettres`) : les 28 lettres avec le son, leurs formes et « Je la connais ».
 - `audio.js` : le son. Chaque texte arabe a son enregistrement, en voix homme (`audio/homme/`) ou femme (`audio/femme/`), au choix dans Réglages. `AUDIO_FILES` relie le texte exact à son fichier. Si un fichier manque, la voix du téléphone prend le relais.
   Régénérer les sons (Azure, clé dans `AZURE_SPEECH_KEY`) : `outils/generer_audio.py`, avec les listes `outils/audio/textes.txt` (tout) et `outils/audio/syllabes.txt` (version lente, argument `lent`). Les fichiers sortent dans `audio_iqra/` et `audio_iqra_femme/`, à copier dans `audio/homme/` et `audio/femme/`.
 - `store.js` : la progression (localStorage). `Store.merge()` fusionne une progression venue du serveur

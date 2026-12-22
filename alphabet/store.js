@@ -32,6 +32,12 @@ const Store = {
   listeners: [],
   init() {
     this.state = Object.assign(DEFAULT_STATE(), this.adapter.load() || {});
+    // Ancien écran « Entraînement des lettres » : ses lettres apprises rejoignent « Lettres et formes »
+    if (this.state.entrAppris) {
+      this.state.lettres = Object.assign({}, this.state.entrAppris, this.state.lettres);
+      delete this.state.entrAppris;
+      this.adapter.save(this.state);
+    }
     return this.state;
   },
   set(patch) {

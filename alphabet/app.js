@@ -110,6 +110,7 @@ const UI = {
   atelier: null,
   quiz: null,
   tuto: null,
+  open: {}, // blocs repliables ouverts sur l'accueil
 };
 
 function stepDef(n) { return STEPS[n - 1]; }
@@ -132,13 +133,13 @@ function parseHash() {
     if (!Store.stepUnlocked(n)) { toast('Termine le défi de l\'étape ' + (n - 1) + ' pour ouvrir celle-ci 🔒'); return { view: 'step', step: Store.state.currentStep, tab: 'atelier' }; }
     return { view: 'step', step: n, tab: m[2] || 'atelier' };
   }
+  if (/^#\/alphabet\/?$/.test(location.hash)) return { view: 'alphabet' };
   return { view: 'home' };
 }
 window.addEventListener('hashchange', render);
 
 function render() {
   document.body.classList.remove('g-mode');
-  if (typeof Entr !== 'undefined' && Entr.route()) return; // Entraînement des lettres (entrainement.js)
   if (typeof Trad !== 'undefined' && Trad.route()) return; // Fiches de traduction (traduction.js)
   if (typeof Phrases !== 'undefined' && Phrases.route()) return; // Une phrase en arabe (phrases.js)
   if (typeof Vocab !== 'undefined' && Vocab.route()) return; // partie Vocabulaire (vocab.js)
@@ -160,6 +161,7 @@ function render() {
   updateSoundBanner(Sound.current);
   if (UI.view === 'coran') renderCoranHome();
   else if (UI.view === 'sourate') renderSourate();
+  else if (UI.view === 'alphabet') renderAlphabet();
   else if (UI.view === 'step') {
     if (stepChanged || !UI.atelier) UI.atelier = newAtelier();
     if (Store.state.currentStep !== UI.step) Store.set({ currentStep: UI.step });
@@ -172,7 +174,26 @@ function render() {
   window.scrollTo(0, 0);
 }
 
-/* ---------- Accueil ---------- */
+/* ---------- Accueil ----------
+   Peu de choix à la fois : quatre portes pour apprendre, trois jeux, et le reste dans « Plus tard ». */
+function homeTile(kind, href, emoji, titre, texte) {
+  return h('a', { class: 'ac-tile ' + kind, href },
+    h('span', { class: 'ac-emo', 'aria-hidden': 'true' }, emoji),
+    h('b', null, titre),
+    h('small', null, texte));
+}
+function homeRow(href, emoji, titre, texte) {
+  return h('a', { class: 'ac-row', href },
+    h('span', { class: 'ac-emo', 'aria-hidden': 'true' }, emoji),
+    h('span', { class: 'ac-row-txt' }, h('b', null, titre), h('small', null, texte)),
+    icon('arrowR'));
+}
+// Bloc repliable qui reste ouvert quand l'accueil se redessine (choix de la voix, compte…)
+function homeDetails(key, titre, ...kids) {
+  return h('details', { class: 'card install', open: !!UI.open[key], ontoggle: e => { UI.open[key] = e.target.open; } },
+    h('summary', null, titre), kids);
+}
+
 function renderHome() {
   const app = $('#app');
   app.innerHTML = '';
@@ -194,16 +215,63 @@ function renderHome() {
       h('div', { class: 'hero-txt' },
         h('h2', null, done === 0 ? (Store.state.profile && Store.state.profile.name ? 'Bienvenue, ' + Store.state.profile.name + ' ! On commence ?' : 'Bienvenue ! On commence ?') : done === 16 ? 'Tu sais lire, bravo ! 🎉' : 'Continue, tu avances bien !'),
         h('p', null, h('span', { class: 'star-pill', html: ICON.star + ' ' + total }), ' étoiles gagnées · étape ', h('b', null, cur), ' en cours'),
-        h('button', { class: 'btn btn-primary', onclick: () => go('#/step/' + cur) }, cur === 1 && total === 0 ? 'Commencer l\'étape 1' : 'Continuer l\'étape ' + cur, h('span', { class: 'ic', html: ICON.arrowR })))),
+        h('button', { class: 'btn btn-primary', onclick: () => go('#/step/' + cur) }, cur === 1 && total === 0 ? 'Commencer' : 'Continuer', h('span', { class: 'ic', html: ICON.arrowR })))),
 
-    Carrousel.homeCarousel(),
-    h('a', { class: 'card link-card', href: '#/decoupe' }, h('span', { class: 'emoji' }, '🗡️'), h('span', null, h('b', null, 'Découpe de lettres'), h('small', null, 'Touche seulement la lettre demandée')), h('span', { class: 'ic', html: ICON.arrowR })),
-    h('a', { class: 'card link-card', href: '#/survie' }, h('span', { class: 'emoji' }, '❤️'), h('span', null, h('b', null, 'Survie'), h('small', null, '3 vies, chrono, trophées par vague')), h('span', { class: 'ic', html: ICON.arrowR })),
+    h('h2', { class: 'section-title' }, 'Apprendre'),
+    h('nav', { class: 'ac-grid', 'aria-label': 'Apprendre' },
+      homeTile('lettres', '#/alphabet', '🔤', 'Lettres', 'L\'alphabet, pas à pas'),
+      homeTile('vocab', '#/vocab', '🍎', 'Vocabulaire', 'Des mots en images'),
+      homeTile('coran', '#/coran', '📖', 'Coran', 'Lire et écouter, mot à mot'),
+      homeTile('revision', '../#revision', '🔁', 'Révision', 'Revoir les mots du Coran')),
 
-    typeof MotDuJour !== 'undefined' ? MotDuJour.homeCard() : null,
-    typeof AlphabetFormes !== 'undefined' ? AlphabetFormes.homeCard() : null,
-    h('h2', { class: 'section-title' }, 'Alphabet, prononciation, lecture'),
-    h('p', { class: 'section-sub' }, 'Toutes les lettres et leur son, les voyelles, puis les règles qui te font lire seul n\'importe quel mot, en 16 étapes.'),
+    h('h2', { class: 'section-title' }, 'Jouer'),
+    h('nav', { class: 'ac-grid ac-jeux', 'aria-label': 'Jouer' },
+      homeTile('decoupe', '#/decoupe', '🗡️', 'Découpe', 'Attrape la bonne lettre'),
+      homeTile('survie', '#/survie', '❤️', 'Survie', '3 vies pour trouver le sens'),
+      homeTile('mdj', '#/mot-du-jour', '☀️', 'Mot du jour', MotDuJour.day().solved ? '✓ Trouvé aujourd\'hui' : 'Un mot à deviner')),
+
+    homeDetails('plusTard', '🌱 Plus tard',
+      h('p', { class: 'muted' }, 'Quand tu sais lire tes premiers mots.'),
+      h('div', { class: 'ac-liste' },
+        homeRow('#/phrases', '💬', 'Une phrase en arabe', 'Décoder une phrase, mot après mot'),
+        homeRow('#/traduction', '🇫🇷', 'Fiches de traduction', 'Passer du français à l\'arabe'),
+        homeRow('#/gram', '✏️', 'Grammaire', '20 leçons courtes et des exercices'),
+        homeRow('#/gram/conj', '🧩', 'Conjugaison', 'L\'atelier des verbes'),
+        homeRow('../#vocabulaire', '🕌', 'Les mots du Coran', 'Du plus fréquent au plus rare'))),
+
+    homeDetails('installer', '📱 Installer l\'app',
+      h('p', null, h('b', null, 'iPhone : '), 'ouvre cette page dans Safari, touche Partager puis « Sur l\'écran d\'accueil ».'),
+      h('p', null, h('b', null, 'Mac : '), 'dans Safari, menu Fichier puis « Ajouter au Dock ». Dans Chrome, l\'icône d\'installation dans la barre d\'adresse.'),
+      h('p', null, h('b', null, 'Android : '), 'menu ⋮ puis « Installer l\'application ».'),
+      h('p', { class: 'muted' }, 'L\'app marche ensuite hors ligne. Ta progression est gardée sur chaque appareil.')),
+
+    Account.enabled ? homeDetails('compte', '☁️ Compte et sauvegarde',
+      accountSection()) : null,
+
+    homeDetails('reglages', '⚙️ Réglages',
+      h('label', { class: 'switch-row' },
+        h('input', { type: 'checkbox', checked: Store.state.unlockAll, onchange: e => { Store.set({ unlockAll: e.target.checked }); renderHome(); } }),
+        h('span', null, 'Ouvrir toutes les étapes (sans passer les défis)')),
+      h('div', { class: 'voice-pick' },
+        h('span', null, 'Voix des mots et des phrases'),
+        h('div', { class: 'seg' },
+          h('button', { class: 'btn small' + (Sound.voiceChoice() === 'homme' ? ' btn-dark' : ''), onclick: () => { Sound.setVoice('homme'); renderHome(); } }, 'Homme'),
+          h('button', { class: 'btn small' + (Sound.voiceChoice() === 'femme' ? ' btn-dark' : ''), onclick: () => { Sound.setVoice('femme'); renderHome(); } }, 'Femme'))),
+      typeof Onboarding !== 'undefined' ? Onboarding.settingsRow() : null,
+      h('button', { class: 'btn btn-ghost small', onclick: () => { if (confirm('Effacer toute ta progression ?')) { Store.reset(); renderHome(); } } }, 'Remettre ma progression à zéro')),
+  );
+}
+
+/* ---------- Lettres (#/alphabet) : les 16 étapes ---------- */
+function renderAlphabet() {
+  const app = $('#app');
+  app.innerHTML = '';
+  const cur = Store.state.currentStep;
+  put(app,
+    h('a', { class: 'retour-site', href: '#/' }, h('span', { 'aria-hidden': 'true' }, '‹'), 'Accueil'),
+    h('h1', { class: 'section-title' }, 'Les lettres'),
+    h('p', { class: 'section-sub' }, '16 étapes pour apprendre à lire. Réussis le défi d\'une étape pour ouvrir la suivante.'),
+    AlphabetFormes.homeCard(),
     h('div', { class: 'steps-grid' }, STEPS.map(st => {
       const unlocked = Store.stepUnlocked(st.n);
       const stars = Store.stepStars(st.n);
@@ -218,57 +286,7 @@ function renderHome() {
         h('span', { class: 'step-foot' },
           unlocked ? h('span', { class: 'mini-stars', html: ICON.star + ' ' + stars }) : h('span', { class: 'ic lock', html: ICON.lock }),
           Store.defiDone(st.n) ? h('span', { class: 'check' }, '✓') : null));
-    })),
-
-    h('h2', { class: 'section-title' }, 'Aller plus loin'),
-    h('div', { class: 'big-links' },
-      h('a', { class: 'big-link coran', href: '#/coran' },
-        h('b', null, 'Le Coran mot à mot'),
-        h('small', null, 'Les 114 sourates : écoute chaque verset, touche un mot pour l\'entendre, vois sa nature, son sens et sa décomposition.'),
-        h('span', { class: 'bl-ar ar' }, 'بِسْمِ ٱللَّهِ')),
-      h('a', { class: 'big-link entr', href: '#/entrainement' },
-        h('b', null, 'Entraînement des lettres'),
-        h('small', null, 'Les 28 lettres avec leurs formes (début, milieu, fin, isolée). Touche une carte pour l\'entendre, puis marque-la « Appris ».'),
-        h('span', { class: 'bl-ar ar' }, 'ألف با تا')),
-      h('a', { class: 'big-link vocab', href: '#/vocab' },
-        h('b', null, 'Le vocabulaire'),
-        h('small', null, typeof VOCAB_THEMES !== 'undefined' ? VOCAB_THEMES.reduce((a, t) => a + t.words.length, 0) + ' mots du quotidien en ' + VOCAB_THEMES.length + ' thèmes, en images et avec le son, et des jeux à étoiles.' : 'Des mots du quotidien en images, avec le son.'),
-        h('span', { class: 'bl-emo' }, '🍎 🏠 🐪')),
-      typeof Phrases !== 'undefined' ? Phrases.homeLink() : null,
-      typeof Trad !== 'undefined' ? Trad.homeLink() : null),
-
-    typeof Gram !== 'undefined' ? Gram.homeSection() : null,
-
-    h('a', { class: 'card link-card', href: '../#vocabulaire' },
-      h('span', { class: 'emoji' }, '📖'),
-      h('span', null, h('b', null, 'Les mots du Coran'), h('small', null, 'Une fois les lettres connues, entraîne-toi avec le vocabulaire coranique.')),
-      h('span', { class: 'ic', html: ICON.arrowR })),
-
-    h('details', { class: 'card install' },
-      h('summary', null, '📱 Installer l\'app sur ton téléphone ou ton Mac'),
-      h('p', null, h('b', null, 'iPhone : '), 'ouvre cette page dans Safari, touche Partager puis « Sur l\'écran d\'accueil ».'),
-      h('p', null, h('b', null, 'Mac : '), 'dans Safari, menu Fichier puis « Ajouter au Dock ». Dans Chrome, l\'icône d\'installation dans la barre d\'adresse.'),
-      h('p', null, h('b', null, 'Android : '), 'menu ⋮ puis « Installer l\'application ».'),
-      h('p', { class: 'muted' }, 'L\'app marche ensuite hors ligne. Ta progression est gardée sur chaque appareil.')),
-
-    Account.enabled ? h('details', { class: 'card install', open: true },
-      h('summary', null, '☁️ Compte et sauvegarde'),
-      accountSection()) : null,
-
-    h('details', { class: 'card install' },
-      h('summary', null, '⚙️ Réglages'),
-      h('label', { class: 'switch-row' },
-        h('input', { type: 'checkbox', checked: Store.state.unlockAll, onchange: e => { Store.set({ unlockAll: e.target.checked }); renderHome(); } }),
-        h('span', null, 'Ouvrir toutes les étapes (sans passer les défis)')),
-      h('div', { class: 'voice-pick' },
-        h('span', null, 'Voix des mots et des phrases'),
-        h('div', { class: 'seg' },
-          h('button', { class: 'btn small' + (Sound.voiceChoice() === 'homme' ? ' btn-dark' : ''), onclick: () => { Sound.setVoice('homme'); renderHome(); } }, 'Homme'),
-          h('button', { class: 'btn small' + (Sound.voiceChoice() === 'femme' ? ' btn-dark' : ''), onclick: () => { Sound.setVoice('femme'); renderHome(); } }, 'Femme'))),
-      typeof Onboarding !== 'undefined' ? Onboarding.settingsRow() : null,
-      h('button', { class: 'btn btn-ghost small', onclick: () => { if (confirm('Effacer toute ta progression ?')) { Store.reset(); renderHome(); } } }, 'Remettre ma progression à zéro')),
-    h('p', { class: 'foot muted' }, 'Iqra · partie 1 : alphabet, prononciation, lecture'),
-  );
+    })));
 }
 
 /* Compte email : connexion par code, déconnexion, suppression (account.js) */

@@ -583,3 +583,36 @@ body.sync-on { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 /* Lien vers l'accueil général (Coran & Invocations) */
 .retour-site { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 10px; padding: 6px 12px 6px 8px; border-radius: 999px; font-weight: 800; font-size: 14px; color: var(--ink, #221a3d); background: rgba(255,255,255,.7); border: 1px solid rgba(0,0,0,.08); text-decoration: none; }
 .retour-site span { font-size: 22px; line-height: 1; }
+
+/* ---------- Accueil : grandes tuiles, jeux et « Plus tard » ---------- */
+.ac-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+.ac-tile { --c: #6C4CF5; --d: #4A2FC4; display: flex; flex-direction: column; justify-content: flex-end; gap: 3px; min-height: 136px; padding: 14px; border-radius: var(--radius); background: var(--c); box-shadow: 0 6px 0 var(--d); color: #fff; text-decoration: none; transition: transform .12s, box-shadow .12s; }
+.ac-tile:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--d); }
+.ac-tile:focus-visible, .ac-row:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.ac-tile .ac-emo { font-size: 38px; line-height: 1; margin-bottom: auto; }
+.ac-tile b { font-family: var(--title); font-size: 21px; line-height: 1.1; }
+.ac-tile small { font-size: 14px; font-weight: 700; line-height: 1.25; }
+.ac-tile.vocab { --c: #C93A5B; --d: #98253F; }
+.ac-tile.coran { --c: #1F2F7A; --d: #101A4A; }
+.ac-tile.revision { --c: #0B7A69; --d: #07584B; }
+.ac-jeux { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.ac-jeux .ac-tile { min-height: 128px; padding: 12px 10px; background: #fff; color: var(--ink); border: 3px solid var(--c); box-shadow: 0 5px 0 var(--c); }
+.ac-jeux .ac-tile:active { box-shadow: 0 1px 0 var(--c); }
+.ac-jeux .ac-tile b { font-size: 17px; }
+.ac-jeux .ac-tile small { font-size: 13px; color: var(--ink-2); }
+.ac-jeux .decoupe { --c: #F08A00; }
+.ac-jeux .survie { --c: #EF4258; }
+.ac-jeux .mdj { --c: #FFB627; }
+.ac-jeux + .install { margin-top: 28px; }
+.ac-liste { display: grid; gap: 8px; margin: 10px 0 14px; }
+.lf-card + .steps-grid { margin-top: 22px; }
+.ac-row { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 12px; border: 2px solid var(--line); border-radius: 16px; background: #fff; color: var(--ink); text-decoration: none; }
+.ac-row .ac-emo { font-size: 26px; }
+.ac-row-txt { flex: 1; display: flex; flex-direction: column; }
+.ac-row small { color: var(--ink-2); font-size: 14px; }
+.ac-row .ic { width: 20px; height: 20px; flex: none; }
+@media (min-width: 640px) {
+  .ac-grid:not(.ac-jeux) { grid-template-columns: repeat(4, 1fr); }
+  .ac-liste { grid-template-columns: 1fr 1fr; }
+}
+@media (hover: hover) { .ac-tile:hover { transform: translateY(-2px); } }
