@@ -238,6 +238,7 @@ function renderHome() {
         homeRow('#/traduction', '🇫🇷', 'Fiches de traduction', 'Passer du français à l\'arabe'),
         homeRow('#/gram', '✏️', 'Grammaire', '20 leçons courtes et des exercices'),
         homeRow('#/gram/conj', '🧩', 'Conjugaison', 'L\'atelier des verbes'),
+        homeRow('../#revision', '🔁', 'Révision du Coran', 'Les cartes des mots du Coran à revoir'),
         homeRow('../#vocabulaire', '🕌', 'Les mots du Coran', 'Du plus fréquent au plus rare'))),
 
     homeDetails('installer', '📱 Installer l\'app',

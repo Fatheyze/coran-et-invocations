@@ -80,12 +80,12 @@ const Revision = {
       const autres = this.leurres(mots, w, 'ar');
       if (autres.length < 2) return null;
       return { type: 'mot-image', w, cls: 'ar', bonne: w.ar, options: shuffle([w.ar, ...autres.map(x => x.ar)]),
-        ok: 'Oui ! ' + w.ar + ' veut dire « ' + w.fr + ' ».', indice: 'Pas tout à fait. Regarde bien l\'image.', son: null };
+        ok: w.ar + ' veut dire « ' + w.fr + ' ».', indice: 'Pas tout à fait. Regarde bien l\'image.', son: null };
     }
     const autres = this.leurres(mots, w, 'img');
     if (autres.length < 2) return null;
     return { type: 'mot-sens', w, cls: 'em', bonne: w.img, options: shuffle([w.img, ...autres.map(x => x.img)]),
-      ok: 'Oui ! ' + w.ar + ' veut dire « ' + w.fr + ' ».', indice: 'Pas tout à fait. Écoute le mot et essaie encore.', son: () => Sound.say(w.ar, { rate: 0.7 }), auto: true };
+      ok: w.ar + ' veut dire « ' + w.fr + ' ».', indice: 'Pas tout à fait. Écoute le mot et essaie encore.', son: () => Sound.say(w.ar, { rate: 0.7 }), auto: true };
   },
 
   // Une question pour une lettre. « nom » : quel son (si la lettre a un son latin), sinon « écoute »
@@ -99,14 +99,14 @@ const Revision = {
         if (autres.length === 2) break;
       }
       return { type: 'nom', ch, cls: 'tr', bonne: L.tr, options: shuffle([L.tr, ...autres.map(c => LETTERS[c].tr)]),
-        ok: 'Oui ! ' + L.name + (L.tip ? ' : ' + L.tip : ''), indice: 'Pas tout à fait. Indice : ' + L.tip, son: null, lettre: ch };
+        ok: L.name + (L.tip ? ' : ' + L.tip : ''), indice: 'Pas tout à fait. Indice : ' + L.tip, son: null, lettre: ch };
     }
     // Les mauvaises réponses viennent de préférence des lettres déjà vues
     const vues = this.pool().filter(c => c !== ch);
     const reste = LETTER_ORDER.filter(c => c !== ch && !vues.includes(c));
     const leurres = [...shuffle(vues), ...shuffle(reste)].slice(0, 2);
     return { type: 'ecoute', ch, cls: 'ar', bonne: ch, options: shuffle([ch, ...leurres]),
-      ok: 'Oui ! ' + L.name + (L.tip ? ' : ' + L.tip : ''), indice: 'Pas tout à fait. Réécoute la lettre et essaie encore.', son: () => sayName(ch), auto: true, lettre: ch };
+      ok: L.name + (L.tip ? ' : ' + L.tip : ''), indice: 'Pas tout à fait. Réécoute la lettre et essaie encore.', son: () => sayName(ch), auto: true, lettre: ch };
   },
 
   // Enregistre une réponse de lettre : une bonne réponse du premier coup fait monter la lettre d'une boîte
@@ -140,7 +140,7 @@ const Revision = {
         if (q.lettre) this.noter(q.lettre, true); else Store.set({ revisionEtoiles: this.etoiles() + 1 });
       } else if (q.lettre) this.noter(q.lettre, false);
       Sound.fx('good');
-      r.msg = (premier ? '' : 'Oui, c\'est ça. ') + q.ok;
+      r.msg = (premier ? 'Oui ! ' : 'Oui, c\'est ça. ') + q.ok;
       if (q.lettre) sayName(q.lettre); else if (q.w) Sound.say(q.w.ar, { rate: 0.7 });
     } else {
       r.rate.push(v);
@@ -172,17 +172,17 @@ const Revision = {
     const top = h('div', { class: 'rv-top' },
       h('a', { class: 'lf-back', href: '#/' }, h('span', { 'aria-hidden': 'true' }, '‹'), ' Accueil'),
       h('span', { class: 'rv-etoiles' }, '⭐ ' + this.etoiles()));
+    const intro = (titre, texte) => [h('h1', { class: 'section-title' }, titre), h('p', { class: 'section-sub' }, texte)];
 
     if (!r) {
-      put(app, h('div', { class: 'rv-page' }, top,
-        h('p', null, 'Commence par les lettres : touche « Je la connais » dans Lettres et formes.'),
+      put(app, h('div', { class: 'rv-page' }, top, ...intro('Révision', 'Commence par les lettres : touche « Je la connais » dans Lettres et formes.'),
         h('a', { class: 'btn btn-primary wide', href: '#/lettres' }, 'Voir les lettres')));
       return;
     }
 
     if (r.idx >= r.queue.length) {
       put(app, h('div', { class: 'rv-page' }, top,
-        h('div', { class: 'rv-big' }, '🌙'),
+        h('div', { class: 'rv-em' }, '🌙'),
         h('h1', { class: 'section-title' }, 'Bravo, révision finie !'),
         h('p', { class: 'rv-fin' }, '⭐ ' + r.gagnees + ' étoile' + (r.gagnees > 1 ? 's' : '') + ' dans cette série'),
         h('p', { class: 'muted' }, 'Ce qui a été raté reviendra plus vite la prochaine fois.'),
@@ -201,11 +201,13 @@ const Revision = {
       'mot-sens': () => h('div', null, h('div', { class: 'rv-big', lang: 'ar' }, q.w.ar), sonBouton()),
     }[q.type]();
 
+    const couleur = q.lettre ? LETTERS[q.lettre].color : '#0B7A69';
     const boutons = q.options.map(v => {
       const bonne = r.fini && v === q.bonne;
       const rate = r.rate.includes(v);
       return h('button', {
         class: 'rv-opt ' + q.cls + (bonne ? ' ok' : '') + (rate ? ' no' : ''),
+        style: { '--c': q.type === 'ecoute' ? LETTERS[v].color : couleur },
         lang: q.cls === 'ar' ? 'ar' : null,
         disabled: r.fini || rate,
         onclick: () => this.answer(v),
@@ -213,13 +215,15 @@ const Revision = {
     });
 
     put(app, h('div', { class: 'rv-page' }, top,
-      h('div', { class: 'rv-track' }, h('div', { class: 'rv-fill', style: { width: (100 * r.idx / r.queue.length) + '%' } })),
-      h('p', { class: 'muted' }, 'Question ' + (r.idx + 1) + ' / ' + r.queue.length),
-      h('p', { class: 'rv-consigne' }, consigne),
-      contenu,
+      ...intro('Révision', 'Écoute, regarde, puis touche la bonne réponse.'),
+      h('p', { class: 'rv-intro' }, '⭐ ' + this.etoiles() + ' · question ' + (r.idx + 1) + ' / ' + r.queue.length),
+      h('div', { class: 'lf-track' }, h('div', { class: 'lf-fill', style: { width: (100 * r.idx / r.queue.length) + '%' } })),
+      h('div', { class: 'rv-carte', style: { '--c': couleur } },
+        h('p', { class: 'rv-consigne' }, consigne),
+        contenu),
       h('div', { class: 'rv-opts' }, boutons),
       h('p', { class: 'rv-msg', 'aria-live': 'polite' }, r.msg),
-      r.fini ? h('button', { class: 'btn btn-primary rv-next', onclick: () => this.suivante() }, 'Suivant') : null));
+      r.fini ? h('button', { class: 'lf-appris on rv-next', onclick: () => this.suivante() }, 'Suivant') : null));
   },
 };
 
