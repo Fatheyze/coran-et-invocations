@@ -148,6 +148,7 @@ function render() {
   if (typeof Survie !== 'undefined' && Survie.route()) return; // mode survie (survie.js)
   if (typeof MotDuJour !== 'undefined' && MotDuJour.route()) return; // mot du jour (mot-du-jour.js)
   if (typeof AlphabetFormes !== 'undefined' && AlphabetFormes.route()) return; // lettres et formes (alphabet-formes.js)
+  if (typeof Revision !== 'undefined' && Revision.route()) return; // révision des lettres (revision.js)
   if (typeof Gram !== 'undefined' && Gram.handles(location.hash)) { UI.view = 'gram'; Sound.stop(); if (typeof Coran !== 'undefined') Coran.stop(); endTuto(false); return Gram.render(); }
   const r = parseHash();
   if (r.view === 'home' && typeof Onboarding !== 'undefined' && Onboarding.needed()) { UI.view = 'home'; Sound.stop(); return Onboarding.start(); } // parcours d'accueil (onboarding.js)
@@ -222,7 +223,7 @@ function renderHome() {
       homeTile('lettres', '#/alphabet', '🔤', 'Lettres', 'L\'alphabet, pas à pas'),
       homeTile('vocab', '#/vocab', '🍎', 'Vocabulaire', 'Des mots en images'),
       homeTile('coran', '#/coran', '📖', 'Coran', 'Lire et écouter, mot à mot'),
-      homeTile('revision', '../#revision', '🔁', 'Révision', 'Revoir les mots du Coran')),
+      homeTile('revision', '#/revision', '🔁', 'Révision', 'Les lettres, à revoir')),
 
     h('h2', { class: 'section-title' }, 'Jouer'),
     h('nav', { class: 'ac-grid ac-jeux', 'aria-label': 'Jouer' },
@@ -237,6 +238,7 @@ function renderHome() {
         homeRow('#/traduction', '🇫🇷', 'Fiches de traduction', 'Passer du français à l\'arabe'),
         homeRow('#/gram', '✏️', 'Grammaire', '20 leçons courtes et des exercices'),
         homeRow('#/gram/conj', '🧩', 'Conjugaison', 'L\'atelier des verbes'),
+        homeRow('../#revision', '🔁', 'Révision du Coran', 'Les cartes des mots du Coran à revoir'),
         homeRow('../#vocabulaire', '🕌', 'Les mots du Coran', 'Du plus fréquent au plus rare'))),
 
     homeDetails('installer', '📱 Installer l\'app',
