@@ -76,7 +76,7 @@ const Decoupe = {
     if (!r || r.over || it.done) return;
     it.done = true; it.el.classList.add('cut'); setTimeout(() => it.el.remove(), 180);
     if (it.ch === r.target) {
-      r.good += 1; Sound.fx('good');
+      r.good += 1; Sound.fx('good'); Sound.say(it.ch); // la lettre découpée est prononcée
       if (r.good >= this.WIN) return this.end(true);
       this.show();
     } else {
