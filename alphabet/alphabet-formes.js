@@ -85,6 +85,7 @@ const AlphabetFormes = {
       h('p', { class: 'section-sub' }, 'Touche une lettre pour l\'entendre. Sa forme change selon sa place dans le mot.'),
       h('p', { class: 'lf-intro', id: 'lf-count', 'aria-live': 'polite' }),
       h('div', { class: 'lf-track' }, h('div', { class: 'lf-fill', id: 'lf-fill' })),
+      h('a', { class: 'btn btn-primary lf-quiz', href: '#/revision-lettres' }, '🔁 Quiz des lettres'),
       h('div', { class: 'lf-list' }, LETTER_ORDER.map(ch => this.card(ch)))));
     this.refreshCount();
   },

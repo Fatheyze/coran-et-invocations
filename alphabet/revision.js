@@ -15,9 +15,12 @@ const Revision = {
   DAY: 86400000,
   INTERVALLES: [1, 2, 4, 8, 16],  // jours avant la prochaine révision, boîtes 1 à 5
   run: null,
+  lettresSeules: false,           // #/revision-lettres : quiz des lettres seulement, lancé depuis « Lettres et formes »
 
   route() {
-    if (location.hash !== '#/revision') { this.run = null; return false; }
+    const h0 = location.hash;
+    if (h0 !== '#/revision' && h0 !== '#/revision-lettres') { this.run = null; return false; }
+    this.lettresSeules = h0 === '#/revision-lettres';
     document.body.classList.remove('g-mode', 'quiz-on', 'wide', 'vb-page');
     UI.view = 'revision';
     Sound.stop();
@@ -54,6 +57,7 @@ const Revision = {
       .slice(0, this.SIZE);
     const mots = this.mots();
     const queue = shuffle(choisies.map((ch, i) => {
+      if (this.lettresSeules) return this.question(ch, i % 2 === 1);
       if (i % 3 === 2 && mots.length >= 3) { const q = this.questionMot(mots); if (q) return q; }
       return this.question(ch, i % 3 === 1);
     }));
@@ -170,7 +174,7 @@ const Revision = {
     app.replaceChildren();
     const r = this.run;
     const top = h('div', { class: 'rv-top' },
-      h('a', { class: 'retour-site', href: '#/' }, h('span', { 'aria-hidden': 'true' }, '‹'), 'Accueil'));
+      h('a', { class: 'retour-site', href: this.lettresSeules ? '#/lettres' : '#/' }, h('span', { 'aria-hidden': 'true' }, '‹'), this.lettresSeules ? 'Les lettres' : 'Accueil'));
     const intro = (titre, texte) => [h('h1', { class: 'section-title' }, titre), h('p', { class: 'section-sub' }, texte)];
 
     if (!r) {
