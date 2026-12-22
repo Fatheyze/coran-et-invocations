@@ -170,8 +170,7 @@ const Revision = {
     app.replaceChildren();
     const r = this.run;
     const top = h('div', { class: 'rv-top' },
-      h('a', { class: 'lf-back', href: '#/' }, h('span', { 'aria-hidden': 'true' }, '‹'), ' Accueil'),
-      h('span', { class: 'rv-etoiles' }, '⭐ ' + this.etoiles()));
+      h('a', { class: 'retour-site', href: '#/' }, h('span', { 'aria-hidden': 'true' }, '‹'), 'Accueil'));
     const intro = (titre, texte) => [h('h1', { class: 'section-title' }, titre), h('p', { class: 'section-sub' }, texte)];
 
     if (!r) {
