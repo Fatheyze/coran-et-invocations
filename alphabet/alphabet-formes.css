@@ -19,3 +19,4 @@
 .lf-appris { min-height: 44px; margin: 4px 10px 12px; border: 2px solid var(--line-2); border-radius: 999px; background: #fff; color: var(--ink); font-weight: 800; font-size: 15px; }
 .lf-appris.on { background: var(--sun); border-color: var(--sun); }
 @media (prefers-reduced-motion: reduce) { .lf-fill, .lf-big { transition: none; } }
+.lf-quiz { display: flex; align-items: center; justify-content: center; gap: 8px; max-width: 420px; min-height: 56px; height: auto; margin: 0 auto 18px; padding: 12px 24px; line-height: 1.2; text-align: center; text-decoration: none; }

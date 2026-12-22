@@ -148,7 +148,7 @@ function render() {
   if (typeof Survie !== 'undefined' && Survie.route()) return; // mode survie (survie.js)
   if (typeof MotDuJour !== 'undefined' && MotDuJour.route()) return; // mot du jour (mot-du-jour.js)
   if (typeof AlphabetFormes !== 'undefined' && AlphabetFormes.route()) return; // lettres et formes (alphabet-formes.js)
-  if (typeof Revision !== 'undefined' && Revision.route()) return; // révision des lettres (revision.js)
+  if (typeof Revision !== 'undefined' && Revision.route()) return; // révision (revision.js), aussi #/revision-lettres
   if (typeof Gram !== 'undefined' && Gram.handles(location.hash)) { UI.view = 'gram'; Sound.stop(); if (typeof Coran !== 'undefined') Coran.stop(); endTuto(false); return Gram.render(); }
   const r = parseHash();
   if (r.view === 'home' && typeof Onboarding !== 'undefined' && Onboarding.needed()) { UI.view = 'home'; Sound.stop(); return Onboarding.start(); } // parcours d'accueil (onboarding.js)
