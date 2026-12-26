@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parcours : apprendre l'arabe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f7f4ee; --card:#fff; --ink:#1f2a3a; --muted:#6b7280; --gold:#b8860b; --navy:#1e3a5f; --ok:#2e7d4f; --ko:#b03a2e; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+  header { background:var(--navy); color:#fff; padding:14px 16px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  header h1 { font-size:1.1rem; margin:0; }
+  header button { background:transparent; color:#fff; border:1px solid #ffffff66; border-radius:8px; padding:6px 10px; cursor:pointer; font:inherit; }
+  main { max-width:640px; margin:0 auto; padding:16px; }
+  .progress { height:8px; background:#e5e1d8; border-radius:99px; overflow:hidden; margin:8px 0 4px; }
+  .progress > div { height:100%; background:var(--gold); width:0; transition:width .3s; }
+  .muted { color:var(--muted); font-size:.9rem; }
+  .card { background:var(--card); border-radius:14px; padding:16px; margin:12px 0; box-shadow:0 1px 3px #0001; }
+  .lesson-btn { display:flex; width:100%; text-align:left; justify-content:space-between; align-items:center; gap:12px; border:none; cursor:pointer; font:inherit; color:inherit; }
+  .lesson-btn .num { width:36px; height:36px; border-radius:50%; background:var(--navy); color:#fff; display:grid; place-items:center; flex:none; font-weight:700; }
+  .done .num { background:var(--ok); }
+  .badge { font-size:.75rem; background:#efe6cc; color:#6b4e00; border-radius:99px; padding:2px 8px; }
+  .ar { font-family:"Amiri", "Traditional Arabic", serif; direction:rtl; font-size:2.4rem; line-height:1.7; text-align:center; }
+  .ar.sm { font-size:1.8rem; }
+  .ph { text-align:center; font-weight:600; color:var(--navy); }
+  .fr { text-align:center; color:var(--muted); }
+  .row { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:12px; }
+  button.primary, button.ghost, button.choice { font:inherit; border-radius:10px; padding:10px 16px; cursor:pointer; }
+  button.primary { background:var(--navy); color:#fff; border:none; }
+  button.ghost { background:transparent; border:1px solid var(--navy); color:var(--navy); }
+  button.choice { background:#fff; border:1px solid #cfc7b5; color:var(--ink); width:100%; font-size:1.05rem; text-align:center; }
+  button.choice.ok { background:#dff3e6; border-color:var(--ok); }
+  button.choice.ko { background:#f8e1de; border-color:var(--ko); }
+  .steps { display:flex; gap:6px; justify-content:center; margin-bottom:8px; }
+  .steps span { font-size:.75rem; padding:3px 8px; border-radius:99px; background:#e5e1d8; color:var(--muted); }
+  .steps span.on { background:var(--navy); color:#fff; }
+  .hidden { display:none !important; }
+  .tip { background:#fbf6e6; border-left:4px solid var(--gold); padding:10px 12px; border-radius:8px; font-size:.95rem; }
+  .tip + .tip { margin-top:8px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  @media (min-width:480px) { .grid { grid-template-columns:1fr 1fr 1fr; } }
+  .word-tile { background:#fff; border-radius:12px; padding:10px 6px; text-align:center; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Parcours : apprendre l'arabe</h1>
+  <button id="btnAccueil" type="button">Accueil</button>
+</header>
+
+<main>
+  <!-- ACCUEIL -->
+  <section id="vAccueil">
+    <div class="card">
+      <div><strong id="stLeconsFaites">0</strong> leçon(s) sur <span id="stLeconsTotal"></span> terminées</div>
+      <div class="progress"><div id="barreLecons"></div></div>
+      <div class="muted" id="stMots"></div>
+    </div>
+
+    <div class="card" id="carteRevision">
+      <strong>Révision espacée</strong>
+      <p class="muted" id="txtRevision"></p>
+      <div class="row"><button class="primary" id="btnRevision" type="button">Réviser</button></div>
+    </div>
+
+    <h2 style="font-size:1.05rem;margin:18px 0 4px;">Les leçons</h2>
+    <p class="muted">Chaque leçon suit la même boucle : voir, lire à voix haute, écouter, quiz.</p>
+    <div id="listeLecons"></div>
+  </section>
+
+  <!-- LEÇON -->
+  <section id="vLecon" class="hidden">
+    <div class="card">
+      <div class="badge" id="lcBadge"></div>
+      <h2 id="lcTitre" style="margin:8px 0 2px;font-size:1.2rem;"></h2>
+      <div class="muted" id="lcObjectif"></div>
+    </div>
+    <div class="steps" id="lcEtapes">
+      <span data-s="voir">1 Voir</span><span data-s="lire">2 Lire</span><span data-s="ecouter">3 Écouter</span><span data-s="quiz">4 Quiz</span>
+    </div>
+    <div class="card" id="lcCorps"></div>
+    <div class="row"><button class="ghost" id="btnRetour" type="button">Retour aux leçons</button></div>
+  </section>
+
+  <!-- RÉVISION -->
+  <section id="vRevision" class="hidden">
+    <div class="card" id="rvCorps"></div>
+    <div class="row"><button class="ghost" id="btnRetour2" type="button">Retour</button></div>
+  </section>
+</main>
+
+<script>
+/* ==========================================================
+   Données : mots et phrases écrits pour cette application.
+   Vocalisation et traductions à relire par un arabophone.
+   ========================================================== */
+const LECONS = [
+  {
+    id: 'lettres-1', titre: 'Quatre lettres pour commencer', badge: 'Lecture', duree: '5 min',
+    objectif: 'Reconnaître ا، ب، ت، ن et leur son.',
+    mots: [
+      { ar: 'ا', ph: 'a / ā', fr: 'alif : lettre longue « a »' },
+      { ar: 'ب', ph: 'b', fr: 'ba : un point dessous' },
+      { ar: 'ت', ph: 't', fr: 'ta : deux points dessus' },
+      { ar: 'ن', ph: 'n', fr: 'nūn : un point dessus, en forme de bol' }
+    ],
+    tipsVoir: ['Lis l\u2019arabe de droite à gauche.', 'Les points (ب، ت، ن) changent le son, pas la forme de base.']
+  },
+  {
+    id: 'maison', titre: 'À la maison', badge: 'Vocabulaire', duree: '6 min',
+    objectif: 'Dire le nom de cinq objets de la maison.',
+    mots: [
+      { ar: 'بَيْت', ph: 'bayt', fr: 'maison' },
+      { ar: 'بَاب', ph: 'bāb', fr: 'porte' },
+      { ar: 'كِتَاب', ph: 'kitāb', fr: 'livre' },
+      { ar: 'قَلَم', ph: 'qalam', fr: 'stylo' },
+      { ar: 'مَدْرَسَة', ph: 'madrasa', fr: 'école' }
+    ],
+    tipsVoir: ['La voyelle longue « ā » s\u2019écrit avec alif : بَاب.', 'Le mot « maison » se prononce bayt : le ي marque le son « ay ».']
+  },
+  {
+    id: 'famille', titre: 'La famille', badge: 'Vocabulaire', duree: '6 min',
+    objectif: 'Nommer les membres de la famille proche.',
+    mots: [
+      { ar: 'أَب', ph: 'ab', fr: 'père' },
+      { ar: 'أُمّ', ph: 'umm', fr: 'mère' },
+      { ar: 'وَلَد', ph: 'walad', fr: 'garçon, enfant (masculin)' },
+      { ar: 'بِنْت', ph: 'bint', fr: 'fille' }
+    ],
+    tipsVoir: ['Le ّ (shadda) double la consonne : أُمّ se lit « umm ».', 'بِنْت et وَلَد : les deux finissent par un son court.']
+  },
+  {
+    id: 'nature', titre: 'Le ciel et la nature', badge: 'Vocabulaire', duree: '6 min',
+    objectif: 'Reconnaître l\u2019eau, le soleil, la lune et le ciel.',
+    mots: [
+      { ar: 'مَاء', ph: 'mā\u2019', fr: 'eau' },
+      { ar: 'شَمْس', ph: 'shams', fr: 'soleil' },
+      { ar: 'قَمَر', ph: 'qamar', fr: 'lune' },
+      { ar: 'سَمَاء', ph: 'samā\u2019', fr: 'ciel' }
+    ],
+    tipsVoir: ['Le ء (hamza) est un petit coup de glotte, comme dans « mā\u2019 ».', 'Le mot شَمْس commence par le son « ch ».']
+  },
+  {
+    id: 'salutations', titre: 'Se saluer', badge: 'Phrases', duree: '7 min',
+    objectif: 'Répondre à une salutation et dire comment on va.',
+    mots: [
+      { ar: 'السَّلَامُ عَلَيْكُمْ', ph: 'as-salāmu ʿalaykum', fr: 'Que la paix soit sur vous (bonjour)' },
+      { ar: 'وَعَلَيْكُمُ السَّلَامُ', ph: 'wa ʿalaykumu s-salām', fr: 'Et sur vous la paix (réponse)' },
+      { ar: 'أَنَا بِخَيْرٍ', ph: 'ana bi-khayr', fr: 'Je vais bien' },
+      { ar: 'شُكْرًا', ph: 'shukran', fr: 'merci' }
+    ],
+    tipsVoir: ['Une salutation se répond par une salutation.', 'Dans une phrase, on lit mot à mot puis on relie : « as-salāmu » d\u2019abord.']
+  }
+];
+
+/* ==========================================================
+   Progression et révision espacée (stockée dans le navigateur)
+   Boîtes de Leitner : revoir après 1, 3, 7, 14 jours.
+   ========================================================== */
+const CLE = 'parcours-arabe-v1';
+const INTERVALLES = [1, 3, 7, 14];
+const JOUR = 24 * 3600 * 1000;
+
+function charger() {
+  try { return JSON.parse(localStorage.getItem(CLE)) || { lecons: {}, mots: {} }; }
+  catch (e) { return { lecons: {}, mots: {} }; }
+}
+let etat = charger();
+function sauver() { localStorage.setItem(CLE, JSON.stringify(etat)); }
+
+function marquerLecon(id) { etat.lecons[id] = true; sauver(); }
+function cleMot(ar) { return ar; }
+
+// Ajoute un mot à la révision (boîte 0 = demain)
+function enregistrerMot(mot) {
+  const k = cleMot(mot.ar);
+  if (!etat.mots[k]) etat.mots[k] = { box: 0, due: Date.now() + JOUR, mot };
+  sauver();
+}
+// Réponse en révision : bonne = boîte suivante, mauvaise = retour à la boîte 0
+function noterMot(k, bonne) {
+  const m = etat.mots[k];
+  if (!m) return;
+  m.box = bonne ? Math.min(m.box + 1, INTERVALLES.length - 1) : 0;
+  m.due = Date.now() + INTERVALLES[m.box] * JOUR;
+  sauver();
+}
+function motsDus() {
+  const maintenant = Date.now();
+  return Object.keys(etat.mots).filter(k => etat.mots[k].due <= maintenant);
+}
+function totalMots() {
+  const set = new Set();
+  LECONS.forEach(l => l.mots.forEach(m => set.add(m.ar)));
+  return set.size;
+}
+
+/* ==========================================================
+   Voix : lecture à voix haute via le navigateur (si disponible)
+   ========================================================== */
+function lire(texte) {
+  if (!('speechSynthesis' in window)) return false;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(texte);
+  u.lang = 'ar-SA';
+  u.rate = 0.8;
+  speechSynthesis.speak(u);
+  return true;
+}
+
+/* ==========================================================
+   Affichage
+   ========================================================== */
+const $ = id => document.getElementById(id);
+function montrer(v) {
+  ['vAccueil', 'vLecon', 'vRevision'].forEach(x => $(x).classList.toggle('hidden', x !== v));
+  window.scrollTo(0, 0);
+}
+
+function rendreAccueil() {
+  montrer('vAccueil');
+  const faites = LECONS.filter(l => etat.lecons[l.id]).length;
+  $('stLeconsFaites').textContent = faites;
+  $('stLeconsTotal').textContent = LECONS.length;
+  $('barreLecons').style.width = (100 * faites / LECONS.length) + '%';
+  const apprises = Object.keys(etat.mots).length;
+  $('stMots').textContent = apprises + ' mot(s) entrés dans la révision sur ' + totalMots();
+
+  const dus = motsDus().length;
+  $('txtRevision').textContent = dus
+    ? dus + ' mot(s) à revoir aujourd\u2019hui.'
+    : 'Rien à revoir pour l\u2019instant. Les mots reviennent après 1, 3, 7 puis 14 jours.';
+  $('btnRevision').disabled = dus === 0;
+
+  const liste = $('listeLecons');
+  liste.innerHTML = '';
+  LECONS.forEach((l, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'card lesson-btn' + (etat.lecons[l.id] ? ' done' : '');
+    b.innerHTML = '<span class="num">' + (i + 1) + '</span>'
+      + '<span style="flex:1"><strong></strong><br><span class="muted"></span></span>'
+      + '<span class="badge"></span>';
+    b.querySelector('strong').textContent = l.titre;
+    b.querySelector('.muted').textContent = l.objectif + ' · ' + l.duree;
+    b.querySelector('.badge').textContent = etat.lecons[l.id] ? 'Fait' : l.badge;
+    b.addEventListener('click', () => ouvrirLecon(i));
+    liste.appendChild(b);
+  });
+}
+
+let leconCourante = null;
+let etape = 'voir';
+
+function ouvrirLecon(i) {
+  leconCourante = LECONS[i];
+  $('lcBadge').textContent = leconCourante.badge + ' · ' + leconCourante.duree;
+  $('lcTitre').textContent = leconCourante.titre;
+  $('lcObjectif').textContent = 'Objectif : ' + leconCourante.objectif;
+  montrer('vLecon');
+  allerEtape('voir');
+}
+
+function allerEtape(s) {
+  etape = s;
+  document.querySelectorAll('#lcEtapes span').forEach(sp => sp.classList.toggle('on', sp.dataset.s === s));
+  const c = $('lcCorps');
+  c.innerHTML = '';
+  if (s === 'voir') etapeVoir(c);
+  if (s === 'lire') etapeLire(c);
+  if (s === 'ecouter') etapeEcouter(c);
+  if (s === 'quiz') etapeQuiz(c);
+}
+
+function el(tag, cls, txt) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (txt !== undefined) e.textContent = txt;
+  return e;
+}
+function boutons(c, items) {
+  const r = el('div', 'row');
+  items.forEach(([label, cls, fn]) => {
+    const b = el('button', cls, label);
+    b.type = 'button';
+    b.addEventListener('click', fn);
+    r.appendChild(b);
+  });
+  c.appendChild(r);
+}
+function suivant(label, cible) { return [label, 'primary', () => allerEtape(cible)]; }
+
+// 1. VOIR : chaque mot avec sa traduction et un conseil
+function etapeVoir(c) {
+  c.appendChild(el('p', 'muted', 'Regarde chaque mot. Touche le bouton pour l\u2019entendre.'));
+  const g = el('div', 'grid');
+  leconCourante.mots.forEach(m => {
+    const t = el('div', 'word-tile');
+    t.appendChild(el('div', 'ar sm', m.ar));
+    t.appendChild(el('div', 'ph', m.ph));
+    t.appendChild(el('div', 'fr', m.fr));
+    const b = el('button', 'ghost', '▶ Écouter');
+    b.type = 'button';
+    b.style.marginTop = '6px';
+    b.addEventListener('click', () => {
+      if (!lire(m.ar)) b.textContent = 'Audio indisponible';
+    });
+    t.appendChild(b);
+    g.appendChild(t);
+  });
+  c.appendChild(g);
+  leconCourante.tipsVoir.forEach(t => c.appendChild(el('p', 'tip', t)));
+  boutons(c, [suivant('Lire à voix haute →', 'lire')]);
+}
+
+// 2. LIRE : l\u2019élève lit à voix haute, puis valide
+function etapeLire(c) {
+  c.appendChild(el('p', 'muted', 'Lis à voix haute, de droite à gauche, avant de vérifier.'));
+  let i = 0;
+  const zone = el('div');
+  c.appendChild(zone);
+  function montrerMot() {
+    zone.innerHTML = '';
+    const m = leconCourante.mots[i];
+    zone.appendChild(el('div', 'ar', m.ar));
+    zone.appendChild(el('div', 'ph', m.ph));
+    zone.appendChild(el('div', 'fr', m.fr));
+    boutons(zone, [
+      ['Vérifier', 'ghost', () => lire(m.ar)],
+      ['Je l\u2019ai lu', 'primary', () => {
+        i++;
+        if (i < leconCourante.mots.length) montrerMot();
+        else allerEtape('ecouter');
+      }]
+    ]);
+    zone.appendChild(el('p', 'muted', (i + 1) + ' / ' + leconCourante.mots.length));
+  }
+  montrerMot();
+}
+
+// 3. ÉCOUTER : dictée, on entend le mot et on choisit sa traduction
+function etapeEcouter(c) {
+  c.appendChild(el('p', 'muted', 'Écoute, puis choisis la bonne traduction.'));
+  const ordre = leconCourante.mots.slice().sort(() => Math.random() - 0.5);
+  let i = 0, score = 0;
+  const zone = el('div');
+  c.appendChild(zone);
+  function question() {
+    zone.innerHTML = '';
+    const m = ordre[i];
+    boutons(zone, [['▶ Réécouter', 'ghost', () => lire(m.ar)]]);
+    const choix = leconCourante.mots.slice().sort(() => Math.random() - 0.5).slice(0, 3);
+    if (!choix.includes(m)) choix[0] = m;
+    choix.sort(() => Math.random() - 0.5);
+    choix.forEach(o => {
+      const b = el('button', 'choice', o.fr);
+      b.type = 'button';
+      b.style.marginTop = '8px';
+      b.addEventListener('click', () => {
+        const bonne = o === m;
+        if (bonne) score++;
+        b.classList.add(bonne ? 'ok' : 'ko');
+        if (!bonne) zone.querySelectorAll('button.choice').forEach(x => { if (x.textContent === m.fr) x.classList.add('ok'); });
+        zone.querySelectorAll('button.choice').forEach(x => x.disabled = true);
+        setTimeout(() => {
+          i++;
+          if (i < ordre.length) question();
+          else { zone.innerHTML = ''; zone.appendChild(el('p', 'tip', 'Dictée : ' + score + ' / ' + ordre.length)); boutons(zone, [suivant('Quiz →', 'quiz')]); }
+        }, 900);
+      });
+      zone.appendChild(b);
+    });
+  }
+  question();
+}
+
+// 4. QUIZ : mot arabe, choisir la traduction. Les mots ratés entrent dans la révision.
+function etapeQuiz(c) {
+  c.appendChild(el('p', 'muted', 'Quiz final. Les mots ratés reviendront dans la révision espacée.'));
+  const ordre = leconCourante.mots.slice();
+  let i = 0, score = 0;
+  const zone = el('div');
+  c.appendChild(zone);
+  function question() {
+    zone.innerHTML = '';
+    const m = ordre[i];
+    zone.appendChild(el('div', 'ar', m.ar));
+    zone.appendChild(el('div', 'ph', m.ph));
+    const opts = leconCourante.mots.map(x => x.fr);
+    opts.sort(() => Math.random() - 0.5);
+    opts.forEach(txt => {
+      const b = el('button', 'choice', txt);
+      b.type = 'button';
+      b.style.marginTop = '8px';
+      b.addEventListener('click', () => {
+        const bonne = txt === m.fr;
+        if (bonne) score++;
+        else enregistrerMot(m);
+        if (bonne) enregistrerMot(m);
+        b.classList.add(bonne ? 'ok' : 'ko');
+        zone.querySelectorAll('button.choice').forEach(x => { x.disabled = true; if (x.textContent === m.fr) x.classList.add('ok'); });
+        setTimeout(() => {
+          i++;
+          if (i < ordre.length) question();
+          else fin();
+        }, 900);
+      });
+      zone.appendChild(b);
+    });
+  }
+  function fin() {
+    zone.innerHTML = '';
+    const reussi = score / ordre.length >= 0.75;
+    if (reussi) marquerLecon(leconCourante.id);
+    zone.appendChild(el('p', 'tip', 'Score : ' + score + ' / ' + ordre.length + (reussi ? ' · leçon validée' : ' · à 75 % pour valider')));
+    boutons(zone, [
+      ['Refaire le quiz', 'ghost', () => allerEtape('quiz')],
+      ['Accueil', 'primary', () => rendreAccueil()]
+    ]);
+  }
+  question();
+}
+
+// Révision : mots dus, réponse par saisie du sens
+function ouvrirRevision() {
+  montrer('vRevision');
+  const c = $('rvCorps');
+  c.innerHTML = '';
+  const dus = motsDus();
+  if (!dus.length) { c.appendChild(el('p', 'muted', 'Rien à revoir pour le moment.')); return; }
+  let i = 0, ok = 0;
+  const zone = el('div');
+  c.appendChild(zone);
+  function question() {
+    zone.innerHTML = '';
+    const k = dus[i];
+    const m = etat.mots[k].mot;
+    zone.appendChild(el('div', 'ar', m.ar));
+    zone.appendChild(el('div', 'ph', m.ph));
+    boutons(zone, [['▶ Écouter', 'ghost', () => lire(m.ar)], ['Afficher le sens', 'primary', () => {
+      zone.querySelector('.fr-rv')?.remove();
+      zone.insertBefore(el('div', 'fr fr-rv', m.fr), zone.children[2]);
+      boutons(zone, [['Je ne savais pas', 'ghost', () => suite(false)], ['Je savais', 'primary', () => suite(true)]]);
+    }]]);
+    zone.appendChild(el('p', 'muted', (i + 1) + ' / ' + dus.length));
+  }
+  function suite(bonne) {
+    if (bonne) ok++;
+    noterMot(dus[i], bonne);
+    i++;
+    if (i < dus.length) question();
+    else { zone.innerHTML = ''; zone.appendChild(el('p', 'tip', ok + ' / ' + dus.length + ' sus. Les autres reviendront bientôt.')); }
+  }
+  question();
+}
+
+$('btnAccueil').addEventListener('click', rendreAccueil);
+$('btnRetour').addEventListener('click', rendreAccueil);
+$('btnRetour2').addEventListener('click', rendreAccueil);
+$('btnRevision').addEventListener('click', ouvrirRevision);
+rendreAccueil();
+</script>
+</body>
+</html>
