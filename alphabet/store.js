@@ -66,12 +66,30 @@ const Store = {
       currentStep: Math.max(local.currentStep || 1, remote.currentStep || 1),
       tutoDone: !!(local.tutoDone || remote.tutoDone),
       unlockAll: !!(local.unlockAll || remote.unlockAll),
+      methode: this.mergeMethode(local.methode, remote.methode),
       profile: local.profile || remote.profile || null,
       lastPractice: [local.lastPractice, remote.lastPractice].filter(Boolean).sort().pop() || null,
       updatedAt: Date.now(),
     });
     this.adapter.save(this.state);
     this.listeners.forEach(fn => fn(this.state));
+  },
+
+  // La méthode : meilleures étoiles et meilleurs bilans, et pour chaque carte la révision la plus récente
+  mergeMethode(a, b) {
+    if (!a || !b) return a || b || undefined;
+    const union = (x = {}, y = {}, garde) => {
+      const out = Object.assign({}, x);
+      Object.keys(y).forEach(k => { out[k] = k in out ? garde(out[k], y[k]) : y[k]; });
+      return out;
+    };
+    return {
+      lecons: union(a.lecons, b.lecons, (x, y) => (y.e > x.e ? y : x)),
+      bilans: union(a.bilans, b.bilans, (x, y) => (y.score > x.score ? y : x)),
+      cartes: union(a.cartes, b.cartes, (x, y) => (y.vu > x.vu ? y : x)),
+      jours: union(a.jours, b.jours, Math.max),
+      comp: union(a.comp, b.comp, (x, y) => (y.n > x.n ? y : x)),
+    };
   },
 
   getStars(step, level) { return (this.state.stars[step] || {})[level] || 0; },

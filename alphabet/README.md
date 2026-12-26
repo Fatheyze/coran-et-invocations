@@ -22,6 +22,16 @@ App web (PWA) distincte de l'app Coran : alphabet, prononciation et lecture en 1
   (schéma SQL dans `supabase/schema.sql`), puis les deux valeurs dans `config.js`.
 - `sw.js` : cache hors ligne. Change `VERSION` à chaque mise à jour.
 
+## La méthode (`#/methode`)
+
+Le parcours guidé, de la première lettre à la compréhension de la Fâtiha : 6 niveaux, 38 leçons, un bilan par niveau (80 % pour valider, faisable d'emblée pour sauter un niveau).
+
+- `methode-data.js` : tout le contenu (leçons, phrases, dialogues, histoires, versets mot à mot). Contenu original.
+- `methode.js` : séances, révision espacée (1, 3, 7, 16, 35, 80, 180 jours), écriture au doigt, dictées, bilans.
+- `methode.css` : habillage, couleur du niveau dans `--c`.
+- Après toute modification du contenu : `node outils/verifier_methode.js` (chaque texte a son enregistrement, chaque mot à lire n'utilise que des lettres déjà apprises, les versets sont identiques à `coran/`).
+- La progression est dans `Store`, clé `methode`. Les sons écoutés restent disponibles hors ligne (cache `iqra-sons`).
+
 ## Le Coran mot à mot (`#/coran`)
 
 - `coran.js` : liste des sourates, lecture verset par verset, tuiles des mots, mots composés, audio.
