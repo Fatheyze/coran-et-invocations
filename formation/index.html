@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ma formation d'arabe</title>
+<meta name="theme-color" content="#0f1d3b">
+<style>
+  :root { --nuit:#0f1d3b; --nuit2:#16294f; --or:#d4af37; --blanc:#f5f1e6; --mute:#9fb0d0; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; background:var(--nuit); color:var(--blanc); }
+  header { padding:20px; border-bottom:1px solid #26407a; }
+  h1 { margin:0 0 6px; font-size:1.4rem; color:var(--or); }
+  h2 { font-size:1.1rem; color:var(--or); margin:24px 0 8px; }
+  main { max-width:820px; margin:0 auto; padding:16px 20px 60px; }
+  .bar { height:10px; background:#243a6b; border-radius:6px; overflow:hidden; margin:12px 0 4px; }
+  .bar > div { height:100%; background:var(--or); width:0; transition:width .3s; }
+  .muted { color:var(--mute); font-size:.9rem; }
+  .card { background:var(--nuit2); border:1px solid #26407a; border-radius:12px; padding:14px; margin:10px 0; }
+  .lecon { display:flex; gap:12px; align-items:flex-start; }
+  .lecon input[type=checkbox] { margin-top:4px; width:20px; height:20px; accent-color:var(--or); }
+  .lecon .titre { flex:1; }
+  .lecon a { color:var(--or); }
+  .fichiers { margin-top:8px; font-size:.9rem; }
+  .fichiers li { margin:4px 0; }
+  textarea { width:100%; min-height:70px; background:#0b1630; color:var(--blanc); border:1px solid #26407a; border-radius:8px; padding:8px; font:inherit; }
+  button, .btn { background:#243a6b; color:var(--blanc); border:1px solid #3a5a9a; border-radius:8px; padding:6px 10px; font:inherit; cursor:pointer; }
+  button:hover, .btn:hover { border-color:var(--or); }
+  .avertissement { font-size:.85rem; color:#e8c97a; border-left:3px solid var(--or); padding:6px 10px; background:#14264a; border-radius:6px; }
+  .vide { text-align:center; padding:30px 10px; color:var(--mute); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Ma formation d'arabe</h1>
+  <div class="muted">Suivi personnel : vos leçons, vos notes et vos fichiers restent sur cet appareil.</div>
+</header>
+<main>
+  <section>
+    <div id="progression" class="muted">Chargement…</div>
+    <div class="bar"><div id="barre"></div></div>
+    <div class="muted" id="reprise"></div>
+  </section>
+
+  <section>
+    <h2>Importer mes fichiers</h2>
+    <div class="card">
+      <div class="avertissement">Les fichiers ne sont enregistrés que dans le stockage de ce navigateur. Effacer les données du navigateur les supprime, et ils ne se synchronisent pas entre appareils.</div>
+      <p class="muted">Importez un dossier entier : chaque fichier est rangé selon son nom (par exemple « 01 - titre.pdf »).</p>
+      <input type="file" id="import" webkitdirectory directory multiple>
+      <div class="muted" id="importEtat"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Plan de la formation</h2>
+    <div id="plan"></div>
+  </section>
+</main>
+
+<script>
+/* ===== Plan : à compléter avec le sommaire (niveaux, numéros, intitulés courts, liens des pages). ===== */
+const PLAN = [
+  { id:'lire-ecrire', titre:'Apprendre à lire & écrire', niveaux:[
+    { id:'lire-ecrire-base', titre:'Programme', lecons:[
+      { id:'lire-ecrire-lire', numero:'', titre:'Apprendre à lire l’arabe (29 cours vidéo, titres à relever)', lien:'https://etudiant.apprendre-larabe-facilement.com/programme/apprendre-a-lire-ecrire/' },
+      { id:'lire-ecrire-reviser', numero:'', titre:'Réviser les acquis', lien:'https://etudiant.apprendre-larabe-facilement.com/programme/apprendre-a-lire-ecrire/' },
+      { id:'lire-ecrire-ecrire', numero:'', titre:'Apprendre à écrire (supports PDF, niveaux 1 à 4)', lien:'https://etudiant.apprendre-larabe-facilement.com/programme/apprendre-a-lire-ecrire/parties/supports-pdf/' },
+      { id:'lire-ecrire-bonus', numero:'', titre:'Bonus', lien:'https://etudiant.apprendre-larabe-facilement.com/programme/apprendre-a-lire-ecrire/' }
+    ]}
+  ]},
+  { id:'arabophone', titre:'Devenir arabophone', niveaux:[
+    { id:'arabophone-n1', titre:'Niveau 1', lecons:[
+      { id:'arabophone-n1-t1', numero:'1', titre:'Les Salutations', lien:'https://etudiant.apprendre-larabe-facilement.com/programme/devenir-arabophone/parties/thematique-1-les-salutations/lecons/letude-de-texte-larrivee-danas-en-egypte/' },
+      { id:'arabophone-n1-t2', numero:'2', titre:'Les Présentations', lien:'https://etudiant.apprendre-larabe-facilement.com/programme/devenir-arabophone/' },
+      { id:'arabophone-n1-t3', numero:'3', titre:'Les Questions', lien:'https://etudiant.apprendre-larabe-facilement.com/programme/devenir-arabophone/' },
+      { id:'arabophone-n1-t4', numero:'4', titre:'Le Comportement', lien:'https://etudiant.apprendre-larabe-facilement.com/programme/devenir-arabophone/' },
+      { id:'arabophone-n1-t5', numero:'5', titre:'Les Jours', lien:'https://etudiant.apprendre-larabe-facilement.com/programme/devenir-arabophone/' }
+    ]},
+    { id:'arabophone-n2', titre:'Niveaux 2 à 9 (titres à relever)', lecons:[] }
+  ]}
+];
+/* Exemple de forme attendue :
+{ id:'lire-ecrire', titre:'Apprendre à lire & écrire', niveaux:[
+   { id:'l1', titre:'Niveau 1', lecons:[ { id:'l1-01', numero:'1', titre:'Intitulé court', lien:'https://…' } ] }
+]} */
+
+/* ===== Stockage ===== */
+const CLE_ETAT = 'formation.etat.v1';
+let etat = JSON.parse(localStorage.getItem(CLE_ETAT) || '{"fait":{},"notes":{},"derniere":null}');
+const sauver = () => localStorage.setItem(CLE_ETAT, JSON.stringify(etat));
+
+const DB = new Promise((ok, ko) => {
+  const r = indexedDB.open('formation-fichiers', 1);
+  r.onupgradeneeded = () => r.result.createObjectStore('fichiers');
+  r.onsuccess = () => ok(r.result);
+  r.onerror = () => ko(r.error);
+});
+async function ajouterFichier(cle, fichier) {
+  const db = await DB;
+  return new Promise((ok, ko) => {
+    const tx = db.transaction('fichiers', 'readwrite');
+    tx.objectStore('fichiers').put(fichier, cle);
+    tx.oncomplete = ok; tx.onerror = () => ko(tx.error);
+  });
+}
+async function lireFichiers() {
+  const db = await DB;
+  return new Promise((ok, ko) => {
+    const tx = db.transaction('fichiers', 'readonly');
+    const req = tx.objectStore('fichiers').getAllKeys();
+    const val = tx.objectStore('fichiers').getAll();
+    tx.oncomplete = () => ok({ cles: req.result, valeurs: val.result });
+    tx.onerror = () => ko(tx.error);
+  });
+}
+
+/* ===== Rendu ===== */
+const toutes = () => PLAN.flatMap(c => c.niveaux.flatMap(n => n.lecons.map(l => ({ ...l, niveau: n.titre, cours: c.titre }))));
+const echap = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+
+function rendre(fichiers) {
+  const lecons = toutes();
+  const faites = lecons.filter(l => etat.fait[l.id]).length;
+  const pct = lecons.length ? Math.round(100 * faites / lecons.length) : 0;
+  document.getElementById('progression').textContent = lecons.length
+    ? `${faites} leçon(s) faite(s) sur ${lecons.length} (${pct} %)`
+    : 'Le plan n’est pas encore rempli.';
+  document.getElementById('barre').style.width = pct + '%';
+  const suivante = lecons.find(l => !etat.fait[l.id]);
+  document.getElementById('reprise').textContent = suivante
+    ? `Reprendre : ${suivante.numero ? suivante.numero + '. ' : ''}${suivante.titre}`
+    : (lecons.length ? 'Toutes les leçons sont faites.' : '');
+
+  const plan = document.getElementById('plan');
+  if (!lecons.length) { plan.innerHTML = '<div class="vide card">Aucune leçon pour l’instant.</div>'; return; }
+  plan.innerHTML = PLAN.map(c => `
+    <div class="card"><strong>${echap(c.titre)}</strong>
+    ${c.niveaux.map(n => `
+      <h2>${echap(n.titre)}</h2>
+      ${n.lecons.map(l => {
+        const mes = (fichiers.cles || []).map((k, i) => [k, fichiers.valeurs[i]]).filter(([k]) => String(k).startsWith(l.id + '/'));
+        return `
+        <div class="card lecon">
+          <input type="checkbox" data-fait="${echap(l.id)}" ${etat.fait[l.id] ? 'checked' : ''} aria-label="Fait">
+          <div class="titre">
+            <div>${echap(l.numero ? l.numero + '. ' : '')}${echap(l.titre)}
+              ${l.lien ? `— <a href="${echap(l.lien)}" target="_blank" rel="noopener" data-suivi="${echap(l.id)}">ouvrir la leçon</a>` : ''}</div>
+            <textarea data-note="${echap(l.id)}" placeholder="Mes notes">${echap(etat.notes[l.id] || '')}</textarea>
+            <ul class="fichiers">${mes.map(([k, f]) => `<li>${echap(f.name)} ${f.blob ? `<button data-ouvrir="${echap(k)}">ouvrir</button>` : ''}</li>`).join('')}</ul>
+          </div>
+        </div>`;
+      }).join('')}`).join('')}
+    </div>`).join('');
+}
+
+/* ===== Événements ===== */
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.fait) { etat.fait[t.dataset.fait] = t.checked; sauver(); rafraichir(); }
+});
+document.addEventListener('input', e => {
+  if (e.target.dataset.note) { etat.notes[e.target.dataset.note] = e.target.value; sauver(); }
+});
+document.addEventListener('click', async e => {
+  const a = e.target.closest('[data-suivi]');
+  if (a) { etat.derniere = a.dataset.suivi; sauver(); }
+  const b = e.target.closest('[data-ouvrir]');
+  if (b) {
+    const db = await DB;
+    const tx = db.transaction('fichiers', 'readonly');
+    const req = tx.objectStore('fichiers').get(b.dataset.ouvrir);
+    req.onsuccess = () => { const f = req.result; if (f && f.blob) window.open(URL.createObjectURL(f.blob), '_blank'); };
+  }
+});
+
+/* Import d'un dossier : « leconId/nom » ; l'identifiant de leçon est déduit du numéro en préfixe du nom. */
+document.getElementById('import').addEventListener('change', async e => {
+  const files = [...e.target.files];
+  const lecons = toutes();
+  let ok = 0, sans = 0;
+  for (const f of files) {
+    const m = f.name.match(/^(\d+)/);
+    const num = m ? String(parseInt(m[1], 10)) : null;
+    const l = lecons.find(x => String(x.numero) === num);
+    if (!l) { sans++; continue; }
+    await ajouterFichier(l.id + '/' + f.name, { name: f.name, blob: f });
+    ok++;
+  }
+  document.getElementById('importEtat').textContent = `${ok} fichier(s) rangé(s). ${sans} sans leçon correspondante, à ranger à la main plus tard.`;
+  rafraichir();
+});
+
+async function rafraichir() { rendre(await lireFichiers().catch(() => ({ cles: [], valeurs: [] }))); }
+rafraichir();
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
