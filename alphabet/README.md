@@ -32,6 +32,10 @@ Le parcours guidé, de la première lettre à la compréhension de la Fâtiha : 
 - Après toute modification du contenu : `node outils/verifier_methode.js` (chaque texte a son enregistrement, chaque mot à lire n'utilise que des lettres déjà apprises, les versets sont identiques à `coran/`).
 - La progression est dans `Store`, clé `methode`. Les sons écoutés restent disponibles hors ligne (cache `iqra-sons`).
 
+## Mes cours (`#/cours`)
+
+Le suivi de la formation en ligne : prochain cours, cases faites, notes et fichiers, avec des ponts vers la méthode. Aucun contenu des cours dans le dépôt, seulement les titres et les liens (`cours-data.js`). Le suivi reste sur l'appareil.
+
 ## Le Coran mot à mot (`#/coran`)
 
 - `coran.js` : liste des sourates, lecture verset par verset, tuiles des mots, mots composés, audio.

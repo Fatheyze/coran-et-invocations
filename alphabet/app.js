@@ -141,6 +141,7 @@ window.addEventListener('hashchange', render);
 function render() {
   document.body.classList.remove('g-mode');
   if (typeof Methode !== 'undefined' && Methode.route()) return; // La méthode, parcours guidé (methode.js)
+  if (typeof Cours !== 'undefined' && Cours.route()) return; // Mes cours en ligne (cours.js)
   if (typeof Trad !== 'undefined' && Trad.route()) return; // Fiches de traduction (traduction.js)
   if (typeof Phrases !== 'undefined' && Phrases.route()) return; // Une phrase en arabe (phrases.js)
   if (typeof Vocab !== 'undefined' && Vocab.route()) return; // partie Vocabulaire (vocab.js)
