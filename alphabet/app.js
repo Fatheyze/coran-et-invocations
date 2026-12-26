@@ -140,6 +140,7 @@ window.addEventListener('hashchange', render);
 
 function render() {
   document.body.classList.remove('g-mode');
+  if (typeof Methode !== 'undefined' && Methode.route()) return; // La méthode, parcours guidé (methode.js)
   if (typeof Trad !== 'undefined' && Trad.route()) return; // Fiches de traduction (traduction.js)
   if (typeof Phrases !== 'undefined' && Phrases.route()) return; // Une phrase en arabe (phrases.js)
   if (typeof Vocab !== 'undefined' && Vocab.route()) return; // partie Vocabulaire (vocab.js)
@@ -211,12 +212,13 @@ function renderHome() {
       h('button', { class: 'icon-btn', 'aria-label': 'Tester le son', onclick: soundHelp, html: ICON.sound })),
 
     typeof Onboarding !== 'undefined' ? Onboarding.homeBanner() : null,
+    Methode.homeCard(),
     h('section', { class: 'hero card' },
       h('div', { class: 'hero-ring', style: { '--p': (done / 16) } }, h('b', null, done), h('small', null, '/16')),
       h('div', { class: 'hero-txt' },
-        h('h2', null, done === 0 ? (Store.state.profile && Store.state.profile.name ? 'Bienvenue, ' + Store.state.profile.name + ' ! On commence ?' : 'Bienvenue ! On commence ?') : done === 16 ? 'Tu sais lire, bravo ! 🎉' : 'Continue, tu avances bien !'),
-        h('p', null, h('span', { class: 'star-pill', html: ICON.star + ' ' + total }), ' étoiles gagnées · étape ', h('b', null, cur), ' en cours'),
-        h('button', { class: 'btn btn-primary', onclick: () => go('#/step/' + cur) }, cur === 1 && total === 0 ? 'Commencer' : 'Continuer', h('span', { class: 'ic', html: ICON.arrowR })))),
+        h('h2', null, done === 16 ? 'Tes 16 étapes sont finies 🎉' : 'Lettre par lettre, en 16 étapes'),
+        h('p', null, h('span', { class: 'star-pill', html: ICON.star + ' ' + total }), (total > 1 ? ' étoiles gagnées' : ' étoile gagnée') + ' · étape ', h('b', null, cur), ' en cours'),
+        h('button', { class: 'btn btn-light', onclick: () => go('#/step/' + cur) }, done === 16 ? 'Revoir' : cur === 1 && total === 0 ? 'Étape 1' : 'Étape ' + cur, h('span', { class: 'ic', html: ICON.arrowR })))),
 
     h('h2', { class: 'section-title' }, 'Apprendre'),
     h('nav', { class: 'ac-grid', 'aria-label': 'Apprendre' },
