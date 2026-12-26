@@ -722,7 +722,7 @@ const Methode = (() => {
       const n = suite();
       ecranFin({ emoji: '⭐'.repeat(etoiles), titre: score >= 0.7 ? 'Leçon réussie' : 'Leçon terminée', sous: run.bon + ' bonnes réponses du premier coup sur ' + run.tot, color: L.niv.color,
         blocs: [h('section', { class: 'mt-ess' }, h('h2', null, 'L\'essentiel'), h('ul', null, L.ess.map(x => h('li', null, x)))),
-          !avant && neuves ? h('p', { class: 'mt-rappel' }, '🔁 ' + neuves + ' cartes ajoutées à ta révision. Premier rappel demain.') : null],
+          !avant && neuves ? h('p', { class: 'mt-rappel' }, '🔁 ' + neuves + ' cartes ajoutées à ta révision. Premier rappel demain.') : null, Cours.pourLecon(L.id)],
         boutons: [n ? lien(n.href, n.L ? 'Leçon suivante' : 'Passer le bilan') : null, lien('#/methode', 'Mon parcours', 'btn-light')] });
     } });
   }
@@ -783,7 +783,7 @@ const Methode = (() => {
       h('div', { class: 'mt-act' },
         d ? h('a', { class: 'btn mt-blanc', href: '#/methode/revision' }, '🔁 Réviser ' + Math.min(d, PAR_SEANCE) + (d > 1 ? ' cartes' : ' carte')) : null,
         n ? h('a', { class: 'btn ' + (d ? 'mt-vide' : 'mt-blanc'), href: n.href }, debut ? 'Commencer' : n.L ? 'Leçon ' + n.L.id.replace('-', '.') : 'Passer le bilan', icon('arrowR')) : null),
-      accueil ? h('a', { class: 'mt-tout', href: '#/methode' }, 'Voir tout le parcours') : semaine());
+      accueil ? h('div', { class: 'mt-liens' }, h('a', { class: 'mt-tout', href: '#/methode' }, 'Tout le parcours'), h('a', { class: 'mt-tout', href: '#/cours' }, 'Mes cours en ligne')) : semaine());
   }
   // L'alphabet en petits groupes : chaque groupe est une leçon, ses lettres se colorent une fois apprises
   function alphabet(cur) {
@@ -817,6 +817,7 @@ const Methode = (() => {
       h('a', { class: 'retour-site', href: '#/' }, h('span', { 'aria-hidden': 'true' }, '‹'), 'Accueil'),
       aujourdhui(false),
       alphabet(cur),
+      Cours.carte(),
       Object.keys(st.cartes).length ? h('div', { class: 'mt-stats' }, stat(nbConnus('m'), 'mots'), stat(nbConnus('p'), 'phrases'), stat(nbConnus('c'), 'mots du Coran')) : null,
       Object.values(st.comp).some(c => c.n >= 5) ? h('section', { class: 'mt-forces' }, h('h2', null, 'Tes forces'), barres(Object.fromEntries(Object.entries(st.comp).map(([k, c]) => [k, [c.v, c.n ? 1 : 0]]))), fb.length >= 3 ? h('a', { class: 'btn btn-light small', href: '#/methode/faibles' }, '🎯 Travailler mes ' + Math.min(fb.length, 15) + ' points faibles') : null) : null,
       MET_NIVEAUX.map(N => {
@@ -865,5 +866,7 @@ const Methode = (() => {
   });
 
   const homeCard = () => { const c = aujourdhui(true); typo(c); return c; };
-  return { route, homeCard };
+  // Pour les cours en ligne : la leçon de la méthode qui correspond
+  const info = id => { const L = lecon(id); return L ? { id, titre: L.titre, ouverte: ouverte(L) } : null; };
+  return { route, homeCard, info };
 })();

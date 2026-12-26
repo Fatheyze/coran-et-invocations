@@ -1,0 +1,48 @@
+/* Mes cours (#/cours). S'appuie sur methode.css. */
+.co-page { padding-bottom: 32px; }
+.co-page .mt-auj p { font-size: 15px; }
+.co-avance { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
+.co-avance .mt-barre { background: rgba(0, 0, 0, .22); }
+.co-avance .mt-barre i { background: #fff; }
+.co-carte { display: flex; align-items: center; gap: 14px; margin-top: 16px; padding: 14px 16px; border-radius: 22px; background: #fff; border: 2px solid var(--line-2); text-decoration: none; }
+.co-carte > span:nth-child(2) { flex: 1; }
+.co-carte b { display: block; font: 600 18px/1.2 var(--title); }
+.co-carte small { color: var(--ink-2); font-size: 14px; }
+.co-emo { font-size: 28px; }
+.co-page .mt-nt .mt-barre { height: 8px; margin-top: 8px; }
+.co-l { position: relative; }
+.co-tete { display: flex; align-items: center; gap: 14px; }
+.co-tete .mt-point { font: 600 18px/1 var(--title); }
+.co-l.faite .mt-point { background: var(--c); color: #fff; }
+.co-l.ici .mt-point { box-shadow: 0 0 0 5px color-mix(in srgb, var(--c) 26%, transparent); }
+.co-titre { flex: 1; min-width: 0; min-height: 60px; display: flex; align-items: center; gap: 10px; text-align: left; }
+.co-titre b { flex: 1; font-weight: 900; line-height: 1.25; }
+.co-l.ici .co-titre b { color: var(--c); }
+.co-marques { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 14px; }
+.co-fleche { font: 600 26px/1 var(--title); color: var(--ink-2); padding: 0 4px; transition: transform .15s; }
+.co-l.ouverte .co-fleche { transform: rotate(90deg); }
+.co-panneau { position: relative; display: grid; gap: 10px; justify-items: start; margin: 2px 0 14px; padding: 14px; border-radius: 18px; background: var(--bg); border: 2px solid var(--c); }
+.co-detail { margin: 0; font-size: 15px; line-height: 1.45; }
+.co-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.co-page .btn { text-decoration: none; }
+.co-actions .btn { padding: 8px 16px; line-height: 1.25; }
+.co-label { font-weight: 900; margin-top: 4px; }
+.co-note { width: 100%; padding: 12px; border-radius: 14px; border: 2px solid var(--line-2); background: #fff; color: var(--ink); font: 600 16px/1.45 'Nunito', system-ui, sans-serif; resize: vertical; }
+.co-note:focus { outline: 3px solid color-mix(in srgb, var(--c) 35%, transparent); border-color: var(--c); }
+.co-champ { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.co-page label.btn { position: relative; cursor: pointer; }
+.co-page label.btn:focus-within { outline: 3px solid var(--c); outline-offset: 2px; }
+.co-fichiers { width: 100%; margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.co-fichiers:empty { display: none; }
+.co-fichiers li { display: flex; align-items: center; gap: 8px; padding: 0 6px 0 12px; border-radius: 12px; background: #fff; }
+.co-fichier { flex: 1; min-width: 0; min-height: 46px; text-align: left; font-weight: 800; overflow-wrap: anywhere; }
+.co-retirer { min-width: 40px; min-height: 40px; font-weight: 900; color: var(--ink-2); }
+.co-retirer.sur { color: #A3142A; }
+.co-import { margin-top: 24px; padding: 4px 16px; border-radius: 18px; border: 2px dashed var(--line-2); }
+.co-import[open] { padding-bottom: 16px; }
+.co-import summary { min-height: 48px; display: flex; align-items: center; font-weight: 800; cursor: pointer; }
+.co-import p { margin: 0 0 12px; font-size: 15px; }
+.co-choix { display: grid; gap: 6px; margin-top: 14px; font-weight: 800; overflow-wrap: anywhere; }
+.co-choix select { width: 100%; min-height: 48px; padding: 0 12px; border-radius: 14px; border: 2px solid var(--line-2); background: #fff; color: var(--ink); font: 700 16px/1.2 'Nunito', system-ui, sans-serif; }
+.mt-liens { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; margin-top: 14px; }
+.mt-liens .mt-tout { margin: 0; }
