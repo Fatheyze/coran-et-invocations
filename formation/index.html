@@ -46,9 +46,10 @@
     <h2>Importer mes fichiers</h2>
     <div class="card">
       <div class="avertissement">Les fichiers ne sont enregistrés que dans le stockage de ce navigateur. Effacer les données du navigateur les supprime, et ils ne se synchronisent pas entre appareils.</div>
-      <p class="muted">Importez un dossier entier : chaque fichier est rangé selon son nom (par exemple « 01 - titre.pdf »).</p>
+      <p class="muted">Importez un dossier entier. Un fichier nommé avec l'identifiant de sa leçon (par exemple « arabophone-n1-t1_lecon.pdf ») est rangé tout seul ; les autres vous sont proposés pour un choix manuel.</p>
       <input type="file" id="import" webkitdirectory directory multiple>
       <div class="muted" id="importEtat"></div>
+      <div id="nonRange"></div>
     </div>
   </section>
 
@@ -59,31 +60,27 @@
 </main>
 
 <script>
-/* ===== Plan : à compléter avec le sommaire (niveaux, numéros, intitulés courts, liens des pages). ===== */
+/* ===== Plan ===== */
 const PLAN = [
   { id:'lire-ecrire', titre:'Apprendre à lire & écrire', niveaux:[
     { id:'lire-ecrire-base', titre:'Programme', lecons:[
-      { id:'lire-ecrire-lire', numero:'', titre:'Apprendre à lire l’arabe (29 cours vidéo, titres à relever)', lien:'https://etudiant.apprendre-larabe-facilement.com/programme/apprendre-a-lire-ecrire/' },
-      { id:'lire-ecrire-reviser', numero:'', titre:'Réviser les acquis', lien:'https://etudiant.apprendre-larabe-facilement.com/programme/apprendre-a-lire-ecrire/' },
-      { id:'lire-ecrire-ecrire', numero:'', titre:'Apprendre à écrire (supports PDF, niveaux 1 à 4)', lien:'https://etudiant.apprendre-larabe-facilement.com/programme/apprendre-a-lire-ecrire/parties/supports-pdf/' },
-      { id:'lire-ecrire-bonus', numero:'', titre:'Bonus', lien:'https://etudiant.apprendre-larabe-facilement.com/programme/apprendre-a-lire-ecrire/' }
+      { id:'lire-ecrire-lire', titre:'Apprendre à lire l’arabe (29 cours vidéo, titres à relever)', lien:'https://etudiant.apprendre-larabe-facilement.com/programme/apprendre-a-lire-ecrire/' },
+      { id:'lire-ecrire-reviser', titre:'Réviser les acquis', lien:'https://etudiant.apprendre-larabe-facilement.com/programme/apprendre-a-lire-ecrire/' },
+      { id:'lire-ecrire-ecrire', titre:'Apprendre à écrire (supports PDF, niveaux 1 à 4)', lien:'https://etudiant.apprendre-larabe-facilement.com/programme/apprendre-a-lire-ecrire/parties/supports-pdf/' },
+      { id:'lire-ecrire-bonus', titre:'Bonus', lien:'https://etudiant.apprendre-larabe-facilement.com/programme/apprendre-a-lire-ecrire/' }
     ]}
   ]},
   { id:'arabophone', titre:'Devenir arabophone', niveaux:[
     { id:'arabophone-n1', titre:'Niveau 1', lecons:[
-      { id:'arabophone-n1-t1', numero:'1', titre:'Les Salutations', lien:'https://etudiant.apprendre-larabe-facilement.com/programme/devenir-arabophone/parties/thematique-1-les-salutations/lecons/letude-de-texte-larrivee-danas-en-egypte/' },
-      { id:'arabophone-n1-t2', numero:'2', titre:'Les Présentations', lien:'https://etudiant.apprendre-larabe-facilement.com/programme/devenir-arabophone/' },
-      { id:'arabophone-n1-t3', numero:'3', titre:'Les Questions', lien:'https://etudiant.apprendre-larabe-facilement.com/programme/devenir-arabophone/' },
-      { id:'arabophone-n1-t4', numero:'4', titre:'Le Comportement', lien:'https://etudiant.apprendre-larabe-facilement.com/programme/devenir-arabophone/' },
-      { id:'arabophone-n1-t5', numero:'5', titre:'Les Jours', lien:'https://etudiant.apprendre-larabe-facilement.com/programme/devenir-arabophone/' }
+      { id:'arabophone-n1-t1', titre:'1. Les Salutations', lien:'https://etudiant.apprendre-larabe-facilement.com/programme/devenir-arabophone/parties/thematique-1-les-salutations/lecons/letude-de-texte-larrivee-danas-en-egypte/' },
+      { id:'arabophone-n1-t2', titre:'2. Les Présentations', lien:'https://etudiant.apprendre-larabe-facilement.com/programme/devenir-arabophone/' },
+      { id:'arabophone-n1-t3', titre:'3. Les Questions', lien:'https://etudiant.apprendre-larabe-facilement.com/programme/devenir-arabophone/' },
+      { id:'arabophone-n1-t4', titre:'4. Le Comportement', lien:'https://etudiant.apprendre-larabe-facilement.com/programme/devenir-arabophone/' },
+      { id:'arabophone-n1-t5', titre:'5. Les Jours', lien:'https://etudiant.apprendre-larabe-facilement.com/programme/devenir-arabophone/' }
     ]},
     { id:'arabophone-n2', titre:'Niveaux 2 à 9 (titres à relever)', lecons:[] }
   ]}
 ];
-/* Exemple de forme attendue :
-{ id:'lire-ecrire', titre:'Apprendre à lire & écrire', niveaux:[
-   { id:'l1', titre:'Niveau 1', lecons:[ { id:'l1-01', numero:'1', titre:'Intitulé court', lien:'https://…' } ] }
-]} */
 
 /* ===== Stockage ===== */
 const CLE_ETAT = 'formation.etat.v1';
@@ -104,22 +101,38 @@ async function ajouterFichier(cle, fichier) {
     tx.oncomplete = ok; tx.onerror = () => ko(tx.error);
   });
 }
+async function supprimerFichier(cle) {
+  const db = await DB;
+  return new Promise((ok, ko) => {
+    const tx = db.transaction('fichiers', 'readwrite');
+    tx.objectStore('fichiers').delete(cle);
+    tx.oncomplete = ok; tx.onerror = () => ko(tx.error);
+  });
+}
 async function lireFichiers() {
   const db = await DB;
   return new Promise((ok, ko) => {
     const tx = db.transaction('fichiers', 'readonly');
-    const req = tx.objectStore('fichiers').getAllKeys();
-    const val = tx.objectStore('fichiers').getAll();
-    tx.oncomplete = () => ok({ cles: req.result, valeurs: val.result });
+    const cles = tx.objectStore('fichiers').getAllKeys();
+    const vals = tx.objectStore('fichiers').getAll();
+    tx.oncomplete = () => ok({ cles: cles.result, valeurs: vals.result });
     tx.onerror = () => ko(tx.error);
   });
 }
 
-/* ===== Rendu ===== */
+/* ===== Outils ===== */
 const toutes = () => PLAN.flatMap(c => c.niveaux.flatMap(n => n.lecons.map(l => ({ ...l, niveau: n.titre, cours: c.titre }))));
 const echap = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const nomSur = n => n.replace(/[\/]/g, '_');
 
-function rendre(fichiers) {
+/* ===== Rendu ===== */
+let fichiersCache = { cles: [], valeurs: [] };
+function fichiersDe(id) {
+  return fichiersCache.cles
+    .map((k, i) => [k, fichiersCache.valeurs[i]])
+    .filter(([k]) => String(k).startsWith(id + '/'));
+}
+function rendre() {
   const lecons = toutes();
   const faites = lecons.filter(l => etat.fait[l.id]).length;
   const pct = lecons.length ? Math.round(100 * faites / lecons.length) : 0;
@@ -128,8 +141,9 @@ function rendre(fichiers) {
     : 'Le plan n’est pas encore rempli.';
   document.getElementById('barre').style.width = pct + '%';
   const suivante = lecons.find(l => !etat.fait[l.id]);
+  const dern = lecons.find(l => l.id === etat.derniere);
   document.getElementById('reprise').textContent = suivante
-    ? `Reprendre : ${suivante.numero ? suivante.numero + '. ' : ''}${suivante.titre}`
+    ? `Reprendre : ${suivante.titre}` + (dern ? ` (dernière ouverte : ${dern.titre})` : '')
     : (lecons.length ? 'Toutes les leçons sont faites.' : '');
 
   const plan = document.getElementById('plan');
@@ -138,26 +152,40 @@ function rendre(fichiers) {
     <div class="card"><strong>${echap(c.titre)}</strong>
     ${c.niveaux.map(n => `
       <h2>${echap(n.titre)}</h2>
-      ${n.lecons.map(l => {
-        const mes = (fichiers.cles || []).map((k, i) => [k, fichiers.valeurs[i]]).filter(([k]) => String(k).startsWith(l.id + '/'));
-        return `
-        <div class="card lecon">
+      ${n.lecons.map(l => `
+        <div class="card lecon" id="l-${echap(l.id)}">
           <input type="checkbox" data-fait="${echap(l.id)}" ${etat.fait[l.id] ? 'checked' : ''} aria-label="Fait">
           <div class="titre">
-            <div>${echap(l.numero ? l.numero + '. ' : '')}${echap(l.titre)}
+            <div>${echap(l.titre)}
               ${l.lien ? `— <a href="${echap(l.lien)}" target="_blank" rel="noopener" data-suivi="${echap(l.id)}">ouvrir la leçon</a>` : ''}</div>
             <textarea data-note="${echap(l.id)}" placeholder="Mes notes">${echap(etat.notes[l.id] || '')}</textarea>
-            <ul class="fichiers">${mes.map(([k, f]) => `<li>${echap(f.name)} ${f.blob ? `<button data-ouvrir="${echap(k)}">ouvrir</button>` : ''}</li>`).join('')}</ul>
+            <ul class="fichiers">${fichiersDe(l.id).map(([k, f]) => `<li>${echap(f.name)}
+              <button data-ouvrir="${echap(k)}">ouvrir</button> <button data-suppr="${echap(k)}">retirer</button></li>`).join('')}</ul>
+            <label class="btn">Ajouter des fichiers
+              <input type="file" multiple data-ajout="${echap(l.id)}" hidden></label>
           </div>
-        </div>`;
-      }).join('')}`).join('')}
+        </div>`).join('')}`).join('')}
     </div>`).join('');
 }
 
+async function rafraichir() {
+  fichiersCache = await lireFichiers().catch(() => ({ cles: [], valeurs: [] }));
+  rendre();
+}
+
 /* ===== Événements ===== */
-document.addEventListener('change', e => {
+document.addEventListener('change', async e => {
   const t = e.target;
-  if (t.dataset.fait) { etat.fait[t.dataset.fait] = t.checked; sauver(); rafraichir(); }
+  if (t.dataset.fait) { etat.fait[t.dataset.fait] = t.checked; sauver(); rendre(); }
+  if (t.dataset.ajout) {
+    for (const f of t.files) await ajouterFichier(t.dataset.ajout + '/' + nomSur(f.name), { name: f.name, blob: f });
+    t.value = ''; await rafraichir();
+  }
+  if (t.dataset.choix) {
+    const f = t.__fichier;
+    if (t.value) { await ajouterFichier(t.value + '/' + nomSur(f.name), { name: f.name, blob: f }); await rafraichir(); }
+    t.closest('.card').remove();
+  }
 });
 document.addEventListener('input', e => {
   if (e.target.dataset.note) { etat.notes[e.target.dataset.note] = e.target.value; sauver(); }
@@ -165,35 +193,43 @@ document.addEventListener('input', e => {
 document.addEventListener('click', async e => {
   const a = e.target.closest('[data-suivi]');
   if (a) { etat.derniere = a.dataset.suivi; sauver(); }
-  const b = e.target.closest('[data-ouvrir]');
-  if (b) {
+  const o = e.target.closest('[data-ouvrir]');
+  if (o) {
     const db = await DB;
-    const tx = db.transaction('fichiers', 'readonly');
-    const req = tx.objectStore('fichiers').get(b.dataset.ouvrir);
+    const req = db.transaction('fichiers', 'readonly').objectStore('fichiers').get(o.dataset.ouvrir);
     req.onsuccess = () => { const f = req.result; if (f && f.blob) window.open(URL.createObjectURL(f.blob), '_blank'); };
   }
+  const d = e.target.closest('[data-suppr]');
+  if (d && confirm('Retirer ce fichier de ce navigateur ?')) { await supprimerFichier(d.dataset.suppr); await rafraichir(); }
 });
 
-/* Import d'un dossier : « leconId/nom » ; l'identifiant de leçon est déduit du numéro en préfixe du nom. */
+/* Import d'un dossier : reconnaissance par identifiant de leçon en tête du nom, sinon choix manuel. */
 document.getElementById('import').addEventListener('change', async e => {
-  const files = [...e.target.files];
   const lecons = toutes();
-  let ok = 0, sans = 0;
-  for (const f of files) {
-    const m = f.name.match(/^(\d+)/);
-    const num = m ? String(parseInt(m[1], 10)) : null;
-    const l = lecons.find(x => String(x.numero) === num);
-    if (!l) { sans++; continue; }
-    await ajouterFichier(l.id + '/' + f.name, { name: f.name, blob: f });
-    ok++;
+  let ok = 0; const non = [];
+  for (const f of e.target.files) {
+    const l = lecons.find(x => f.name.startsWith(x.id));
+    if (l) { await ajouterFichier(l.id + '/' + nomSur(f.name), { name: f.name, blob: f }); ok++; }
+    else non.push(f);
   }
-  document.getElementById('importEtat').textContent = `${ok} fichier(s) rangé(s). ${sans} sans leçon correspondante, à ranger à la main plus tard.`;
+  e.target.value = '';
+  document.getElementById('importEtat').textContent = `${ok} fichier(s) rangé(s) automatiquement. ${non.length} à choisir ci-dessous.`;
+  const zone = document.getElementById('nonRange');
+  zone.innerHTML = '';
+  for (const f of non) {
+    const li = document.createElement('div');
+    li.className = 'card';
+    li.innerHTML = `<div class="muted">${echap(f.name)}</div>
+      <select data-choix="1"><option value="">— choisir la leçon —</option>
+      ${lecons.map(l => `<option value="${echap(l.id)}">${echap(l.cours)} · ${echap(l.niveau)} · ${echap(l.titre)}</option>`).join('')}
+      </select>`;
+    li.querySelector('select').__fichier = f;
+    zone.appendChild(li);
+  }
   rafraichir();
 });
 
-async function rafraichir() { rendre(await lireFichiers().catch(() => ({ cles: [], valeurs: [] }))); }
 rafraichir();
-
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 </script>
 </body>
