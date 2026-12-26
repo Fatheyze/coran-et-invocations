@@ -785,6 +785,24 @@ const Methode = (() => {
         n ? h('a', { class: 'btn ' + (d ? 'mt-vide' : 'mt-blanc'), href: n.href }, debut ? 'Commencer' : n.L ? 'Leçon ' + n.L.id.replace('-', '.') : 'Passer le bilan', icon('arrowR')) : null),
       accueil ? h('a', { class: 'mt-tout', href: '#/methode' }, 'Voir tout le parcours') : semaine());
   }
+  // L'alphabet en petits groupes : chaque groupe est une leçon, ses lettres se colorent une fois apprises
+  function alphabet(cur) {
+    const groupes = LECONS.filter(L => (L.lettres || []).length), cartes = E().cartes;
+    // Apprise ici ou dans les 16 étapes (défi réussi)
+    const su = l => !!cartes['l:' + l] || STEPS.some(s => (s.letters || []).includes(l) && Store.defiDone(s.n));
+    const n = groupes.flatMap(L => L.lettres).filter(su).length;
+    return h('section', { class: 'mt-alpha' },
+      h('div', { class: 'mt-alphah' }, h('h2', null, 'Mon alphabet'), h('b', null, n + ' / 28')),
+      h('div', { class: 'mt-groupes', dir: 'rtl' }, groupes.map((L, i) => {
+        const appris = L.lettres.every(su), ouvert = ouverte(L), ici = cur && cur.L === L;
+        const nom = 'Groupe ' + (i + 1) + ' : ' + L.lettres.map(l => LETTERS[l].name).join(' et ') + (appris ? ', appris' : ouvert ? '' : ', pas encore ouvert');
+        const attrs = { class: 'mt-groupe' + (appris ? ' appris' : '') + (ici ? ' ici' : '') + (ouvert ? '' : ' bloque'), style: { '--c': L.niv.color }, 'aria-label': nom };
+        const lettres = h('span', { class: 'mt-pastilles', lang: 'ar' }, L.lettres.map(l => h('i', { class: su(l) ? 'su' : '' }, l)));
+        const pied = h('small', { dir: 'ltr' }, appris ? '✓' : ici ? 'À toi' : i + 1);
+        return ouvert ? h('a', Object.assign(attrs, { href: '#/methode/lecon/' + L.id }), lettres, pied)
+          : h('button', Object.assign(attrs, { type: 'button', onclick: () => toast('Ce groupe s\'ouvrira un peu plus loin dans le parcours.') }), lettres, pied);
+      })));
+  }
   function page() {
     const app = $('#app'), st = E(), cur = suite();
     app.replaceChildren();
@@ -798,7 +816,8 @@ const Methode = (() => {
     put(app, h('div', { class: 'mt-parcours' },
       h('a', { class: 'retour-site', href: '#/' }, h('span', { 'aria-hidden': 'true' }, '‹'), 'Accueil'),
       aujourdhui(false),
-      Object.keys(st.cartes).length ? h('div', { class: 'mt-stats' }, stat(nbConnus('l') + '/28', 'lettres'), stat(nbConnus('m'), 'mots'), stat(nbConnus('p'), 'phrases'), stat(nbConnus('c'), 'mots du Coran')) : null,
+      alphabet(cur),
+      Object.keys(st.cartes).length ? h('div', { class: 'mt-stats' }, stat(nbConnus('m'), 'mots'), stat(nbConnus('p'), 'phrases'), stat(nbConnus('c'), 'mots du Coran')) : null,
       Object.values(st.comp).some(c => c.n >= 5) ? h('section', { class: 'mt-forces' }, h('h2', null, 'Tes forces'), barres(Object.fromEntries(Object.entries(st.comp).map(([k, c]) => [k, [c.v, c.n ? 1 : 0]]))), fb.length >= 3 ? h('a', { class: 'btn btn-light small', href: '#/methode/faibles' }, '🎯 Travailler mes ' + Math.min(fb.length, 15) + ' points faibles') : null) : null,
       MET_NIVEAUX.map(N => {
         const fait = N.lecons.filter(faite).length, ouvert = niveauOuvert(N.n), ok = bilanOk(N.n), b = st.bilans[N.n];
