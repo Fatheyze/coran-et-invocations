@@ -559,8 +559,35 @@
     .barre .logo { display: none; }
     body.sur-accueil .barre .titre-accueil { display: block; }
   }
-.fiche-img{display:block;max-width:100%;height:auto;margin:6px 0}
-[data-theme="dark"] .fiche-img{filter:invert(1)}
+
+  /* Fiches « livre » : texte exact d'un livre */
+  .livre-item { padding-block: 18px; border-top: 1px solid var(--line); min-width: 0; overflow-wrap: anywhere; }
+  .livre-item:first-child { border-top: 0; }
+  .livre-item > p, .lv-notes p { margin-top: 10px; line-height: 1.65; }
+  .livre-item h3 { font-family: var(--font-display); font-size: 18px; font-weight: 700; line-height: 1.35; color: var(--gold-strong); text-wrap: balance; }
+  .livre-item .lv-num { position: relative; padding-inline-start: 34px; margin-top: 6px; }
+  .lv-num::before { content: attr(data-n) "."; position: absolute; inset-inline-start: 0; width: 26px; text-align: right; font-weight: 700; color: var(--gold-strong); }
+  .livre-item .lv-vers { margin-top: 2px; }
+  .lv-vers.droite { text-align: right; }
+  .lv-centre { text-align: center; font-style: italic; }
+  .livre-item .lv-basmala { font-family: var(--font-ar); direction: rtl; text-align: center; font-size: 28px; }
+  .lv-ar { display: inline-block; font-family: var(--font-ar); font-size: 1.45em; line-height: 1.5; }
+  .lv-page { display: inline-block; font-size: 11px; font-weight: 600; font-style: normal; line-height: 1.5; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0 7px; vertical-align: middle; white-space: nowrap; }
+  .livre-item sup { font-size: 11px; font-weight: 700; color: var(--gold-strong); margin-inline: 1px; }
+  .lv-verset { display: block; margin-block: 6px; }
+  .lv-verset .ar { display: block; font-family: var(--font-ar); font-size: 27px; line-height: 2; text-align: center; color: var(--ink); }
+  .lv-ecoutes { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; }
+  .lv-ecoute { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+  .lv-partiel { font-size: 12px; color: var(--muted); }
+  .lv-inv { display: flex; flex-wrap: wrap; justify-content: center; margin-block: 4px; }
+  .lv-inv img { height: 58px; width: auto; max-width: none; }
+  :root[data-theme="dark"] .lv-inv img { filter: invert(1); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .lv-inv img { filter: invert(1); } }
+  .lv-sourates { margin-top: 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; }
+  .lv-sourates > p { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .lv-sourates > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+  .lv-notes { margin-top: 12px; font-size: 14px; }
+  .lv-notes summary { cursor: pointer; font-weight: 600; color: var(--gold-strong); }
 </style>
 </head>
 <body>
@@ -2774,6 +2801,22 @@ const INVOCATIONS = [
 ];
 
 /* Fiches de connaissances générales. « coran » permet d'écouter le verset cité. */
+/* Livre d'Ibn Bâz : fiches « livre: true », texte exact du livre, une chaîne par ligne.
+   Balises : « # » titre ; « §n » élément numéroté par l'application ; « ~ » et « ~~ » vers ; « % » et « %% » centré ;
+   {{p:8}} début de la page 8 ; ^1^ appel de note ; {{ar:…}} arabe dans la phrase ;
+   {{v:texte|sourate|versets|précision}} verset avec écoute ; {{inv:nom}} invocation en images (savoir-img/ibn-baz). */
+const INTRO_BAZ = "Texte intégral de la traduction française de « Les leçons importantes pour le commun des musulmans », de l'imam ʿAbd Al-ʿAzîz ibn ʿAbdiLlâh ibn Bâz (qu'Allah lui fasse miséricorde). Les mots et l'orthographe sont ceux du livre. Les numéros en doré, les repères de page et les boutons d'écoute sont ajoutés par l'application.";
+/* Images découpées dans le livre, dans l'ordre de lecture : largeur de chacune, pour une hauteur de 168 px. */
+const INV_BAZ = {
+  hauteur: 168,
+  tachahhoud: [277, 482, 379, 381, 356, 369, 341, 444, 344, 488],
+  salawat: [336, 361, 426, 406, 363, 443, 277, 447, 451, 385, 417],
+  refuge: [343, 356, 444, 364, 386, 298, 180, 585],
+  invocation: [377, 333, 382, 393, 413, 393, 370, 327, 381, 222, 334],
+  defunt: [400, 354, 381, 333, 376, 397, 396, 361, 446, 395, 287, 410, 353, 338, 469, 364, 306, 480, 392, 347, 376, 366, 425, 323, 396, 351, 368, 394, 273],
+  enfant: [366, 331, 321, 506, 438, 318, 402, 371, 453, 371],
+  tombes: [419, 449, 282, 366, 322, 427, 402, 365, 320]
+};
 const SAVOIR = [
   { id: "anges", titre: "Les anges les plus connus en islam",
     intro: "Croire aux anges est l'un des six piliers de la foi. Ils sont créés de lumière (Muslim 2996) et obéissent à Allah sans jamais Lui désobéir (sourate At-Tahrîm 66:6).",
@@ -2958,7 +3001,7 @@ const SAVOIR = [
     titre: "La dignité du croyant",
     intro: "La vraie dignité du croyant tient à sa foi, et non au regard des autres ni aux épreuves qu'il traverse. Fiche inspirée de l'affiche n°09 « À la lumière du Coran » de l'Institut du Savoir (www.institut-du-savoir.com).",
     items: [
-      { arabe: "وَلَا تَهِنُوا وَلَا تَحْزَنُوا وَأَنتُمُ الْأَعْلَوْنَ إِن كُنتُم مُّؤْمِنِينَ", phonetique: "Wa lâ tahinû wa lâ tahzanû wa antumu-l-a'lawna in kuntum mu'minîn", role: "Ne faiblissez pas, ne vous affligez pas, c'est vous qui dominerez [vos ennemis], si vous êtes véritablement croyants.", preuve: "Âl 'Imrân 3:139 (traduction de l'affiche)", coran: { sourate: 3, versets: [139] } },
+      { arabe: "وَلَا تَهِنُوا وَلَا تَحْزَنُوا وَأَنتُمُ الْأَعْلَوْنَ إِن كُنتُم مُّؤْمِنِينَ", phonetique: "Wa lâ tahinû wa lâ tahzanû wa antumu-l-a'lawna in kuntum mu'minîn", role: "Ne faiblissez pas, ne vous affligez pas, c'est vous qui dominerez [vos ennemis], si vous êtes véritablement croyants.", preuve: "Âl 'Imrân 3:139 · traduction citée par l'affiche : éditions Tawbah", coran: { sourate: 3, versets: [139] } },
       { arabe: "", phonetique: "", role: "Le verset a été révélé après Uhud, alors que les Compagnons traversaient une épreuve très dure. Allah leur rappelle qu'un revers ne doit ni éteindre leur espoir ni leur faire oublier ce que vaut leur foi.", preuve: "Contexte · affiche n°09" },
       { arabe: "", phonetique: "", role: "Ce qui fait l'honneur d'un croyant n'est ni son argent, ni son rang, ni l'opinion des autres : c'est sa foi et son attachement à la vérité, dans toutes les épreuves.", preuve: "Méditation · affiche n°09" },
       { arabe: "", phonetique: "", role: "Assumer sa foi : être fier de ce qu'on croit et le vivre chaque jour, sans se montrer hautain.", preuve: "Levier 1 · affiche n°09" },
@@ -2971,231 +3014,426 @@ const SAVOIR = [
   {
     id: "baz-fondements",
     titre: "Ibn Bâz : Les leçons importantes (introduction et leçons 1 à 5)",
-    intro: "Texte de la traduction française de « Les leçons importantes pour le commun des musulmans », de l'imam ʿAbd Al-ʿAzîz ibn ʿAbdillâh ibn Bâz (qu'Allah lui fasse miséricorde). Numéros de page du livre indiqués.",
+    intro: INTRO_BAZ,
     livre: true,
     items: [
-{
-            "arabe": "",
-            "phonetique": "",
-            "preuve": "p. 3",
-            "role": "Au Nom d'Allah, Le Très Miséricordieux, Celui qui fait miséricorde\nIntroduction\nLouange à Allah, Seigneur des mondes, et la bonne issue finale est pour les pieux. Que la prière et le salut d'Allah soient sur Son serviteur et Son Messager, notre Prophète Mouḥammad ﷺ, sur sa famille et l'ensemble de ses Compagnons.\nCeci étant dit : Voici des paroles concises afin d'expliquer quelques aspects de ce que le commun des musulmans doit connaître sur la religion de l'Islam, je l'ai intitulé : « Les leçons importantes pour le commun des musulmans ». Je demande à Allah de les rendre bénéfiques pour les musulmans et d'accepter cela de ma part. Il est certes, Généreux et Noble.\nAbd Al-'Azîz Ibn 'AbdiLlâh Ibn Bâz\nPubliées dans son livre : Recueil d'avis juridiques et articles divers (Majmoû' fatâwâ wa maqâlât moutanawwi'ah), 3ème Volume, pages 288 à 298."
-      },
-      {
-            "arabe": "",
-            "phonetique": "",
-            "preuve": "p. 4",
-            "role": "Leçon 1 : La sourate : Al-Fâtiḥah (L'Ouverture) et les courtes sourates\nLa sourate : Al-Fâtiḥah (L'Ouverture) ainsi que ce qui est possible des courtes sourates - de la sourate : Az-Zalzalah (Le Séisme) à la sourate : An-Nâs (Les Hommes) - seront étudiées ; l'étude portera sur la correction de la lecture, la mémorisation et l'explication de ce qu'il est obligatoire de comprendre."
-      },
-      {
-            "arabe": "",
-            "phonetique": "",
-            "preuve": "p. 4-5",
-            "role": "Leçon 2 : Les piliers de l'Islam\nL'explication des cinq piliers de l'Islam, dont le premier et le plus considérable est : l'attestation qu'il n'est de divinité [digne d'adoration] qu'Allah ({{ar:لَا إِلَٰهَ إِلَّا ٱللَّهُ}} lâ ilâha illa-l-Llâh) et : que Mouḥammad est le Messager d'Allah ({{ar:مُحَمَّدٌ رَسُولُ ٱللَّهِ}} Mouḥammadou-r-raçoûlou-Llâh), avec une explication de ses sens, et des conditions de ({{ar:لَا إِلَٰهَ إِلَّا ٱللَّهُ}} lâ ilâha illa-l-Llâh).\nElle signifie :\n- Il n'est de divinité ({{ar:لَا إِلَٰهَ}} lâ ilâha), niant ainsi la légitimité de tout ce qui est adoré en dehors d'Allah, et :\n- excepté {{ar:إِلَّا ٱللَّهُ}} (illa-l-Llâh), confirmant que l'adoration n'est due qu'à Allah, Seul, et sans associé.\nQuant aux conditions de l'attestation : il n'est de divinité [digne d'adoration] qu'Allah, celles-ci sont :\n1. la science ({{ar:ٱلْعِلْمُ}} Al-'Ilm), par opposition à l'ignorance ;\n2. la certitude ({{ar:ٱلْيَقِينُ}} Al-Yaqîn), par opposition au doute ;\n3. la sincérité envers Allah et l'exclusivité dans l'adoration ({{ar:ٱلْإِخْلَاصُ}} Al-Ikhlâṣ), par opposition au polythéisme ;\n4. la véracité ({{ar:ٱلصِّدْقُ}} Aṣ-Ṣidq), par opposition au mensonge ;\n5. l'amour ({{ar:ٱلْمَحَبَّةُ}} Al-Maḥabbah), par opposition à la haine ;\n6. la servitude et la soumission ({{ar:ٱلِانْقِيَادُ}} Al-Inqiyâd), par opposition au délaissement ;\n7. l'acceptation ({{ar:ٱلْقَبُولُ}} Al-Qaboûl), par opposition au rejet ;\n8. et la mécréance ({{ar:ٱلْكُفْرُ}} Al-Koufr) en tout ce qui est adoré en dehors d'Allah.\nLes deux vers suivants les réunissent :\nScience, certitude, sincérité, véracité de quatre à cinq ajoute mécroire et rejeter :\nL'amour, la servitude et l'acceptation, d'autres divinités dans l'adoration.\nAvec l'explication de l'attestation : Mouḥammad est le Messager d'Allah et ce qu'elle implique :\n1. le déclarer véridique quant à ce dont il a informé ;\n2. lui obéir dans ce qu'il a ordonné ;\n3. s'éloigner de ce qu'il a interdit et réprimé ;\n4. et n'adorer Allah que par ce qu'Allah (à Lui la Puissance et la Grandeur) et Son Messager ont prescrit et légiféré.\nEnsuite, expliquer à l'étudiant le reste des cinq piliers de l'Islam, qui sont : la prière, l'impôt légal purificateur, le jeûne [du mois] de Ramadan, et le pèlerinage à la Demeure Sacrée d'Allah pour quiconque a la capacité et la possibilité de s'y rendre."
-      },
-      {
-            "arabe": "",
-            "phonetique": "",
-            "preuve": "p. 5",
-            "role": "Leçon 3 : Les piliers de la foi\nIls sont au nombre de six : croire en Allah, en Ses Anges, en Ses Livres, en Ses Messagers, au Jour Dernier, et croire que le Destin, en son bien et en son mal, vient d'Allah, Exalté soit-Il.", "notes": ["Note de bas de page du livre (p. 5) : Vous trouverez cette calligraphie arabe chaque fois que le Prophète Mouḥammad ﷺ est mentionné. Elle signifie : « Qu'Allah le couvre d'éloges et le préserve », et se prononce : Ṣallâ Llâhou 'alayhi wa sallam."]
-      },
-      {
-            "arabe": "",
-            "phonetique": "",
-            "preuve": "p. 6-10",
-            "role": "Leçon 4 : Les catégories de l'Unicité (At-Tawḥîd) et les catégories du polythéisme (Ach-Chirk)\nExplication des catégories de l'Unicité qui sont au nombre de trois : l'Unicité dans la Seigneurie (Tawḥîd Ar-Rouboûbiyyah), l'Unicité dans la Divinité (Tawḥîd Al-Ouloûhiyyah), et l'Unicité dans les Noms et Attributs (Tawḥîd Al-Asmâ'i wa-ṣ-Ṣiffât).\n1 - L'Unicité dans la Seigneurie (Tawhîd Ar-Rouboûbiyyah) : c'est le fait de croire qu'Allah, Gloire et Pureté à Lui, est le Créateur de tout, Celui qui dirige tout, et qu'Il n'a aucun associé en cela.\n2 - L'Unicité dans la Divinité (Tawḥîd Al-Ouloûhiyyah) : c'est croire qu'Allah, Gloire et Pureté à Lui, est le Seul qui mérite d'être adoré, sans qu'on Lui associe qui ou quoi que ce soit en cela. C'est le sens de ({{ar:لَا إِلَٰهَ إِلَّا ٱللَّهُ}} Lâ Ilâha Illa-Llâh) qui signifie : « Rien ni personne ne mérite d'être adoré excepté Allah. » Ainsi, l'ensemble des adorations telles que la prière, le jeûne, et autres doivent être sincèrement et exclusivement vouées à Allah, Seul, et il n'est pas permis d'en vouer une à autre que Lui.\n3 - L'Unicité dans les Noms et Attributs (Tawḥîd Al-Asmâ'i wa-ṣ-Ṣiffât) : c'est croire en tout ce qui est rapporté dans le noble Coran et les hadiths authentiques comme Noms et Attributs d'Allah, de les confirmer pour Lui Seul, de la manière qui Lui sied - Gloire et Pureté à Lui - sans en dénaturer le sens (At-Taḥrîf), ni l'annuler (At-Taṭîl), ni questionner sur le comment (At-Takyîf) et sans essayer de se Le représenter ou de croire qu'Il ressemble à une créature (At-Tamthîl) ; conformément à la parole d'Allah, Gloire et Pureté à Lui :\n{ {{ar:قُلْ هُوَ ٱللَّهُ أَحَدٌ ٱللَّهُ ٱلصَّمَدُ لَمْ يَلِدْ وَلَمْ يُولَدْ وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ}} }\nDis : « Il est Allah, Unique ; Allah, Aṣ-Ṣamad¹ ; Il n'a pas engendré, et n'a pas été engendré ; Et rien ni personne n'est égal à Lui ».²\nEt Sa parole, à Lui la Puissance et la Grandeur :\n{ {{ar:فَاطِرُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ جَعَلَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَٰجًا وَمِنَ ٱلْأَنْعَٰمِ أَزْوَٰجًا يَذْرَؤُكُمْ فِيهِ لَيْسَ كَمِثْلِهِۦ شَىْءٌ وَهُوَ ٱلسَّمِيعُ ٱلْبَصِيرُ}} }\n« Rien ni personne ne Lui ressemble ; Il est Celui qui entend et voit tout ».³\nCertains, parmi les gens de science, ont considéré qu'il y a deux types d'Unicité en intégrant l'Unicité dans les Noms et Attributs à l'Unicité dans la Seigneurie, et il n'y a pas de désaccord à ce sujet, car l'objectif est clair dans les deux divisions.\nLe polythéisme (Ach-Chirk) se divise en trois catégories : le polythéisme majeur (Ach-chirk Al-Akbar), le polythéisme mineur (Ach-chirk Al-Aṣghar), et le polythéisme caché (Ach-Chirk Al-Khafî).\n1 - Le polythéisme majeur (Ach-chirk Al-Akbar) : il rend les œuvres vaines et implique l'éternité en Enfer pour quiconque meurt dans cet état, comme l'a dit Allah, Exalté soit-Il :\n{ {{ar:ذَٰلِكَ هُدَى ٱللَّهِ يَهْدِى بِهِۦ مَن يَشَآءُ مِنْ عِبَادِهِۦ وَلَوْ أَشْرَكُوا۟ لَحَبِطَ عَنْهُم مَّا كَانُوا۟ يَعْمَلُونَ}} }\n« Et s'ils avaient donné des associés à Allah, toutes leurs œuvres eussent alors certainement été vaines ».\nEt Il a dit, Gloire et Pureté à Lui :\n{ {{ar:مَا كَانَ لِلْمُشْرِكِينَ أَن يَعْمُرُوا۟ مَسَٰجِدَ ٱللَّهِ شَٰهِدِينَ عَلَىٰٓ أَنفُسِهِم بِٱلْكُفْرِ أُو۟لَٰٓئِكَ حَبِطَتْ أَعْمَٰلُهُمْ وَفِى ٱلنَّارِ هُمْ خَٰلِدُونَ}} }\n« Il n'appartient pas aux polythéistes de peupler les mosquées d'Allah, alors qu'ils témoignent contre eux-mêmes de leur mécréance. Voilà ceux dont les œuvres sont vaines ; et dans le Feu ils demeureront éternellement ».\nQuiconque meurt dans cet état ne sera pas pardonné et le Paradis lui sera interdit, comme Allah, à Lui la Puissance et la Grandeur, a dit :\n{ {{ar:إِنَّ ٱللَّهَ لَا يَغْفِرُ أَن يُشْرَكَ بِهِۦ وَيَغْفِرُ مَا دُونَ ذَٰلِكَ لِمَن يَشَآءُ وَمَن يُشْرِكْ بِٱللَّهِ فَقَدِ ٱفْتَرَىٰٓ إِثْمًا عَظِيمًا}} }\n« Certes Allah ne pardonne pas qu'on Lui associe qui ou quoi que ce soit ; et Il pardonne, pour ce qui est moindre [comme péchés], à qui Il veut ».\n{ {{ar:لَقَدْ كَفَرَ ٱلَّذِينَ قَالُوٓا۟ إِنَّ ٱللَّهَ هُوَ ٱلْمَسِيحُ ٱبْنُ مَرْيَمَ وَقَالَ ٱلْمَسِيحُ يَٰبَنِىٓ إِسْرَٰٓءِيلَ ٱعْبُدُوا۟ ٱللَّهَ رَبِّى وَرَبَّكُمْ إِنَّهُۥ مَن يُشْرِكْ بِٱللَّهِ فَقَدْ حَرَّمَ ٱللَّهُ عَلَيْهِ ٱلْجَنَّةَ وَمَأْوَىٰهُ ٱلنَّارُ وَمَا لِلظَّٰلِمِينَ مِنْ أَنصَارٍ}} }\n« Certes, quiconque associe qui ou quoi que ce soit à Allah, Allah lui interdit le Paradis et son refuge sera le Feu. Et pour les injustes, il n'y a pas de secoureurs ! »⁴\nParmi les différentes formes que peut prendre le polythéisme majeur, on compte : l'invocation des morts ou des statues, le fait de leur demander de l'aide, de leur adresser des vœux pieux, de sacrifier pour eux et autres choses de ce genre.\n2 - Le polythéisme mineur (Ach-Chirk Al-Aṣghar) : c'est ce que les textes du Coran ou de la Tradition prophétique ont désigné comme étant du polythéisme mais qui ne relève pas du polythéisme majeur, comme : l'ostentation dans certaines œuvres, le fait de jurer par autre qu'Allah, le fait de dire : « Ce qu'Allah a voulu et ce qu'Untel a voulu ! », et d'autres choses semblables, en raison de la parole du Prophète ﷺ : « Ce que je crains le plus pour vous, c'est le polythéisme mineur ! » On lui demanda ce que c'était, il répondit alors : « L'ostentation. »\nEt sa parole ﷺ : « Quiconque jure par autre qu'Allah a certes commis un acte de polythéisme ! » Rapporté par l'imam Aḥmad avec une chaîne [de transmission] Aḥmad (5/428).\nRapporté par l'imam Aḥmad, Aṭ-Ṭabarânî et Al-Bayhaqî, d'après Maḥmoûd Ibn Labîd Al-Anṣârî (qu'Allah l'agrée) avec une bonne chaîne [de transmission] et rapporté par Aṭ-Ṭabarânî avec de bonnes chaînes [de transmission], d'après Maḥmoûd Ibn Labîd, d'après Râfi' Ibn Khadîj, d'après le Prophète.\nEt il est rapporté par Aboû Dâwoud et At-Tirmidhî avec une chaîne [de transmission] authentique, d'après 'Oumar ibn Al-Khaṭṭâb (qu'Allah l'agrée), d'après le hadith d'Ibn 'Oumar (qu'Allah l'agrée, lui et son père), que le Prophète ﷺ a dit : « Quiconque jure par autre qu'Allah a certes mécru ou commis un acte de polythéisme. »\nEt sa parole ﷺ : « Ne dites pas : « Ce qu'Allah a voulu et qu'untel a voulu ! », dites : « Ce qu'Allah a voulu, puis qu'untel a voulu ! » » Rapporté par Aboû Dâwoud avec une chaîne authentique, d'après Ḥoudhayfah ibn Al-Yamân (qu'Allah l'agrée).\nCe type de polythéisme n'entraîne pas l'apostasie, ni l'éternité dans le Feu, mais il va à l'encontre de la croyance complète et obligatoire en l'Unicité.\nQuant au troisième type de polythéisme, c'est :\n3 - Le polythéisme caché (Ach-Chirk Al-Khafî) : sa preuve est la parole du Prophète ﷺ : « Ne vous informerai-je pas de ce que je redoute plus pour vous que le Faux-Messie (Al-Masîḥ Ad-Dajjâl) ? Ils répondirent : Mais si, ô Messager d'Allah ! Il dit : Le polythéisme caché : l'homme se tient debout, prie et embellit sa prière, parce qu'il sait que quelqu'un le regarde ! »\nRapporté par l'imam Aḥmad dans son Mousnad, d'après Aboû Sa'îd Al-Khoudrî (qu'Allah l'agrée).\nIl est permis de se contenter de diviser le polythéisme en deux catégories : majeur et mineur, et quant au polythéisme caché, il les couvre tous les deux.\nIl se produit dans le polythéisme majeur, comme le polythéisme des hypocrites qui dissimulent leurs croyances fausses et feignent l'Islam par ostentation et par crainte pour eux-mêmes.\nEt il se produit dans le polythéisme mineur, comme l'ostentation, à l'instar du hadith de Maḥmoûd Ibn Labîd Al-Anṣârî mentionné précédemment et le hadith d'Abû Sa'îd également mentionné. Et Allah est le garant de la réussite.",
-            "notes": ["1 Aṣ-Ṣamad : Celui qui se passe de tout et dont rien ni personne ne peut se passer.","2 Sourate Al-Ikhlâṣ (Le Monothéisme Pur) - Coran : 112.","3 Sourate Ach-Choûrâ (La Consultation) - Coran : 42/11.","4 Sourate Al-An'âm (Les Bestiaux) - Coran : 6/88. Sourate At-Tawbah (Le Repentir) - Coran : 9/17. Sourate An-Nissâ` (Les Femmes) - Coran : 4/48. Sourate Al-Mâ`idah (La Table Servie) - Coran : 5/72.",
-                  "Références des hadiths : Al-Boukhârî : Les serments et les vœux (n°6271) ; Mouslim : Les serments (n°1646) ; At-Tirmidhî : Les vœux et les serments (n°1533) ; An-Nassâ'î : Les serments et les vœux (n°3764) ; Aboû Dâwoud : Les serments et les vœux (n°3249) ; Ibn Mâjah : Les expiations (n°2094) ; Aḥmad (1/47) ; Mâlik : Les vœux et les serments (n°1037) ; Ad-Dârimî : Les vœux et les serments (n°2341). Al-Boukhârî : L'éthique (n°5757) ; Mouslim : Les serments (n°1646) ; At-Tirmidhî : Les vœux et les serments (n°1535) ; An-Nassâ'î : Les serments et les vœux (n°3766) ; Aboû Dâwoûd : Les serments et les vœux (n°3251) ; Ibn Mâjah : Les expiations (n°2094) ; Aḥmad (2/69) ; Mâlik : Les vœux et les serments (n°1037) ; Ad-Dârimî : Les vœux et les serments (n°2341). Aboû Dâwoud : L'éthique (n°4980) ; Aḥmad (5/399). Ibn Mâjah : L'ascétisme (n°4204) ; Aḥmad (3/30)."
-            ]
-      },
-      {
-            "arabe": "",
-            "phonetique": "",
-            "preuve": "p. 11",
-            "role": "Leçon 5 : La bienfaisance (Al-Iḥsân)\nLe pilier de la bienfaisance est : que tu adores Allah comme si tu Le voyais et que, même si tu ne Le vois pas, Lui te voit."
-      }
+      { preuve: "p. 3",
+        lignes: [
+          "%% بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+          "% Au Nom d’Allah, Le Très Miséricordieux, Celui qui fait miséricorde",
+          "# Introduction",
+          "Louange à Allah, Seigneur des mondes, et la bonne issue finale est pour les pieux. Que la prière et le salut d'Allah soient sur Son serviteur et Son Messager, notre Prophète Mouḥammad, sur sa famille et l'ensemble de ses Compagnons.",
+          "Ceci étant dit :",
+          "Voici des paroles concises afin d'expliquer quelques aspects de ce que le commun des musulmans doit connaître sur la religion de l'Islam, je l'ai intitulé : « Les leçons importantes pour le commun des musulmans ».^1^",
+          "Je demande à Allah de les rendre bénéfiques pour les musulmans et d'accepter cela de ma part. Il est certes, Généreux et Noble.",
+          "<i>Abd Al-'Azîz Ibn 'AbdiLlâh Ibn Bâz</i>"
+        ],
+        notes: [
+          ["p. 3, note 1", "Publiées dans son livre : {{ar:مجموع فتاوى ومقالات متنوعة}} - Recueil d’avis juridiques et articles divers (Majmoû' fatâwâ wa maqâlât moutanawwi'ah) ; 3ème Volume, pages 288 à 298."]
+        ] },
+      { preuve: "p. 4",
+        lignes: [
+          "# Leçon 1 : La sourate : Al-Fâtiḥah (L'Ouverture) et les courtes sourates",
+          "La sourate : Al-Fâtiḥah (L'Ouverture) ainsi que ce qui est possible des courtes sourates - de la sourate : Az-Zalzalah (Le Séisme) à la sourate : An-Nâs (Les Hommes) - seront étudiées ; l'étude portera sur la correction de la lecture, la mémorisation et l'explication de ce qu'il est obligatoire de comprendre."
+        ],
+        sourates: [[1, 7, "Al-Fâtiha"], [99, 8, "Az-Zalzala"], [100, 11, "Al-'Âdiyât"], [101, 11, "Al-Qâri'a"], [102, 8, "At-Takâthur"], [103, 3, "Al-'Asr"], [104, 9, "Al-Humaza"], [105, 5, "Al-Fîl"], [106, 4, "Quraych"], [107, 7, "Al-Mâ'ûn"], [108, 3, "Al-Kawthar"], [109, 6, "Al-Kâfirûn"], [110, 3, "An-Nasr"], [111, 5, "Al-Masad"], [112, 4, "Al-Ikhlâs"], [113, 5, "Al-Falaq"], [114, 6, "An-Nâs"]] },
+      { preuve: "p. 4-5",
+        lignes: [
+          "# Leçon 2 : Les piliers de l'Islam",
+          "L'explication des cinq piliers de l'Islam, dont le premier et le plus considérable est : {{ar:لَا إِلـٰهَ إِلَّا الله}}, l'attestation qu'il n'est de divinité [digne d'adoration] qu'Allah <i>(lâ ilâha illa-l-Llâh)</i> et : {{ar:مُحَمَّدٌ رَسولُ الله}} - que Mouḥammad est le Messager d'Allah <i>(Mouḥammadou-r-raçoûlou-Llâh)</i>, avec une explication de ses sens, et des conditions de <i>(lâ ilâha illa-l-Llâh)</i>. Elle signifie : {{ar:لَا إِلـٰهَ}} - Il n'est de divinité <i>(lâ ilâha)</i>, niant ainsi la légitimité de tout ce qui est adoré en dehors d'Allah, et : {{ar:إِلَّا الله}} - excepté Allâh <i>(illa-l-Llâh)</i>, confirmant que l'adoration n'est due qu'à Allah, Seul, et sans associé.",
+          "Quant aux conditions de l'attestation : {{ar:لَا إِلـٰهَ إِلَّا الله}} - Il n'est de divinité [digne d'adoration] qu'Allah, celles-ci sont :",
+          "§1 {{ar:الْعِلْم}} - <b>la science</b> <i>(Al-'Ilm)</i>, par opposition à l’ignorance ;",
+          "§2 {{ar:الْيَقين}} - <b>la certitude</b> <i>(Al-Yaqîn)</i>, par opposition au doute ;",
+          "§3 {{ar:الْإِخْلاص}} - <b>la sincérité envers Allah et l’exclusivité dans l’adoration</b> <i>(Al-Ikhlâṣ)</i>, par opposition au polythéisme ;",
+          "§4 {{ar:الصِّدْق}} - <b>la véracité</b> <i>(Aṣ-Ṣidq)</i>, par opposition au mensonge ;",
+          "§5 {{ar:الْمَحَبَّة}} - <b>l'amour</b> <i>(Al-Maḥabbah)</i>, par opposition à la haine ;",
+          "§6 <b>la servitude</b> et <b>la soumission</b> <i>(Al-Inqiyâd)</i>, par opposition au délaissement ;",
+          "§7 {{ar:الْقَبول}} - <b>l'acceptation</b> <i>(Al-Qaboûl)</i> par {{p:5}} opposition au rejet ;",
+          "§8 et {{ar:الْكُفْر}} - <b>la mécréance</b> <i>(Al-Koufr)</i> en tout ce qui est adoré en dehors d'Allah.",
+          "Les deux vers suivants les réunissent :",
+          "~ <b>Science, certitude, sincérité, véracité</b>",
+          "~~ <i>de quatre à cinq ajoute</i> <b>mécroire</b> <i>et</i> <b>rejeter :</b>",
+          "~ <b>L'amour, la servitude</b> <i>et</i> <b>l'acceptation,</b>",
+          "~~ <i>d'autres divinités dans l'adoration.</i>",
+          "Avec l'explication de l'attestation : {{ar:مُحَمَّدٌ رَسولُ الله}} - Mouḥammad est le Messager d'Allah et ce qu'elle implique :",
+          "§1 le déclarer véridique quant à ce dont il a informé ;",
+          "§2 lui obéir dans ce qu'il a ordonné ;",
+          "§3 s'éloigner de ce qu'il a interdit et réprimé ;",
+          "§4 et n'adorer Allah que par ce qu'Allah <i>(à Lui la Puissance et la Grandeur)</i> et Son Messager ﷺ^1^ ont prescrit et légiféré.",
+          "Ensuite, expliquer à l'étudiant le reste des cinq piliers de l'Islam, qui sont : la prière, l'impôt légal purificateur, le jeûne [du mois] de Ramadan, et le pèlerinage à la Demeure Sacrée d'Allah pour quiconque a la capacité et la possibilité de s'y rendre."
+        ],
+        notes: [
+          ["p. 5, note 1", "Note : Vous trouverez cette calligraphie arabe chaque fois que le Prophète Mouḥammad ﷺ est mentionné. Elle signifie : « qu’Allah le couvre d’éloges et le préserve » et se prononce : Ṣaullau Llâhou ‘alayhi wa sallam ( {{ar:صَلَّى اللهُ عَلَيهِ وَسَلَّم}} )."]
+        ] },
+      { preuve: "p. 5",
+        lignes: [
+          "# Leçon 3 : Les piliers de la foi",
+          "Ils sont au nombre de six : croire en Allah, en Ses Anges, en Ses Livres, en Ses Messagers, au Jour Dernier, et croire que le Destin, en son bien et en son mal, vient d'Allah, Exalté soit-Il."
+        ] },
+      { preuve: "p. 6-11",
+        lignes: [
+          "# Leçon 4 : Les catégories de l'Unicité (At-Tawḥîd) et les catégories du polythéisme (Ach-Chirk)",
+          "Explication des catégories de l'Unicité qui sont au nombre de trois : l'Unicité dans la Seigneurie <i>(Tawḥîd Ar-Rouboûbiyyah)</i>, l'Unicité dans la Divinité <i>(Tawḥîd Al-Ouloûhiyyah)</i>, et l'Unicité dans les Noms et Attributs <i>(Tawḥîd Al-Asmâ'i wa-ṣ-Ṣiffât)</i>.",
+          "1 - <b>L'Unicité dans la Seigneurie</b> <i>(Tawhîd Ar-Rouboûbiyyah)</i> : c'est le fait de croire qu'Allah, Gloire et Pureté à Lui, est le Créateur de tout, Celui qui dirige tout, et qu'Il n'a aucun associé en cela.",
+          "2 - <b>L'Unicité dans la Divinité</b> <i>(Tawḥîd Al-Ouloûhiyyah)</i>: c'est croire qu'Allah, Gloire et Pureté à Lui, est le Seul qui mérite d'être adoré, sans qu'on Lui associe qui ou quoi que ce soit en cela. C'est le sens de {{ar:لَا إِلـٰهَ إِلَّا الله}} <i>(Lâ Ilâha Illa-Llâh)</i> - qui signifie : « Rien ni personne ne mérite d'être adoré excepté Allah. » Ainsi, l'ensemble des adorations telles que la prière, le jeûne, et autres doivent être sincèrement et exclusivement vouées à Allah, Seul, et il n'est pas permis d'en vouer une à autre que Lui.",
+          "3 - <b>L'Unicité dans les Noms et Attributs</b> <i>(Tawḥîd Al-Asmâ'i wa-ṣ-Ṣiffât)</i> : c'est croire en tout ce qui est rapporté dans le noble Coran et les hadiths authentiques comme Noms et Attributs d'Allah, de les confirmer pour Lui Seul, de la manière qui Lui sied - Gloire et Pureté à Lui - sans en dénaturer le sens <i>(At-Taḥrîf)</i>, ni l'annuler <i>(At-Ta’ṭîl)</i>, ni questionner sur le comment <i>(At-Takyîf)</i> et sans essayer de se Le représenter où croire qu'Il ressemble à une créature <i>(At-Tamthîl)</i> ; conformément à la parole d'Allah, {{p:7}} Gloire et Pureté à Lui :",
+          "{{v:قُلْ هُوَ اللهُ أَحَدٌ ۝١ اللهُ الصَّمَدُ ۝٢ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝٣ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ ۝٤|112|1-4|}}",
+          "{ <i>Dis : « Il est Allah, Unique ; Allah, Aṣ-Ṣamad</i> ^1^<i>; Il n’a pas engendré, et n’a pas été engendré ; Et rien ni personne n’est égal à Lui</i> }.^2^",
+          "Et Sa parole - à Lui la Puissance et la Grandeur :",
+          "{{v:لَيْسَ كَمِثْلِهِ شَيْءٌ ۖ وَهُوَ السَّمِيعُ الْبَصِيرُ|42|11|entier}}",
+          "{ <i>Rien ni personne ne Lui ressemble ; Il est Celui qui entend et voit tout</i> } ^3^",
+          "Certains, parmi les gens de science, ont considéré qu'il y a deux types d'Unicité en intégrant l'Unicité dans les Noms et Attributs à l'Unicité dans la Seigneurie, et il n'y a pas de désaccord à ce sujet, car l'objectif est clair dans les deux divisions.",
+          "<b>Le polythéisme</b> <i>(Ach-Chirk)</i> se divise en trois catégories: polythéisme majeur <i>(Ach-chirk Al-Akbar)</i>, polythéisme mineur <i>(Ach-chirk Al-Aṣghar)</i>, et polythéisme caché <i>(Ach-Chirk Al-Khafî)</i>.",
+          "1 - <b>Le polythéisme majeur</b> <i>(Ach-chirk al-Akbar)</i> : Il rend les œuvres vaines et implique l'éternité en Enfer pour quiconque meurt dans cet état, comme l'a dit Allah, Exalté soit-Il :",
+          "{{p:8}} {{v:وَلَوْ أَشْرَكُوا لَحَبِطَ عَنْهُم مَّا كَانُوا يَعْمَلُونَ|6|88|entier}}",
+          "{ <i>Et s'ils avaient donné des associés à Allah, toutes leurs</i> <i>œuvres eurent alors certainement été vaines.</i> } ^1^",
+          "Et Il a dit, Gloire et Pureté à Lui :",
+          "{{v:مَا كَانَ لِلْمُشْرِكِينَ أَن يَعْمُرُوا مَسَاجِدَ اللهِ شَاهِدِينَ عَلَىٰ أَنفُسِهِم بِالْكُفْرِ ۚ أُولَٰئِكَ حَبِطَتْ أَعْمَالُهُمْ وَفِي النَّارِ هُمْ خَالِدُونَ|9|17|}}",
+          "{ <i>Il n'appartient pas aux polythéistes de peupler les</i> <i>mosquées d'Allah, alors qu'ils témoignent contre eux-mêmes de leur mécréance. Voilà ceux dont les œuvres sont vaines ; et dans le Feu ils demeureront éternellement</i> }.^2^",
+          "Quiconque meurt dans cet état ne sera pas pardonné et le Paradis lui sera interdit, comme Allah, à Lui la Puissance et la Grandeur, a dit :",
+          "{{v:إِنَّ اللهَ لَا يَغْفِرُ أَن يُشْرَكَ بِهِ وَيَغْفِرُ مَا دُونَ ذَٰلِكَ لِمَن يَشَاءُ|4|48|entier}}",
+          "{ <i>Certes Allah ne pardonne pas qu'on Lui associe qui ou</i> <i>quoi que ce soit ; et Il pardonne, pour ce qui est moindre [comme péchés], à qui Il veut</i> }.^3^",
+          "{{v:إِنَّهُ مَن يُشْرِكْ بِاللَّهِ فَقَدْ حَرَّمَ اللَّهُ عَلَيْهِ الْجَنَّةَ وَمَأْوَاهُ النَّارُ ۖ وَمَا لِلظَّالِمِينَ مِنْ أَنصَارٍ|5|72|entier}}",
+          "{ <i>Certes, quiconque associe qui ou quoi que ce soit à</i> <i>Allah, Allah lui interdit le Paradis et son refuge sera le Feu. Et pour les injustes, il n'y a pas de secoureurs !</i> }.^4^",
+          "{{p:9}} Parmi les différentes formes que peut prendre le polythéisme majeur, on compte : l'invocation des morts ou des statues, le fait de leur demander de l'aide, de leur adresser des vœux pieux, de sacrifier pour eux et autres choses de ce genre.",
+          "2 - <b>Le polythéisme mineur</b> <i>(Ach-Chirk Al-Aṣghar)</i> : c'est ce que les textes du Coran ou de la Tradition prophétique ont désigné comme étant du polythéisme mais qui ne relève pas du polythéisme majeur, comme : l'ostentation dans certaines œuvres, le fait de jurer par autre qu'Allah, le fait de dire : <i>« Ce qu'Allah a voulu et ce qu'Untel a voulu ! »</i>, et d'autres choses semblables, en raison de la parole du Prophète ﷺ : <i>« Ce que je crains le plus pour vous, c'est le polythéisme mineur ! »</i> - On lui demanda ce que c'était, il répondit alors : « <i>L’ostentation.</i> »^1^",
+          "Rapporté par l'imam Aḥmad, Aṭ-Ṭabarânî et Al-Bayhaqî, d'après Maḥmoûd Ibn Labîd Al-Anṣârî (qu'Allah l'agrée) avec une bonne chaîne [de transmission] et rapporté par Aṭ-Ṭabarânî avec de bonnes chaînes [de transmission], d'après Maḥmoûd Ibn Labîd, d'après Râfi' Ibn Khadîj, d'après le Prophète ﷺ.",
+          "Et sa parole ﷺ : <i>« Quiconque jure par autre qu’Allah a certes commis un acte de polythéisme ! »</i>.^2^ Rapporté par l'imam Aḥmad avec une chaîne [de transmission] {{p:10}} authentique, d'après 'Oumar ibn Al-Khaṭṭâb (qu'Allah l'agrée) et il est rapporté par Aboû Dâwoud et At-Tirmidhî avec une chaîne [de transmission] authentique, d'après le hadith d'Ibn 'Oumar (qu'Allah l'agrée, lui et son père), que le Prophète ﷺ a dit : <i>« Quiconque jure par autre qu’Allah a certes mécru ou commis un acte de polythéisme. »</i> ^1^",
+          "Et sa parole ﷺ : <i>« Ne dites pas : \" Ce qu'Allah a voulu et qu'untel a voulu ! \", dites : \" Ce qu'Allah a voulu, puis qu’untel a voulu ! »</i> ^2^ Rapporté par Aboû Dâwoud avec une chaîne authentique, d'après Ḥoudhayfah ibn Al-Yamân (qu'Allah l'agrée).",
+          "Ce type de polythéisme n'entraîne pas l'apostasie, ni l'éternité dans le Feu, mais il va à l'encontre de la croyance complète et obligatoire en l'Unicité.",
+          "Quant au troisième type de polythéisme, c’est :",
+          "3 - <b>Le polythéisme caché</b> <i>(Ach-Chirk Al-Khafî)</i>, sa preuve est la parole du Prophète ﷺ: <i>« Ne vous informerai-je pas de ce que je redoute plus pour vous que le Faux-Messie (Al-Masîḥ Ad-Dajjâl) ? - Ils répondirent : Mais si, ô Messager d’Allah ! - Il dit : Le polythéisme caché : l’homme se tient debout, prie et embellit sa prière, parce qu’il sait que quelqu’un le regarde ! »</i>^3^ Rapporté par l'imam Aḥmad dans son Mousnad, d'après Aboû Sa'îd Al-Khoudrî (qu'Allah l'agrée).",
+          "{{p:11}} Il est permis de se contenter de diviser le polythéisme en deux catégories :",
+          "Majeur et mineur, et quant au polythéisme caché, il les couvre tous les deux.",
+          "Il se produit dans le polythéisme majeur, comme le polythéisme des hypocrites qui dissimulent leurs croyances fausses et feignent l'Islam par ostentation et par crainte pour eux-mêmes.",
+          "Et il se produit dans le polythéisme mineur, comme l'ostentation, à l'instar du hadith de Maḥmoûd ibn Labîd Al-Anṣârî mentionné précédemment et le hadith d'Abû Sa'îd également mentionné. Et Allah est le garant de la réussite."
+        ],
+        notes: [
+          ["p. 7, note 1", "Aṣ-Ṣamad : Celui qui se passe de tout et dont rien ni personne ne peut se passer."],
+          ["p. 7, note 2", "Sourate Al-Ikhlâṣ (Le Monothéisme Pur) - Coran : 112."],
+          ["p. 7, note 3", "Sourate Ach-Choûrâ (La Consultation) - Coran : 42/11."],
+          ["p. 8, note 1", "Sourate Al-An'âm (Les Bestiaux) - Coran : 6/88."],
+          ["p. 8, note 2", "Sourate At-Tawbah (Le Repentir) - Coran : 9/17."],
+          ["p. 8, note 3", "Sourate An-Nissâ` (Les Femmes) - Coran : 4/48."],
+          ["p. 8, note 4", "Sourate Al-Mâ`idah (La Table Servie) - Coran : 5/72."],
+          ["p. 9, note 1", "Aḥmad (5/428)."],
+          ["p. 9, note 2", "Al-Boukhârî : Les serments et les vœux (n°6271) ; Mouslim : Les serments (n°1646) ; At-Tirmidhî : Les vœux et les serments (n°1533) ; An-Nassâ'î : Les serments et les vœux (n°3764) ; Aboû Dâwoud : Les serments et les vœux (n°3249) ; Ibn Mâjah : Les expiations (n°2094) ; Aḥmad (1/47) ; Mâlik : Les vœux et les serments (n°1037) ; Ad-Dârimî : Les vœux et les serments (n°2341)."],
+          ["p. 10, note 1", "Al-Boukhârî : L'éthique (n°5757) ; Mouslim : Les serments (n°1646) ; At-Tirmidhî : Les vœux et les serments (n°1535) ; An-Nassâ'î : Les serments et les vœux (n°3766) ; Aboû Dâwoûd : Les serments et les vœux (n°3251) ; Ibn Mâjah: Les expiations (n°2094) ; Aḥmad (2/69) ; Mâlik : Les vœux et les serments (n°1037) ; Ad-Dârimî : Les vœux et les serments (n°2341)."],
+          ["p. 10, note 2", "Aboû Dâwoud : L'éthique (n°4980) ; Aḥmad (5/399)."],
+          ["p. 10, note 3", "Ibn Mâjah : L’ascétisme (n°4204) ; Aḥmad (3/30)."]
+        ] },
+      { preuve: "p. 11",
+        lignes: [
+          "# Leçon 5 : La bienfaisance <i>(Al-Iḥsân)</i>",
+          "Le pilier de la bienfaisance est : que tu adores Allah comme si tu Le voyais et que, même si tu ne Le vois pas, Lui te voit."
+        ] }
     ]
   },
   {
     id: "baz-priere",
     titre: "Ibn Bâz : Les leçons importantes (leçons 6 à 11)",
-    intro: "Texte de la traduction française de « Les leçons importantes pour le commun des musulmans », de l'imam ʿAbd Al-ʿAzîz ibn ʿAbdillâh ibn Bâz (qu'Allah lui fasse miséricorde). Numéros de page du livre indiqués.",
+    intro: INTRO_BAZ,
     livre: true,
     items: [
-      { arabe: "", phonetique: "", preuve: "p. 11", role: "Leçon 6 : Les conditions de la prière\nElles sont au nombre de neuf :\n1. L'Islam\n2. la raison\n3. le discernement\n4. ôter l'impureté\n5. faire disparaître la souillure\n6. couvrir la partie intime du corps (Al-'Awrah)\n7. l'entrée du temps [de la prière]\n8. se tourner vers la Qiblah\n9. l'intention." },
-      { arabe: "", phonetique: "", preuve: "p. 12", role: "Leçon 7 : Les piliers de la prière\nIls sont au nombre de quatorze :\n1. Se tenir debout pour celui qui en est capable\n2. le takbîr d'entrée en prière\n3. la récitation de la sourate : Al-Fâtiḥah (L'Ouverture)\n4. l'inclinaison\n5. le redressement après l'inclinaison\n6. la prosternation sur les sept membres\n7. le relèvement après la prosternation\n8. la position assise entre les deux prosternations\n9. la tranquillité dans [l'accomplissement de] l'ensemble de ces actes\n10. effectuer les piliers dans l'ordre\n11. le dernier Tachahhoud\n12. la position assise pour réciter ce dernier Tachahhoud\n13. la prière sur le Prophète ﷺ\n14. et les deux saluts." },
-{
-            "arabe": "",
-            "phonetique": "",
-            "preuve": "p. 12-13",
-            "role": "Leçon 8 : Les obligations de la prière\nElles sont au nombre de huit :\n1. Tous les takbîr, à l'exception de celui de l'ouverture de prière ;\n2. la parole : « {{ar:سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ}} » (Qu'Allah entende celui qui Le loue ! Sami'a Llâhou liman ḥamidah !) de la part de l'imam et de celui qui prie seul ;\n3. la parole : « {{ar:رَبَّنَا وَلَكَ الْحَمْدُ}} » (Notre Seigneur ! C'est à Toi que la louange appartient ! Rabbanâ wa Laka-l-Ḥamd !) pour tout le monde ;\n4. la parole : « {{ar:سُبْحَانَ رَبِّيَ الْعَظِيمِ}} » (Gloire et Pureté à mon Seigneur le Majestueux ! Soubḥâna rabbiya-l-'Aẓîm !) dans l'inclinaison ;\n5. la parole : « {{ar:سُبْحَانَ رَبِّيَ الْأَعْلَى}} » (Gloire et Pureté à mon Seigneur qui est Le Plus Haut ! Soubḥâna rabbiya-l-A'lâ !) dans la prosternation ;\n6. la parole : « {{ar:رَبِّ اغْفِرْ لِي}} » (Mon Seigneur, pardonne-moi ! Rabbi-ghfir lî !) entre les deux prosternations ;\n7. le premier Tachahhoud ;\n8. et l'assise au cours de celui-ci.",
-            "notes": [
-                  "Note : Faire le Takbîr, c'est proclamer la Grandeur d'Allah en disant : « Allâhou Akbar ! » (Allah est plus Grand que tout !)",
-                  "Note : Le Tachahhoud, c'est la formule que l'on prononce lorsque l'on s'assied la première fois, après deux cycles de prière, ainsi que la deuxième fois si la prière compte trois ou quatre cycles."
-            ]
-      },
-      {
-            "arabe": "",
-            "phonetique": "",
-            "preuve": "p. 13-15",
-            "role": "Leçon 9 : L'explication du Tachahhoud\nC'est le fait de dire :\n{{img:tachahhoud-01d|At-taḥiyyâtou LiLlâhi… Ach-hadou Allâ ilâha illâLlâh, ligne 1}}\n{{img:tachahhoud-01g|At-taḥiyyâtou LiLlâhi… Ach-hadou Allâ ilâha illâLlâh, ligne 1}}\n{{img:tachahhoud-02d|At-taḥiyyâtou LiLlâhi… Ach-hadou Allâ ilâha illâLlâh, ligne 2}}\n{{img:tachahhoud-02g|At-taḥiyyâtou LiLlâhi… Ach-hadou Allâ ilâha illâLlâh, ligne 2}}\n{{img:tachahhoud-03d|At-taḥiyyâtou LiLlâhi… Ach-hadou Allâ ilâha illâLlâh, ligne 3}}\n{{img:tachahhoud-03g|At-taḥiyyâtou LiLlâhi… Ach-hadou Allâ ilâha illâLlâh, ligne 3}}\n- Les salutations sont pour Allah, ainsi que les prières et les bonnes œuvres. Que la paix soit sur toi, ô Prophète ﷺ ! Ainsi que la miséricorde d'Allah et Ses bénédictions. Que la paix soit sur nous, ainsi que sur les vertueux serviteurs d'Allah. J'atteste qu'il n'est de divinité [digne d'adoration] qu'Allah et j'atteste que Mouḥammad est Son serviteur et Son Messager. (At-taḥiyyâtou LiLlâhi waṣ-ṣalawâti waṭ-Ṭayyibât. As-salâmou alayka ayyouhâ-n-nabiyyou wa raḥmatouLlâhi wa Barakâtouh. As-salâmou alaynâ wa alâ ibâdiLlâhi-ṣ-ṣâliḥîn. Ach-hadou Allâ ilâha illâLlâh wa achhadou anna Mouḥammadan abdouhou wa rasoulouh.)\nEnsuite, il prie sur le Prophète et invoque la bénédiction sur lui, en disant :\n{{img:salawat-01d|Allahoumma ṣalli alâ Mouḥammad…, ligne 1}}\n{{img:salawat-01g|Allahoumma ṣalli alâ Mouḥammad…, ligne 1}}\n{{img:salawat-02d|Allahoumma ṣalli alâ Mouḥammad…, ligne 2}}\n{{img:salawat-02g|Allahoumma ṣalli alâ Mouḥammad…, ligne 2}}\n{{img:salawat-03d|Allahoumma ṣalli alâ Mouḥammad…, ligne 3}}\n{{img:salawat-03g|Allahoumma ṣalli alâ Mouḥammad…, ligne 3}}\n- Ô Allah ! Prie sur Mouḥammad, et sur la famille de Mouḥammad, comme Tu as prié sur Ibrâhîm, et sur la famille d'Ibrâhîm, Tu es certes digne de louange et de glorification. Et bénis Mouḥammad, et la famille de Mouḥammad, comme Tu as béni Ibrâhîm, et la famille d'Ibrâhîm, Tu es certes digne de louange et de glorification. (Allahoumma ! ṣalli alâ Mouḥammad, wa 'alâ âli Mouḥammad, kamâ ṣallayta 'alâ Ibrâhîm, wa 'alâ âli Ibrâhîm, innaka ḥamîdoun majîd. Wa bârik 'alâ Mouḥammad, wa 'alâ âli Mouḥammad, kamâ bârakta 'alâ Ibrâhîm, wa 'alâ âli Ibrâhîm, innaka ḥamîdoun majîd.)\nPuis, il cherche refuge auprès d'Allah dans le dernier Tachahhoud contre le châtiment de la Géhenne, le châtiment de la tombe, les tentations de la vie et de la mort, et contre la tentation du Faux-Messie (Al-Masîḥ Ad-Dajjâl) en disant :\n{{img:refuge-01d|Allahoumma innî aoûdhou bika…, ligne 1}}\n{{img:refuge-01g|Allahoumma innî aoûdhou bika…, ligne 1}}\n{{img:refuge-02d|Allahoumma innî aoûdhou bika…, ligne 2}}\n{{img:refuge-02g|Allahoumma innî aoûdhou bika…, ligne 2}}\n- Ô Allah ! Je cherche certes protection auprès de Toi contre le châtiment de la Géhenne, contre le châtiment de la tombe, contre l'épreuve de la vie et de la mort et contre l'épreuve du Faux-Messie (Ad-Dajjâl). (Allahoumma innî aoûdhou bika min adhâbi jahannam, wa min adhâbi-l-Qabr, wa min fitnati-l-maḥiâ wa-l-mamât, wa min charri fitnati-l-massîhi-d-dajjâl !)\nEnsuite, il choisit parmi les invocations ce qu'il souhaite, notamment celles qui ont été rapportées, et parmi lesquelles :\n{{img:invocation-01d|Allahoumma a'innî alâ dhikrika…, ligne 1}}\n{{img:invocation-01g|Allahoumma a'innî alâ dhikrika…, ligne 1}}\n{{img:invocation-02d|Allahoumma a'innî alâ dhikrika…, ligne 2}}\n{{img:invocation-02g|Allahoumma a'innî alâ dhikrika…, ligne 2}}\n{{img:invocation-03d|Allahoumma a'innî alâ dhikrika…, ligne 3}}\n{{img:invocation-03g|Allahoumma a'innî alâ dhikrika…, ligne 3}}\n- Ô Allah ! Aide-moi à T'évoquer, à Te remercier et à T'adorer de la meilleur des manières. Ô Allah ! J'ai certes été injuste envers moi-même, à de nombreuses reprises, et nul ne pardonne les péchés excepté Toi ; pardonne-moi donc d'un pardon de Ta part et fais-moi miséricorde. Tu es certes le Pardonneur, le Très-Miséricordieux. (Allahoumma a'innî 'alâ dhikrika wa choukrika wa ḥousni 'ibâdatik. Allahoumma innî ẓalamtou nafsî ẓoulman kathîrâ, wa lâ yaghfirou-dh-dhounouba illâ ant, faghfir lî maghfiratan min indika wa-r-ḥamnî, innaka anta-l-Ghafourou-r-Raḥîm.)\nConcernant le premier Tachahhoud, il est placé après la double attestation de foi, [avant] la troisième unité de prière dans les prières de la mi-journée (Aẓ-Ẓouhr), du milieu de l'après-midi (Al-'Aṣr), du couchant (Al-Maghrib) et du crépuscule (Al-'Ichâ'). Et si le fidèle prie sur le Prophète, c'est préférable, en raison de la généralité des hadiths à ce sujet ; ensuite, il se lève pour la troisième unité de prière.",
-            "notes": [
-                  "1 Al-Boukhârî, Les funérailles (1311) ; Mouslim, Les mosquées et les endroits de la prière (588) ; At-Tirmidhî, Les invocations (3604) ; An-Nassâ'î, La demande de protection (5513) ; Aboû Dâwoud, La prière (983) ; Ibn Mâjah, L'accomplissement de la prière et la tradition la concernant (909) ; Aḥmad (2/454) ; Ad-Dârimî, La prière (1344)."
-            ]
-      },
-      {
-            "arabe": "",
-            "phonetique": "",
-            "preuve": "p. 15-18",
-            "role": "Leçon 10 : Les actes recommandés de la prière\nParmi eux :\n1 - L'invocation d'ouverture de la prière.\n2 - Placer la paume de la main droite sur la main gauche au-dessus de la poitrine en position debout, avant l'inclinaison et après elle.\n3 - Lever les mains avec les doigts joints et étendus à hauteur des épaules ou des oreilles au moment du premier takbîr, lors de l'inclinaison, en se relevant de celle-ci et en se levant du premier Tachahhoud pour entamer la troisième unité de prière.\n4 - Le fait de dire plus d'une fois : « {{ar:سُبْحَانَ رَبِّيَ الْعَظِيمِ}} » (Soubḥâna rabbîa-l-'Aẓîm ! Gloire et Pureté à mon Seigneur le Majestueux !) dans l'inclinaison, et « {{ar:سُبْحَانَ رَبِّيَ الْأَعْلَى}} » (Soubḥâna rabbîa-l-A'lâ ! Gloire et Pureté à mon Seigneur qui est Le Plus Haut !) dans la prosternation.\n5 - Le fait de dire plus que la parole : « {{ar:رَبَّنَا وَلَكَ الْحَمْدُ}} » (Notre Seigneur ! C'est à Toi que la louange appartient ! Rabbanâ wa Laka-l-Ḥamd !) après s'être relevé de l'inclinaison ; et plus que : « {{ar:رَبِّ اغْفِرْ لِي}} » (Mon Seigneur, pardonne-moi ! Rabbi-ghfir lî !) entre les deux prosternations.\n6 - Garder la tête dans l'axe du dos lors de l'inclinaison.\n7 - Décoller les bras des flancs, le ventre des cuisses et les cuisses des jambes lors de la prosternation.\n8 - Lever les avant-bras du sol au moment de la prosternation.\n9 - Que celui qui prie s'assied sur son pied gauche étendu et qu'il redresse le pied droit durant le premier Tachahhoud ainsi qu'entre les deux prosternations.\n10 - S'asseoir sur son postérieur, durant le dernier Tachahhoud des prières composées de quatre ou trois unités de prière, en mettant le pied gauche sous le tibia de la jambe droite, tout en dressant le pied droit, les orteils dirigés dans le sens de la prière. Cette position s'appelle : (Jalsatou-t-tawarrouk).\n11 - Pointer avec l'index durant le premier et le second Tachahhoud, depuis le moment où l'on s'assied jusqu'à la fin du Tachahhoud, et le bouger lors des invocations.\n12 - Invoquer prière et bénédiction sur Mouḥammad et sur la famille de Mouḥammad, ainsi que sur Ibrâhîm et sur la famille d'Ibrâhîm dans le premier Tachahhoud.\n13 - Invoquer dans le dernier Tachahhoud.\n14 - Réciter à voix haute pendant la prière de l'aube (Al-Fajr), la prière du vendredi, la prière des deux fêtes, la prière pour la demande de pluie, et lors des deux premières unités de prière des prières du couchant (Al-Maghrib) et du crépuscule (Al-'Ichâ').\n15 - Réciter à voix basse durant la prière de la mi-journée (Aẓ-Ẓouhr), du milieu de l'après-midi (Al-'Aṣr), ainsi que lors de la troisième unité de prière de la prière du couchant (Al-Maghrib) et les deux dernières unités de prière de la prière du crépuscule (Al-'Ichâ').\n16 - Lire du Coran davantage que la sourate : Al-Fâtiḥah (L'Ouverture), tout en respectant le reste de ce qui a été relaté comme traditions dans la prière autre que ce que nous avons mentionné. Et parmi cela, il y a ce que peut ajouter le fidèle à la parole : « {{ar:رَبَّنَا وَلَكَ الْحَمْدُ}} » - Notre Seigneur ! C'est à Toi que la louange appartient ! (Rabbanâ wa Laka-l-Ḥamd !) après qu'il se soit redressé de l'inclinaison.\nC'est valable pour l'imam, le fidèle qui suit l'imam, et celui qui prie seul, car cela fait partie de la tradition prophétique. Il y a aussi le fait de poser les mains sur les genoux avec les doigts écartés au moment de l'inclinaison."
-      },
-      {
-            "arabe": "",
-            "phonetique": "",
-            "preuve": "p. 18",
-            "role": "Leçon 11 : Les annulatifs de la prière\nIls sont au nombre de huit :\n1. La parole délibérée, consciemment et en connaissance de cause. Quant à celui qui oublie ou est ignorant, sa prière n'est pas annulée pour cela.\n2. Rire.\n3. Manger.\n4. Boire.\n5. Découvrir la partie du corps qui doit être cachée.\n6. S'écarter considérablement de la direction de la Qiblah.\n7. Effectuer des mouvements inutiles, en grand nombre et successifs pendant la prière.\n8. L'annulation de la pureté rituelle."
-      }
+      { preuve: "p. 11",
+        lignes: [
+          "# Leçon 6 : Les conditions de la prière",
+          "Elles sont au nombre de neuf :",
+          "§1 L'Islam,",
+          "§2 la raison,",
+          "§3 le discernement,",
+          "§4 ôter l'impureté,",
+          "§5 faire disparaître la souillure,",
+          "§6 couvrir la partie intime du corps <i>(Al-'Awrah)</i>,",
+          "§7 l'entrée du temps [de la prière],",
+          "§8 se tourner vers la Qiblah",
+          "§9 et l'intention."
+        ] },
+      { preuve: "p. 12",
+        lignes: [
+          "# Leçon 7 : Les piliers de la prière",
+          "Ils sont au nombre de quatorze :",
+          "§1 Se tenir debout pour celui qui en est capable,",
+          "§2 le takbîr^1^ d'entrée en prière,",
+          "§3 la récitation de la sourate : Al-Fâtiḥah <i>(L'Ouverture)</i>,",
+          "§4 l'inclinaison,",
+          "§5 le redressement après l'inclinaison,",
+          "§6 la prosternation sur les sept membres,",
+          "§7 le relèvement après la prosternation,",
+          "§8 la position assise entre les deux prosternations,",
+          "§9 la tranquillité dans [l'accomplissement de] l'ensemble de ces actes,",
+          "§10 effectuer les piliers dans l'ordre,",
+          "§11 le dernier Tachahhoud^2^,",
+          "§12 la position assise pour réciter ce dernier Tachahhoud,",
+          "§13 la prière sur le Prophète ﷺ,",
+          "§14 et les deux saluts."
+        ],
+        notes: [
+          ["p. 12, note 1", "Note : Faire le Takbîr, c'est proclamer la Grandeur d'Allah en disant : {{ar:اللهُ أَكْبَر}} - Allah est plus Grand que tout ! (Allâhou Akbar !)"],
+          ["p. 12, note 2", "Note : Le Tachahhoud, c'est la formule que l’on prononce lorsque l’on s’assoit la première fois, après deux cycles de prière, ainsi que la deuxième fois si la prière compte trois ou quatre cycles."]
+        ] },
+      { preuve: "p. 12-13",
+        lignes: [
+          "# Leçon 8 : Les obligations de la prière",
+          "Elles sont au nombre de huit :",
+          "§1 Tous les takbîr, à l'exception de celui de l'ouverture de prière;",
+          "§2 la parole : {{ar:سَمِعَ اللهُ لِمَنْ حَمِدَه}} - Qu’Allah entende celui qui Le loue! <i>(sami’a Llâhou Liman Ḥamidah !)</i> de la part de l'imam et de celui qui prie seul ;",
+          "§3 la parole : {{ar:رَبَّنَا وَلَكَ الْحَمْد}} - Notre Seigneur ! C’est à Toi que La louange appartient ! <i>(Rabbanâ Wa Laka-l-Ḥamd !)</i> pour tout le monde ;",
+          "§4 la parole : {{ar:سُبْحَانَ رَبِّيَ العَظِيم}} - Gloire et Pureté à mon Seigneur le Majestueux ! <i>(Soubḥâna rabbîa-l-'Aẓîm!)</i> dans l'inclinaison ;",
+          "§5 la parole : {{ar:سُبْحَانَ رَبِّيَ الْأَعْلَى}} - Gloire et Pureté à mon Seigneur qui est Le Plus Haut ! <i>(Soubḥâna</i> {{p:13}} <i>rabbîa-l-A’lâ !)</i> dans la prosternation ;",
+          "§6 la parole : {{ar:رَبِّ اغْفِرْ لي}} - Mon Seigneur, pardonne-moi ! <i>(Rabbi-ghfir lî)</i> entre les deux prosternations ;",
+          "§7 le premier Tachahhoud ;",
+          "§8 et l'assise au cours de celui-ci."
+        ] },
+      { preuve: "p. 13-15",
+        lignes: [
+          "# Leçon 9 : L'explication du Tachahhoud",
+          "C'est le fait de dire :",
+          "{{inv:tachahhoud}}",
+          "- Les salutations sont pour Allah, ainsi que les prières et les bonnes œuvres. Que la paix soit sur toi, ô Prophète ! Ainsi que la miséricorde d’Allah et Ses bénédictions. Que la paix soit sur nous, ainsi que sur les vertueux serviteurs d’Allah. J’atteste qu’il n’est de divinité [digne d’adoration] qu’Allah et j’atteste que Mouḥammad est Son serviteur et Son Messager. <i>(At-taḥiyyâtou LiLlâhi waṣ-ṣalawâti waṭ-Ṭayyibât. As-salâmou ‘alayka ayyouhâ-n-nabiyyou wa raḥmatouLlâhi wa Barakâtouh. As-salâmou ‘alaynâ wa ‘alâ ‘ibâdiLlâhi-ṣ-ṣâliḥîn. Ach-hadou Allâ ilâha illâLlâh wa ach-hadou anna Mouḥammadan ‘abdouhou wa rasoulouh.)</i>",
+          "Ensuite, il prie sur le Prophète ﷺ et invoque la bénédiction sur lui, en disant :",
+          "{{inv:salawat}}",
+          "{{p:14}} - Ô Allah ! Prie sur Mouḥammad, et sur la famille de Mouḥammad, comme Tu as prié sur Ibrâhîm, et sur la famille d’Ibrâhîm, Tu es certes digne de louange et de glorification. Et bénis Mouḥammad, et la famille de Mouḥammad, comme Tu as béni Ibrâhîm, et la famille d’Ibrâhîm, Tu es certes digne de louange et de glorification. <i>(Allahoumma ! ṣalli ‘alâ Mouḥammad, wa ‘alâ âli Mouḥammad, kamâ ṣallayta ‘alâ Ibrâhîm, wa ‘alâ âli Ibrâhîm, innaka ḥamîdoun majîd. Wa bârik ‘alâ Mouḥammad, wa ‘alâ âli Mouḥammad, kamâ bârakta ‘alâ Ibrâhîm, wa ‘alâ âli Ibrâhîm, innaka ḥamîdoun majîd.)</i>",
+          "Puis, il cherche refuge auprès d'Allah dans le dernier Tachahhoud contre le châtiment de la Géhenne, le châtiment de la tombe, les tentations de la vie et de la mort, et contre la tentation du Faux-Messie <i>(Al-Masîḥ Ad-Dajjâl)</i> en disant :",
+          "{{inv:refuge}}",
+          "- Ô Allah ! Je cherche certes protection auprès de Toi contre le châtiment de la Géhenne, contre le châtiment de la tombe, contre l’épreuve de la vie et de la mort et contre l’épreuve du Faux-Messie <i>(Ad-Dajjâl)</i>. <i>(Allahoumma innî a’oûdhou bika min ‘adhâbi jahannam, wa min ‘adhâbi-l-Qabr, wa min fitnati-l-maḥiâ wa-l-mamât, wa min charri fitnati-l-massîhi-d-dajjâl !)</i> ^1^",
+          "{{p:15}} <i>Ensuite, il choisit parmi les invocations ce qu'il souhaite, notamment celles qui ont été rapportées, et parmi lesquelles :</i>",
+          "{{inv:invocation}}",
+          "- Ô Allah ! Aide-moi à T'évoquer, à Te remercier et à T'adorer de la meilleur des manières. Ô Allah ! J'ai certes été injuste envers moi-même, à de nombreuses reprises, et nul ne pardonne les péchés excepté Toi ; pardonne-moi donc d'un pardon de Ta part et fais-moi miséricorde. Tu es certes le Pardonneur, le Très-Miséricordieux. <i>(Allahoumma a'innî ‘alâ dhikrika wa choukrika wa ḥousni ‘ibâdatik, Allahoumma innî ẓalamtou nafsî ẓoulman kathîrâ, wa lâ yaghfirou-dh-dhounoûba illâ ant, faghfir lî maghfiratan min ‘indika wa-r-rḥamnî, innaka anta-l-Ghafourou-r-Raḥîm)</i>",
+          "Concernant le premier Tachahhoud, il est placé après la double attestation de foi, [avant] la troisième unité de prière dans les prières de la mi-journée <i>(Aẓ-Ẓouhr)</i>, du milieu de l'après-midi <i>(Al-‘Aṣr)</i>, du couchant <i>(Al-Maghrib)</i> et du crépuscule <i>(Al-‘Ichâ`)</i>. Et si le fidèle prie sur le Prophète ﷺ, c'est préférable, en raison de la généralité des hadiths à ce sujet ; ensuite, il se lève pour la troisième unité de prière."
+        ],
+        notes: [
+          ["p. 14, note 1", "Al-Boukhârî, Les funérailles (1311) ; Mouslim, Les mosquées et les endroits de la prière (588) ; At-Tirmidhî, Les invocations (3604) ; An-Nassâ'î, La demande de protection (5513) ; Aboû Dâwoud, La prière (983) ; Ibn Mâjah, L'accomplissement de la prière et la tradition la concernant (909) ; Aḥmad (2/454) ; Ad-Dârimî, La prière (1344)."]
+        ] },
+      { preuve: "p. 15-18",
+        lignes: [
+          "# Leçon 10 : Les actes recommandés de la prière",
+          "Parmi eux :",
+          "1 - L'invocation d'ouverture de la prière.",
+          "{{p:16}} 2 - Placer la paume de la main droite sur la main gauche au-dessus de la poitrine en position debout, avant l'inclinaison et après elle.",
+          "3 - Lever les mains avec les doigts joints et étendus à hauteur des épaules ou des oreilles au moment du premier takbîr, lors de l'inclinaison, en se relevant de celle-ci et en se levant du premier Tachahhoud pour entamer la troisième unité de prière.",
+          "4 - Le fait de dire plus d'une fois : : {{ar:سُبْحَانَ رَبِّيَ العَظِيم}} - Gloire et Pureté à mon Seigneur le Majestueux ! <i>(Soubḥâna rabbîa-l-'Aẓîm!)</i> dans l'inclinaison et : {{ar:سُبْحَانَ رَبِّيَ الْأَعْلَى}} - Gloire et Pureté à mon Seigneur qui est Le Plus Haut ! <i>(Soubḥâna rabbîa-l-A’lâ !)</i> dans la prosternation.",
+          "5 - Le fait de dire plus que la parole : {{ar:رَبَّنَا وَلَكَ الْحَمْد}} - Notre Seigneur ! C’est à Toi que La louange appartient ! <i>(Rabbanâ Wa Laka-l-Ḥamd !)</i> après s'être relevé de l'inclinaison ; et plus que : {{ar:رَبِّ اغْفِرْ لي}} - Mon Seigneur, pardonne-moi ! <i>(Rabbi-ghfir lî)</i> entre les deux prosternations.",
+          "6 - Garder la tête dans l'axe du dos lors de l'inclinaison.",
+          "7 - Décoller les bras des flancs, le ventre des cuisses et les cuisses des jambes lors de la prosternation.",
+          "8 - Lever les avant-bras du sol au moment de la prosternation.",
+          "9 - Que celui qui prie s'assied sur son pied gauche étendu et qu'il redresse le pied droit durant le premier Tachahhoud ainsi qu'entre les deux prosternations.",
+          "{{p:17}} 10 - S'asseoir sur son postérieur, durant le dernier Tachahhoud des prières composées de quatre ou trois unités de prière, en mettant le pied gauche sous le tibia de la jambe droite, tout en dressant le pied droit, les orteils dirigés dans le sens de la prière. Cette position s'appelle : <i>(Jalsatou-t-tawarrouk)</i>.",
+          "11- Pointer avec l'index durant le premier et le second Tachahhoud, depuis le moment où l'on s'assied jusqu'à la fin du Tachahhoud, et le bouger lors des invocations.",
+          "12 - Invoquer prière et bénédiction sur Mouḥammad et sur la famille de Mouḥammad, ainsi que sur Ibrâhîm et sur la famille d'Ibrâhîm dans le premier Tachahhoud.",
+          "13 - Invoquer dans le dernier Tachahhoud.",
+          "14 - Réciter à voix haute pendant la prière de l'aube <i>(Al-Fajr)</i>, la prière du Vendredi, la prière des deux fêtes, la prière pour la demande de pluie, et lors des deux premières unité de prière des prières du couchant <i>(Al-Maghrib)</i> et du crépuscule <i>(Al- 'Ichâ')</i>.",
+          "15 - Réciter à voix basse durant la prière de la mi-journée <i>(Aẓ-Ẓouhr)</i>, du milieu de l'après-midi <i>(Al-‘Aṣr)</i>, ainsi que lors de la troisième unité de prière de la prière du couchant <i>(Al-Maghrib)</i> et les deux dernières unités de prière de la prière du crépuscule <i>(Al-'Ichâ')</i>.",
+          "16 - Lire du Coran davantage que la sourate : Al-Fâtiḥah <i>(L'Ouverture)</i>, tout en respectant le reste de ce qui a été relaté comme traditions dans la prière autre que ce que nous avons mentionné. <i>Et parmi cela, il y a ce que peut ajouter le fidèle à la parole :</i> {{ar:رَبَّنَا وَلَكَ الْحَمْد}} - Notre Seigneur ! C’est {{p:18}} à Toi que La louange appartient ! <i>(Rabbanâ Wa Laka-l-Ḥamd !)</i> après qu'il se soit redressé de l'inclinaison. C'est valable pour l'imam, le fidèle qui suit l'imam, et celui qui prie seul, car cela fait partie de la tradition prophétique. Il y a aussi le fait de poser les mains sur les genoux avec les doigts écartés au moment de l'inclinaison."
+        ] },
+      { preuve: "p. 18",
+        lignes: [
+          "# Leçon 11 : Les annulatifs de la prière",
+          "Ils sont au nombre de huit :",
+          "1 - La parole délibérée, consciemment et en connaissance de cause. Quant à celui qui oublie ou est ignorant, sa prière n'est pas annulée pour cela.",
+          "2 - Rire.",
+          "3 - Manger.",
+          "4 - Boire.",
+          "5 - Découvrir la partie du corps qui doit être cachée.",
+          "6 - S'écarter considérablement de la direction de la Qiblah.",
+          "7 - Effectuer des mouvements inutiles, en grand nombre et successifs pendant la prière.",
+          "8 - L'annulation de la pureté rituelle."
+        ] }
     ]
   },
   {
     id: "baz-ablutions",
     titre: "Ibn Bâz : Les leçons importantes (leçons 12 à 14)",
-    intro: "Texte de la traduction française de « Les leçons importantes pour le commun des musulmans », de l'imam ʿAbd Al-ʿAzîz ibn ʿAbdillâh ibn Bâz (qu'Allah lui fasse miséricorde). Numéros de page du livre indiqués.",
+    intro: INTRO_BAZ,
     livre: true,
     items: [
-      { arabe: "", phonetique: "", preuve: "p. 18-19", role: "Leçon 12 : Les conditions des ablutions\nElles sont au nombre de dix :\n1. L'Islam\n2. la raison\n3. le discernement\n4. l'intention\n5. garder l'intention des ablutions - c'est à dire ne pas décider de les interrompre jusqu'à ce qu'elles soient totalement accomplies\n6. l'interruption de ce qui impose les ablutions\n7. le lavage à l'eau - ou à sec - des parties intimes avant de les accomplir\n8. la pureté de l'eau utilisée et sa licéité\n9. la suppression de ce qui empêche qu'elle arrive à la peau\n10. l'entrée du temps de la prière pour quiconque est constamment en état d'impureté." },
-      { arabe: "", phonetique: "", preuve: "p. 19", role: "Leçon 13 : Les obligations des ablutions\nElles sont au nombre de six :\n1. Laver le visage - se gargariser ainsi qu'aspirer de l'eau par le nez puis l'évacuer en font partie -\n2. laver les mains jusqu'aux coudes compris\n3. essuyer l'ensemble de la tête, notamment les oreilles\n4. laver les pieds jusqu'aux chevilles comprises\n5. respecter l'ordre\n6. et la succession sans interruption.\nIl est recommandé de répéter trois fois le lavage du visage, des mains et des pieds, ainsi que de se gargariser et d'aspirer de l'eau par le nez puis de l'évacuer trois fois, et il n'est obligatoire de le faire qu'une fois ; quant à l'essuyage de la tête, il n'est pas recommandé de le répéter, comme le prouvent les hadiths authentiques." },
-      { arabe: "", phonetique: "", preuve: "p. 19-20", role: "Leçon 14 : Les annulatifs des ablutions\nIls sont au nombre de six :\n1. tout ce qui sort par les deux orifices\n2. toute souillure grossière et impure qui sort du corps\n3. la perte de la raison due au sommeil ou autre\n4. toucher le sexe avec la main, que ce soit par devant ou par derrière, et sans que rien ne s'interpose\n5. manger de la viande de chameau\n6. et l'apostasie de l'Islam, qu'Allah nous préserve de cela ainsi que l'ensemble des musulmans.\nAvertissement important :\nQuant au lavage mortuaire, l'opinion correcte est qu'il n'annule pas les ablutions mineures, et c'est l'avis de la majorité des gens de science, en raison de l'absence de preuve concernant cela. Cependant, si la main du laveur touche le sexe du mort sans que rien ne s'interpose, il doit alors accomplir les ablutions mineures.\nIl est obligatoire de ne toucher les parties intimes du défunt qu'à travers une chose qui s'interpose. De même, toucher une femme n'annule pas les ablutions de manière absolue, que cela soit fait avec désir ou sans désir, selon l'avis le plus correct des savants, tant qu'aucune substance sécrétée ne sort. En effet, le Prophète ﷺ embrassait certaines de ses épouses, ensuite il priait sans renouveler ses ablutions.\nQuant à la parole d'Allah, Gloire et Pureté à Lui, dans les versets des sourates : « Les Femmes » et « La Table Servie » : {{ar:أَوْ لَٰمَسْتُمُ ٱلنِّسَآءَ}} - Ou que vous touchiez les femmes¹. Ce qui est voulu ici par le terme : « Toucher », c'est : « Avoir un rapport sexuel », selon l'opinion la plus correcte des savants ; et c'est l'avis d'Ibn 'Abbâs (qu'Allah l'agrée, lui et son père) ainsi que d'un groupe de prédécesseurs et de successeurs. Et c'est Allah qui est le garant de la réussite.", correction: "Note de l'application : le verset est 5:6. Le livre cite « Coran : 5/46 » pour Al-Mâ'idah dans la note 1 ; texte du livre inchangé.", notes: ["1 Sourate An-Nissâ` (Les Femmes) - Coran : 4/43 ; Sourate Al-Mâ`idah (La Table Servie) – Coran : 5/46."] }
+      { preuve: "p. 18-19",
+        lignes: [
+          "# Leçon 12 : Les conditions des ablutions",
+          "Elles sont au nombre de dix :",
+          "§1 L'Islam,",
+          "§2 la raison,",
+          "§3 le discernement,",
+          "§4 l'intention,",
+          "§5 garder l'intention des ablutions - c'est à dire ne pas décider de les interrompre jusqu'à ce qu'elles soient totalement {{p:19}} accomplies,",
+          "§6 l'interruption de ce qui impose les ablutions,",
+          "§7 le lavage à l'eau - ou à sec - des parties intimes avant de les accomplir,",
+          "§8 la pureté de l'eau utilisée et sa licéité,",
+          "§9 la suppression de ce qui empêche qu'elle arrive à la peau,",
+          "§10 l'entrée du temps de la prière pour quiconque est constamment en état d'impureté."
+        ] },
+      { preuve: "p. 19",
+        lignes: [
+          "# Leçon 13 : Les obligations des ablutions",
+          "Elles sont au nombre de six :",
+          "§1 Laver le visage - se gargariser ainsi qu’aspirer de l'eau par le nez puis l'évacuer en font partie - ;",
+          "§2 laver les mains jusqu'aux coudes compris ;",
+          "§3 essuyer l'ensemble de la tête, notamment les oreilles ;",
+          "§4 laver les pieds jusqu'aux chevilles comprises ;",
+          "§5 respecter l'ordre",
+          "§6 et la succession sans interruption.",
+          "Il est recommandé de répéter trois fois le lavage du visage, des mains et des pieds, ainsi que de se gargariser et d'aspirer de l'eau par le nez puis de l'évacuer trois fois, et il n'est obligatoire de le faire qu'une fois ; quant à l'essuyage de la tête, il n'est pas recommandé de le répéter, comme le prouvent les hadiths authentiques."
+        ] },
+      { preuve: "p. 19-20",
+        lignes: [
+          "# Leçon 14 : Les annulatifs des ablutions",
+          "Ils sont au nombre de six :",
+          "§1 Tout ce qui sort par les deux orifices ;",
+          "§2 toute souillure grossière et impure qui sort du corps ;",
+          "§3 la perte de la raison due au sommeil ou autre ;",
+          "§4 toucher le sexe avec la main, que ce soit par devant ou par derrière, et sans que rien ne s'interpose ;",
+          "§5 manger de la viande de chameau ;",
+          "§6 et l'apostasie de l'Islam, qu'Allah nous préserve de cela {{p:20}} ainsi que l'ensemble des musulmans.",
+          "<b>Avertissement important :</b> Quant au lavage mortuaire, l'opinion correcte est qu'il n'annule pas les ablutions mineures, et c'est l'avis de la majorité des gens de science, en raison de l'absence de preuve concernant cela. Cependant, si la main du laveur touche le sexe du mort sans que rien ne s'interpose, il doit alors accomplir les ablutions mineures.",
+          "Il est obligatoire de ne toucher les parties intimes du défunt qu'à travers une chose qui s'interpose. De même, toucher une femme n'annule pas les ablutions de manière absolue, que cela soit fait avec désir ou sans désir, selon l'avis le plus correct des savants, tant qu'aucune substance sécrétée ne sort. En effet, le Prophète ﷺ embrassait certaines de ses épouses, ensuite il priait sans renouveler ses ablutions.",
+          "Quant à la parole d'Allah , Gloire et Pureté à Lui, dans les versets des sourates : « Les Femmes » et « La Table Servie » : {{v:أَوْ لَامَسْتُمُ النِّسَاءَ|4;5|43;6|entier}} <i>- Ou que vous touchiez les femmes</i>,^1^ Ce qui est voulu ici par le terme : « Toucher », c'est : « Avoir un rapport sexuel », selon l'opinion la plus correcte des savants ; et c'est l'avis d'Ibn 'Abbâs (qu'Allah l'agrée, lui et son père) ainsi que d'un groupe de prédécesseurs et de successeurs. Et c'est Allah qui est le garant de la réussite."
+        ],
+        notes: [
+          ["p. 20, note 1", "Sourate An-Nissâ` (Les Femmes) - Coran : 4/43 ; Sourate Al-Mâ`idah (La Table Servie) – Coran : 5/46."]
+        ],
+        correction: "Note de l'application : la note 1 du livre indique « Coran : 5/46 » pour Al-Mâ'idah, mais ce passage est au verset 5:6. Le texte du livre est laissé tel quel ; l'audio lit bien 5:6." }
     ]
   },
   {
     id: "baz-comportement-fin-de-vie",
     titre: "Ibn Bâz : Les leçons importantes (leçons 15 à 18)",
-    intro: "Texte de la traduction française de « Les leçons importantes pour le commun des musulmans », de l'imam ʿAbd Al-ʿAzîz ibn ʿAbdillâh ibn Bâz (qu'Allah lui fasse miséricorde). Numéros de page du livre indiqués.",
+    intro: INTRO_BAZ,
     livre: true,
     items: [
-{
-            "arabe": "",
-            "phonetique": "",
-            "preuve": "p. 20",
-            "role": "Avertissement important :\nQuant au lavage mortuaire, l'opinion correcte est qu'il n'annule pas les ablutions mineures, et c'est l'avis de la majorité des gens de science, en raison de l'absence de preuve concernant cela. Cependant, si la main du laveur touche le sexe du mort sans que rien ne s'interpose, il doit alors accomplir les ablutions mineures.\nIl est obligatoire de ne toucher les parties intimes du défunt qu'à travers une chose qui s'interpose. De même, toucher une femme n'annule pas les ablutions de manière absolue, que cela soit fait avec désir ou sans désir, selon l'avis le plus correct des savants, tant qu'aucune substance sécrétée ne sort. En effet, le Prophète ﷺ embrassait certaines de ses épouses, ensuite il priait sans renouveler ses ablutions.\nQuant à la parole d'Allah, Gloire et Pureté à Lui, dans les versets des sourates : « Les Femmes » et « La Table Servie » : {{ar:أَوْ لَٰمَسْتُمُ ٱلنِّسَآءَ}} - Ou que vous touchiez les femmes. Ce qui est voulu ici par le terme : « Toucher », c'est : « Avoir un rapport sexuel », selon l'opinion la plus correcte des savants ; et c'est l'avis d'Ibn 'Abbâs (qu'Allah l'agrée, lui et son père) ainsi que d'un groupe de prédécesseurs et de successeurs. Et c'est Allah qui est le garant de la réussite."
-      },
-      {
-            "arabe": "",
-            "phonetique": "",
-            "preuve": "p. 21",
-            "role": "Leçon 15 : Chaque musulman doit se parer des comportements légiférés\nParmi eux, on compte notamment : la véracité, la loyauté, la chasteté, la pudeur, le courage, la générosité, le respect de l'engagement, l'intégrité en s'abstenant de tout ce qu'Allah a interdit, le bon voisinage, l'aide à quiconque est dans le besoin en fonction de sa capacité, ainsi que d'autres comportements que le Livre ou la Tradition prophétique ont prescrits."
-      },
-      {
-            "arabe": "",
-            "phonetique": "",
-            "preuve": "p. 21",
-            "role": "Leçon 16 : S'éduquer selon les bonnes manières islamiques\nParmi elles, on compte notamment : passer le salâm ; être jovial ; manger de la main droite et boire de la même main ; commencer au Nom d'Allah [en disant : {{ar:بِسْمِ اللَّهِ}} - bismiLlâh !] et Le louer à la fin [en disant : {{ar:الْحَمْدُ لِلَّهِ}} - al-Ḥamdoulillâh !], ainsi qu'après avoir éternué ; et souhaiter la miséricorde à celui qui éternue [en lui disant : {{ar:يَرْحَمُكَ اللَّهُ}} - yarḥamouka Llâh !] s'il loue Allah ; visiter le malade ; suivre les funérailles pour la prière et l'enterrement ; les bonnes manières légiférées au moment d'entrer à la mosquée ou à la maison et lorsque l'on en sort, mais aussi lors du voyage ; avec les parents, les proches et les voisins, les grands et les petits ; féliciter pour une naissance ; souhaiter la bénédiction pour un mariage ; présenter ses condoléances en cas de deuil ; et d'autres bonnes manières islamiques relatives à l'habillement, etc."
-      },
-      {
-            "arabe": "",
-            "phonetique": "",
-            "preuve": "p. 22",
-            "role": "Leçon 17 : La mise en garde contre le polythéisme et différents types de péchés\nParmi eux, on compte « les sept destructeurs » qui sont :\n1. Associer qui ou quoi que ce soit à Allah (Ach-chirk) ;\n2. s'adonner à la sorcellerie ;\n3. ôter la vie - qu'Allah a rendue sacrée - sans être en droit de le faire ;\n4. consommer l'intérêt usuraire ;\n5. spolier les biens de l'orphelin ;\n6. fuir le jour de la bataille ;\n7. et porter de fausses accusations contre les croyantes chastes et insouciantes.\nEt parmi eux :\n- désobéir aux parents ; rompre les liens de parenté ; porter de faux témoignages ; les serments mensongers ; nuire au voisin ; être injuste envers les gens en portant atteinte à leurs vies, leurs biens et leur honneur ; la consommation d'alcool ; le jeu de hasard, c'est-à-dire : Al-Maysir ; la médisance ; la calomnie ; et tout ce qu'Allah, à Lui la Puissance et la Grandeur, ou Son Messager ont interdit."
-      },
-      {
-            "arabe": "",
-            "phonetique": "",
-            "preuve": "p. 22",
-            "role": "Leçon 18 : La préparation du défunt, la prière sur lui et son enterrement\nVoici le détail de cela :"
-      },
-      {
-            "arabe": "",
-            "phonetique": "",
-            "preuve": "p. 22",
-            "role": "Premièrement : Faire répéter l'attestation de foi au mourant.\nIl est prescrit de faire répéter l'attestation de foi : « {{ar:لَا إِلَٰهَ إِلَّا اللَّهُ}} » (lâ ilâha illa-l-Llâh : il n'est de divinité [digne d'adoration] qu'Allah) à la personne qui agonise. En raison de la parole du Prophète ﷺ : « {{ar:لَقِّنُوا مَوْتَاكُمْ}} » (Laqqinoû mawtâkoum) : Faites répéter à vos mourants : Il n'est de divinité [digne d'adoration] qu'Allah ! »\nLe sens voulu du terme « Vos mourants » dans ce hadith désigne les agonisants, ceux sur qui apparaissent les signes avant-coureurs de la mort.",
-            "notes": [
-                  "Mouslim : Les funérailles (n°916) ; At-Tirmidhî : Les funérailles (n°976) ; An-Nassâ'î : Les funérailles (n°1826) ; Aboû Dâwoud : Les funérailles (n°3117) ; Ibn Mâjah : Ce qui a été rapporté concernant les funérailles (n°1445) ; Aḥmad (3/3)."
-            ]
-      },
-      {
-            "arabe": "",
-            "phonetique": "",
-            "preuve": "p. 22",
-            "role": "Deuxièmement : Lorsqu'on est certain de sa mort, on ferme ses yeux et on attache sa mâchoire.\nCar c'est ainsi rapporté dans la Tradition prophétique."
-      },
-      {
-            "arabe": "",
-            "phonetique": "",
-            "preuve": "p. 23",
-            "role": "Troisièmement : Le lavage mortuaire du musulman est obligatoire, sauf s'il s'agit d'un martyr mort au combat.\nDans ce cas, on ne le lave pas et on ne prie pas sur lui ; mais il est enterré dans ses vêtements, car le Prophète ﷺ n'a ni lavé les martyrs de Ouḥoud, ni prié sur eux."
-      },
-      {
-            "arabe": "",
-            "phonetique": "",
-            "preuve": "p. 23-24",
-            "role": "Quatrièmement : La description du lavage mortuaire.\nOn couvre ses parties intimes ; ensuite, on le soulève légèrement et presse doucement son ventre ; puis, celui qui lave enroule un tissu ou quelque chose de similaire autour de sa main afin de le nettoyer avec ; ensuite, il lui fait les ablutions comme pour la prière ; puis, il lave sa tête et sa barbe avec de l'eau et du jujubier ou quelque chose de similaire ; ensuite, il lave son côté droit, puis le gauche ; ensuite, il le lave ainsi une deuxième et une troisième fois, passant à chaque fois sa main sur son ventre ; si quelque chose en sort, il le lave et bouche l'endroit avec du coton ou quelque chose de similaire ; si cela ne tient pas, alors avec de l'argile pure, ou avec des moyens médicaux modernes, comme des adhésifs ou similaires.\nOn recommence ses ablutions, et si trois fois ne suffisent pas à le purifier, on augmente à cinq ou sept fois ; puis, on le sèche avec un tissu et parfume les plis de ses articulations ainsi que les endroits de sa prosternation.\nSi tout son corps est parfumé, c'est une bonne chose. On encense ses linceuls avec de l'encens. Si sa moustache ou ses ongles sont longs, on les coupe, mais si on ne le fait pas, il n'y a pas de mal. On ne peigne pas ses cheveux, on ne rase pas son pubis et on ne le circoncit pas, faute de preuve à ce sujet. Quant à la femme, on tresse ses cheveux en trois nattes qu'on laisse tomber derrière elle.",
-            "notes": [
-                  "Mouslim : Les funérailles (n°916) ; At-Tirmidhî : Les funérailles (n°976) ; An-Nassâ'î : Les funérailles (n°1826) ; Aboû Dâwoud : Les funérailles (n°3117) ; Ibn Mâjah : Ce qui a été rapporté concernant les funérailles (n°1445) ; Aḥmad (3/3)."
-            ]
-      },
-      {
-            "arabe": "",
-            "phonetique": "",
-            "preuve": "p. 24-25",
-            "role": "Cinquièmement : La mise en linceul du défunt.\nIl est préférable que l'homme soit enveloppé dans trois linceuls de couleur blanche, sans tunique (Qamîs), ni turban, comme cela fut fait pour le Prophète ﷺ, en les enroulant soigneusement. Cependant, s'il est enveloppé dans une tunique, un pagne et un drap, cela ne pose pas de problème.\nLa femme est enveloppée dans cinq pièces de tissu : une tunique, un voile, un pagne, et deux linceuls. Le petit garçon est enveloppé dans une à trois pièces de tissu. Et la petite fille est enveloppée dans une chemise et deux linceuls.\nLe linceul obligatoire pour tous est un seul vêtement qui recouvre entièrement le défunt. Cependant, si le défunt est en état de sacralisation (Iḥrâm), il doit être lavé avec de l'eau et du jujubier, et enveloppé dans son pagne (Al-Izâr) et le morceau d'étoffe qu'il porte en haut (Ar-Ridâ') ou dans d'autres vêtements, sans couvrir sa tête ni son visage et sans qu'il soit parfumé, car il sera ressuscité au Jour de la Résurrection prononçant la « Talbiyah », comme cela a été authentiquement rapporté dans un hadith du Messager d'Allah ﷺ.\nEt si la personne en état de sacralisation est une femme, alors elle est enveloppée comme quiconque d'autre, mais elle ne doit pas être parfumée et son visage ne doit pas être couvert par un voile (Niqâb) ni ses mains par des gants. Toutefois, son visage et ses mains doivent être couverts par le linceul dans lequel elle est enveloppée, comme cela a précédemment été expliqué concernant la description de l'enveloppement de la femme dans son linceul.",
-            "notes": [
-                  "Note : La « Talbiyah » est la formule que l'on prononce du moment où l'on entre en état de sacralisation pour le Hajj ou la 'Oumrah, jusqu'à celui où l'on voit la Maison Sacrée, la Ka'bah."
-            ]
-      },
-      {
-            "arabe": "",
-            "phonetique": "",
-            "preuve": "p. 25",
-            "role": "Sixièmement : Les personnes les plus en droit de laver le défunt, de prier sur lui et de l'enterrer.\nLes personnes les plus en droit de laver le défunt, de prier sur lui et de l'enterrer sont : celui à qui il a confié son testament, ensuite le père, puis le grand-père, puis du plus proche au plus proche parmi les gens de la famille en ce qui concerne l'homme.\nConcernant le lavage de la femme, celui-ci est effectué par la personne figurant dans le testament, ensuite sa mère, puis sa grand-mère, ensuite par ses parentes les plus proches parmi les femmes. Les époux peuvent également se laver l'un l'autre, car Aboû Bakr Aṣ-Ṣiddîq (qu'Allah l'agrée) a été lavé par son épouse et 'Alî (qu'Allah l'agrée) a lavé son épouse Fâṭimah (qu'Allah l'agrée)."
-      },
-      {
-            "arabe": "",
-            "phonetique": "",
-            "preuve": "p. 26-28",
-            "role": "Septièmement : La description de la prière sur le défunt.\nCelui qui prie sur le défunt fait quatre fois le Takbîr dans la prière. Après le premier, il récite la sourate : Al-Fâtiḥah (L'Ouverture), et s'il y ajoute une sourate courte ou un ou deux versets, c'est bien ; conformément au hadith authentique rapporté à ce sujet par Ibn 'Abbâs (qu'Allah l'agrée, lui et son père). Ensuite, il fait le second Takbîr et prie sur le Prophète ﷺ comme dans le Tachahhoud ; puis, il fait le troisième et dit :\n- Ô Allah ! Pardonne à nos vivants et nos morts, à nos présents et nos absents, à nos jeunes et nos personnes âgées, à nos hommes et nos femmes. Ô Allah ! Celui d'entre nous que Tu maintiens en vie, fais-le vivre conformément à l'Islam ; et celui d'entre nous dont Tu reprends l'âme, fais-le mourir dans la foi. Ô Allah ! Pardonne-lui, fais-lui miséricorde, préserve-le, absous-le [de ses péchés], honore sa venue et élargis son entrée. Lave-le avec de l'eau, de la neige et de la grêle. Purifie-le des péchés comme l'on purifie le vêtement blanc de la saleté. Échange-lui une demeure meilleure que sa demeure et une famille meilleure que sa famille. Fais-le entrer au Paradis, préserve-le du châtiment de la tombe et du châtiment de l'Enfer. Élargis sa tombe et illumine-la-lui. Ô Allah ! Ne nous prive pas de sa récompense et ne nous égare pas après lui. (Allahoumma ghfir liḥayyinâ wa mayyitinâ wa châhidinâ wa ghâ'ibinâ wa ṣaghîrinâ wa kabîrinâ wa dhakarinâ wa ounthânâ ; Allahoumma man aḥyaytahou minnâ fa aḥyihi 'alâ-l-Islâm wa man tawaffaytahou minnâ fatawaffahou 'alâ-l-îmân ; Allahoumma ghfir lahou warḥamhou, wa âfihi wa'fou 'anhou, wa akrim nouzoulah, wa wassi' moudkhalah, waghsilhou bi-l-mâ'i wa-th-thalji wa-l-barad, wa naqqihi mina-l-khaṭâyâ kamâ younaqqâ-th-thawbou-l-abiaḍou mina-d-danas, wa abdilhou dâran khayran min dârihi, wa ahlan khayran min ahlihi, wa adkhilhou-l-jannah, wa a'idhhou min 'adhâbi-l-qabri wa 'adhâbi-n-nâr, wafsaḥ lahou fî qabrihi wa nawwir lahou fîh, Allahoumma lâ taḥrimnâ ajrahou wa lâ touḍillanâ ba'dah.)\n{{img:defunt-01d|Invocation du défunt, ligne 1}}\n{{img:defunt-01g|Invocation du défunt, ligne 1}}\n{{img:defunt-02d|Invocation du défunt, ligne 2}}\n{{img:defunt-02g|Invocation du défunt, ligne 2}}\n{{img:defunt-03d|Invocation du défunt, ligne 3}}\n{{img:defunt-03g|Invocation du défunt, ligne 3}}\n{{img:defunt-04d|Invocation du défunt, ligne 4}}\n{{img:defunt-04g|Invocation du défunt, ligne 4}}\n{{img:defunt-05d|Invocation du défunt, ligne 5}}\n{{img:defunt-05g|Invocation du défunt, ligne 5}}\n{{img:defunt-06d|Invocation du défunt, ligne 6}}\n{{img:defunt-06g|Invocation du défunt, ligne 6}}\n{{img:defunt-07d|Invocation du défunt, ligne 7}}\n{{img:defunt-07g|Invocation du défunt, ligne 7}}\n{{img:defunt-08d|Invocation du défunt, ligne 8}}\nEnsuite, il fait le quatrième Takbîr, puis il effectue un seul salut sur sa droite. Il est recommandé de lever les mains à chaque Takbîr.\nSi le défunt est une femme, on dit : « {{ar:اللَّهُمَّ اغْفِرْ لَهَا}} » (Ô Allah ! Pardonne-lui, à elle...) etc. Si les défunts sont deux, on dit : « {{ar:اللَّهُمَّ اغْفِرْ لَهُمَا}} » (Ô Allah ! Pardonne-leur, à eux deux...) etc. Et s'il y a plus de deux défunts, on dit : « {{ar:اللَّهُمَّ اغْفِرْ لَهُمْ}} » (Ô Allah ! Pardonne-leur...) etc. Enfin, si c'est un enfant en bas âge, il est dit à la place de la demande de pardon : « Ô Allah ! Fais qu'il soit une avance et une épargne pour ses parents, un intercesseur dont l'intercession est exaucée. Ô Allah ! Alourdis par lui leurs balances et augmente par lui leurs récompenses. Fais-le rejoindre les pieux prédécesseurs parmi les croyants et place-le sous la tutelle d'Ibrâhîm (que la paix soit sur lui) et préserve-le par Ta miséricorde du châtiment de la Fournaise. »\n{{img:enfant-01d|Invocation pour l'enfant, ligne 1}}\n{{img:enfant-01g|Invocation pour l'enfant, ligne 1}}\n{{img:enfant-02d|Invocation pour l'enfant, ligne 2}}\n{{img:enfant-02g|Invocation pour l'enfant, ligne 2}}\n{{img:enfant-03d|Invocation pour l'enfant, ligne 3}}\n{{img:enfant-03g|Invocation pour l'enfant, ligne 3}}\nSelon la tradition prophétique, l'imam doit se tenir à la hauteur de la tête de l'homme et, si c'est une femme, au niveau de son bassin ; si la prière est faite sur plusieurs défunts, l'homme sera placé du côté de l'imam, et la femme du côté de la Qiblah.\nS'il y a des enfants avec eux, le garçon est placé [suite à l'homme et] avant la femme, puis la femme, puis la fille. La tête du garçon doit être à la hauteur de la tête de l'homme, et le bassin de la femme à la hauteur de la tête de l'homme. De même, la tête de la fille doit être à la hauteur de la tête de la femme, et son bassin à la hauteur de la tête de l'homme. Tous les fidèles doivent se tenir derrière l'imam, sauf s'il y en a un qui n'a pas trouvé de place derrière l'imam ; dans ce cas, il se tient à sa droite.",
-            "notes": [
-                  "Voir la prière sur le Prophète, comme détaillée au haut de la page 13."
-            ]
-      },
-      {
-            "arabe": "",
-            "phonetique": "",
-            "preuve": "p. 29",
-            "role": "Huitièmement : Description de l'enterrement du défunt.\nIl est prescrit de creuser la tombe jusqu'à la moitié de la hauteur d'un homme et qu'elle contienne un caveau (Laḥd) du côté de la Qiblah. Le défunt doit être placé dans le caveau sur son côté droit, et les nœuds du linceul doivent être dénoués, mais non retirés ; son visage ne doit pas être découvert, que le défunt soit un homme ou une femme. Ensuite, on dispose des briques séchées sur lui, et on les enduit d'argile pour les fixer et le protéger de la terre. Si les briques ne sont pas disponibles, on peut utiliser d'autres matériaux comme des planches, ou des pierres, ou du bois pour le protéger de la terre. Puis, on le recouvre de terre. À ce moment-là, il est recommandé de dire : « Au Nom d'Allah et sur la religion du Messager d'Allah ! » {{ar:بِسْمِ اللَّهِ وَعَلَى مِلَّةِ رَسُولِ اللَّهِ}} (Bismillâh, wa 'alâ millati Rasoûli-Llâh !). La tombe doit être surélevée d'environ un empan. On peut y disposer des cailloux, si possible, puis l'arroser d'eau.\nIl est prescrit aux personnes qui accompagnent le défunt de se tenir auprès de la tombe et d'invoquer Allah en faveur du défunt. Ceci, parce que lorsque le Prophète ﷺ avait terminé l'enterrement, il se tenait debout près de la tombe et disait : « Implorez le pardon pour votre frère, et demandez pour lui l'affermissement, car il est maintenant interrogé. »",
-            "notes": [
-                  "Aboû Dâwoud : Les funérailles (n°3221)."
-            ]
-      },
-      {
-            "arabe": "",
-            "phonetique": "",
-            "preuve": "p. 29",
-            "role": "Neuvièmement : Il est légiféré pour celui qui n'a pas prié sur le défunt de prier sur lui après l'enterrement.\nParce que le Prophète ﷺ a fait cela, à condition que cela soit dans la limite d'un mois ou moins. Si la durée est plus longue que cela, la prière sur la tombe n'est pas légiférée, car il n'a pas été rapporté que le Prophète ﷺ ait prié sur une tombe un mois après l'enterrement du défunt."
-      },
-      {
-            "arabe": "",
-            "phonetique": "",
-            "preuve": "p. 30",
-            "role": "Dixièmement : Il n'est pas permis aux proches du défunt de préparer de la nourriture pour les gens.\nEn raison de la parole de Jarîr ibn 'Abdillâh Al-Bajalî, le noble Compagnon (qu'Allah l'agrée) : « Nous considérions le rassemblement chez la famille du défunt et la préparation du repas après l'enterrement comme faisant partie des lamentations. » Concernant la préparation de nourriture pour eux ou pour leurs invités, cela ne pose pas de problème. Il est recommandé à leurs proches et à leurs voisins de leur préparer de la nourriture.\nEn effet, lorsque le Prophète ﷺ a appris la mort de Ja'far ibn Abî Ṭâlib (qu'Allah l'agrée) en Syrie, il a ordonné à sa famille de préparer de la nourriture pour la famille de Ja'far et il a dit : « Il leur est arrivé ce qui les occupe. » Il n'y a pas de gêne pour les proches du défunt d'inviter leurs voisins ou d'autres personnes à manger de la nourriture qui leur a été offerte, et il n'y a pas de temps limité pour cela selon ce que nous connaissons de la Législation islamique.",
-            "notes": [
-                  "At-Tirmidhî : Les funérailles (n°998) ; Aboû Dâwoud : Les funérailles (n°3132) ; Ibn Mâjah : Ce qui a été rapporté concernant les funérailles (n°1610). Aḥmad avec une bonne chaîne de transmission."
-            ]
-      },
-      {
-            "arabe": "",
-            "phonetique": "",
-            "preuve": "p. 31",
-            "role": "Onzièmement : Il n'est pas permis à une femme de porter le deuil pour un défunt plus de trois jours, excepté s'il s'agit de son mari ou si elle est enceinte.\nIl n'est pas permis à une femme de porter le deuil d'un défunt plus de trois jours, excepté pour son époux, pour lequel elle doit porter le deuil quatre mois et dix jours, sauf si elle est enceinte, auquel cas le deuil dure jusqu'à l'accouchement, conformément à la Tradition authentique du Prophète ﷺ à ce sujet.\nQuant à l'homme, il ne lui est pas permis de porter le deuil pour l'un de ses proches ou autre."
-      },
-      {
-            "arabe": "",
-            "phonetique": "",
-            "preuve": "p. 31-32",
-            "role": "Douzièmement : Il est prescrit pour les hommes de visiter les tombes de temps à autre pour invoquer [Allah] en faveur des défunts, demander la miséricorde pour eux, se rappeler la mort et ce qu'il y a après elle.\nEn raison de la parole du Prophète ﷺ : « Visitez les tombes ; en effet, elles vous rappellent l'au-delà. » Et le Prophète ﷺ enseignait à ses Compagnons, lorsqu'ils visitaient les cimetières, de dire :\n- Que la paix soit sur vous, habitants de ces demeures, croyants et musulmans. Et si Allah le veut, nous vous rejoindrons bientôt. Nous demandons à Allah, pour nous ainsi que pour vous, la préservation et le salut. Qu'Allah fasse miséricorde à ceux qui sont morts avant nous et à ceux qui vont les suivre. (As-salâmou 'aleykoum ahla-d-diyâri mina-l-mou'minîna wa-l-mouslimîn, wa innâ in châ'a-Llâhou bikoum lâḥiqoûn, nas'alou-Llâha lanâ wa lakoumou-l-âfiyah, yarḥamou-Llâhou-l-moustaqdimîna minnâ wa-l-mousta'khirîn.)\nQuant aux femmes, il ne leur est pas permis de visiter les cimetières, car le Messager d'Allah ﷺ a maudit celles qui visitent les tombes. En effet, leur visite pourrait entraîner la tentation et un manque de patience. De même, il ne leur est pas permis de suivre les convois funèbres jusqu'au cimetière, car le Prophète ﷺ leur a interdit cela.\nCependant, la prière mortuaire dans la mosquée ou dans le lieu de prière est légiférée pour les hommes et les femmes.\nCeci est la dernière chose qu'il m'a été facilité de rassembler. Que la prière et le salut d'Allah soient sur notre Prophète Mouḥammad ﷺ, ainsi que sur sa famille et ses Compagnons.",
-            "notes": [
-                  "Mouslim : Les funérailles (n°976) ; An-Nassâ'î : Les funérailles (n°2034) ; Aboû Dâwoud : Les funérailles (n°3234) ; Ibn Mâjah : Ce qui a été rapporté concernant les funérailles (n°1569) ; Aḥmad (2/441). Mouslim : Les funérailles (n°975) ; An-Nassâ'î : Les funérailles (n°2040) ; Ibn Mâjah : Ce qui a été rapporté concernant les funérailles (n°1547) ; Aḥmad (5/353)."
-            ]
-      }
+      { preuve: "p. 21",
+        lignes: [
+          "# Leçon 15 : Chaque musulman doit se parer des comportements légiférés",
+          "Parmi eux, on compte notamment : la véracité, la loyauté, la chasteté, la pudeur, le courage, la générosité, le respect de l'engagement, l'intégrité en s'abstenant de tout ce qu'Allah a interdit, le bon voisinage, l'aide à quiconque est dans le besoin en fonction de sa capacité, ainsi que d'autres comportements que le Livre ou la Tradition prophétique ont prescrits."
+        ] },
+      { preuve: "p. 21",
+        lignes: [
+          "# Leçon 16 : S'éduquer selon les bonnes manières islamiques",
+          "Parmi elles, on compte notamment : passer le salâm ; être jovial ; manger de la main droite et boire de la même main ; commencer au Nom d'Allah [en disant : {{ar:بِسْمِ الله}} - bismiLlâh !] et Le louer à la fin [en disant : {{ar:الْحَمْدُ الله}} - al-Ḥamdoulillâh !], ainsi qu'après avoir éternué ; et souhaiter la miséricorde à celui qui éternue [en lui disant : {{ar:يَرْحَمُكَ الله}} - yarḥamouka Llâh !] s'il loue Allah ; visiter le malade ; suivre les funérailles pour la prière et l'enterrement; les bonnes manières légiférées au moment d'entrer à la mosquée ou à la maison et lorsque l'on en sort ; mais aussi lors du voyage ; avec les parents, les proches et les voisins, les grands et les petits ; féliciter pour une naissance ; souhaiter la bénédiction pour un mariage ; présenter ses condoléances en cas de deuil ; et d'autres bonnes manières islamiques relatives à l'habillement, au déshabillage et au port des chaussures."
+        ],
+        correction: "Note de l'application : le livre imprime « الْحَمْدُ الله » ; la formule s'écrit الْحَمْدُ لِلَّهِ, comme l'indique sa translittération « al-Ḥamdoulillâh ». Le texte du livre est laissé tel quel." },
+      { preuve: "p. 22",
+        lignes: [
+          "# Leçon 17 : La mise en garde contre le polythéisme et différents types de péchés",
+          "Parmi eux, on compte « les sept destructeurs » qui sont :",
+          "§1 Associer qui ou quoi que ce soit à Allah <i>(Ach-chirk)</i> ;",
+          "§2 s'adonner à la sorcellerie ;",
+          "§3 ôter la vie - qu'Allah a rendue sacrée - sans être en droit de le faire ;",
+          "§4 consommer l'intérêt usuraire ;",
+          "§5 spolier les biens de l’orphelin ;",
+          "§6 fuir le jour de la bataille ;",
+          "§7 et porter de fausses accusations contre les croyantes chastes et insouciantes.",
+          "Et parmi eux : désobéir aux parents ; rompre les liens de parenté; porter de faux témoignages ; les serments mensongers ; nuire au voisin ; être injuste envers les gens en portant atteinte à leurs vies, leurs biens et leur honneur ; la consommation d'alcool ; le jeu de hasard - c'est-à-dire : Al-Maysir - ; la médisance ; la calomnie ; et tout ce qu'Allah, à Lui la Puissance et la Grandeur, ou Son Messager ﷺ ont interdit."
+        ] },
+      { preuve: "p. 22",
+        lignes: [
+          "# Leçon 18 : La préparation du défunt, la prière sur lui et son enterrement",
+          "Voici le détail de cela :"
+        ] },
+      { preuve: "p. 22-23",
+        lignes: [
+          "# Premièrement : Faire répéter l'attestation de foi au mourant.",
+          "Il est prescrit de faire répéter l'attestation de foi : {{ar:لَا إِلـٰهَ إِلَّا الله}} - il n'est de divinité [digne d'adoration] qu'Allah <i>(lâ ilâha illa-l-Llâh)</i> à la personne qui agonise. En raison de la parole du Prophète ﷺ :{{ar:لَقِّنوا مَوْتاكُمْ لَا إِلـٰهَ إِلَّا الله}} « Faites répéter à vos mourants : Il n'est de divinité [digne d'adoration] qu'Allah ! »^1^ Le sens voulu du terme: « Vos mourants » dans ce hadith désigne les agonisants, ceux {{p:23}} sur qui apparaissent les signes avant-coureurs de la mort."
+        ],
+        notes: [
+          ["p. 23, note 1", "Mouslim : Les funérailles (n°916) ; At-Tirmidhî : Les funérailles (n°976) ; An-Nassâ'î : Les funérailles (n°1826) ; Aboû Dâwoud : Les funérailles (n°3117) ; Ibn Mâjah : Ce qui a été rapporté concernant les funérailles (n°1445) ; Aḥmad (3/3)."]
+        ] },
+      { preuve: "p. 23",
+        lignes: [
+          "# Deuxièmement : Lorsqu'on est certain de sa mort, on ferme ses yeux et on attache sa mâchoire",
+          "Car c'est ainsi rapporté dans la Tradition prophétique."
+        ] },
+      { preuve: "p. 23",
+        lignes: [
+          "# Troisièmement : Le lavage mortuaire du musulman est obligatoire sauf s'il s'agit d'un martyr mort au combat",
+          "Dans ce cas, on ne le lave pas et on ne prie pas sur lui ; mais il est enterré dans ses vêtements, car le Prophète ﷺ n'a ni lavé les martyrs de Ouḥoud, ni prié sur eux."
+        ] },
+      { preuve: "p. 23-24",
+        lignes: [
+          "# Quatrièmement : La description du lavage mortuaire",
+          "On couvre ses parties intimes ; ensuite, on le soulève légèrement et presse doucement son ventre ; puis, celui qui lave enroule un tissu ou quelque chose de similaire autour de sa main afin de le nettoyer avec ; ensuite, il lui fait les ablutions comme pour la prière ; puis, il lave sa tête et sa barbe avec de l'eau et du jujubier ou quelque chose de similaire ; ensuite, il lave son côté droit, puis le gauche ; ensuite, il le lave ainsi une deuxième et une troisième fois, passant à chaque fois sa main sur son ventre ; si quelque chose en sort, il le lave et bouche l'endroit avec du coton ou quelque chose de similaire ; si cela ne tient pas, alors avec de l'argile pure, ou avec des moyens médicaux modernes, comme des adhésifs ou similaires.",
+          "{{p:24}} On recommence ses ablutions, et si trois fois ne suffisent pas à le purifier, on augmente à cinq ou sept fois ; puis, on le sèche avec un tissu et parfume les plis de ses articulations ainsi que les endroits de sa prosternation. Si tout son corps est parfumé, c'est une bonne chose. On encense ses linceuls avec de l'encens. Si sa moustache ou ses ongles sont longs, on les coupe, mais si on ne le fait pas, il n'y a pas de mal. On ne peigne pas ses cheveux, on ne rase pas son pubis et on ne le circoncit pas, faute de preuve à ce sujet. Quant à la femme, on tresse ses cheveux en trois nattes qu'on laisse tomber derrière elle."
+        ] },
+      { preuve: "p. 24-25",
+        lignes: [
+          "# Cinquièmement : La mise en linceul du défunt",
+          "Il est préférable que l'homme soit enveloppé dans trois linceuls de couleur blanche, sans tunique <i>(Qamîs)</i>, ni turban - comme cela fut fait pour le Prophète ﷺ - en les enroulant soigneusement. Cependant, s'il est enveloppé dans une tunique, un pagne et un drap, cela ne pose pas de problème.",
+          "La femme est enveloppée dans cinq pièces de tissu : une tunique, un voile, un pagne, et deux linceuls. Le petit garçon est enveloppé dans une à trois pièces de tissu. Et la petite fille est enveloppée dans une chemise et deux linceuls.",
+          "Le linceul obligatoire pour tous est un seul vêtement qui recouvre entièrement le défunt. Cependant, si le défunt est en état de sacralisation <i>(Iḥrâm)</i>, il doit être lavé avec de l'eau et du jujubier, et enveloppé dans son pagne <i>(Al-Izâr)</i> et le morceau d'étoffe qu'il porte en haut <i>(Ar-Ridâ')</i> ou {{p:25}} dans d'autres vêtements, sans couvrir sa tête ni son visage et sans qu'il soit parfumé, car il sera ressuscité au Jour de la Résurrection prononçant la « Talbiyah »^1^, comme cela a été authentiquement rapporté dans un hadith du Messager d'Allah ﷺ. Et si la personne en état de sacralisation est une femme, alors elle est enveloppée comme quiconque d'autre, mais elle ne doit pas être parfumée et son visage ne doit pas être couvert par un voile <i>(Niqâb)</i> ni ses mains par des gants. Toutefois, son visage et ses mains doivent être couverts par le linceul dans lequel elle est enveloppée, comme cela a précédemment été expliqué concernant la description de l'enveloppement de la femme dans son linceul."
+        ],
+        notes: [
+          ["p. 25, note 1", "Note : At-Talbiyah, c'est la formule que l'on prononce du moment où l'on entre en état de sacralisation pour le Hajj ou la 'Oumrah, jusqu'à celui où l'on voit la Maison Sacrée, la Ka'bah."]
+        ] },
+      { preuve: "p. 25",
+        lignes: [
+          "# Sixièmement : Les personnes les plus en droit de laver le défunt, de prier sur lui et de l'enterrer",
+          "Les personnes les plus en droit de laver le défunt, de prier sur lui et de l'enterrer sont : celui à qui il a confié son testament, ensuite le père, puis le grand-père, puis du plus proche au plus proche parmi les gens de la famille en ce qui concerne l'homme.",
+          "Concernant le lavage de la femme, celui-ci est effectué par la personne figurant dans le testament, ensuite sa mère, puis sa grand-mère, ensuite par ses parentes les plus proches parmi les femmes. Les époux peuvent également se laver l'un l'autre, car Aboû Bakr Aṣ-Ṣiddîq (qu'Allah l'agrée) a été lavé par son épouse et 'Alî (qu'Allah l'agrée) a lavé son épouse Fâṭimah (qu'Allah l'agrée)."
+        ] },
+      { preuve: "p. 26-28",
+        lignes: [
+          "# Septièmement : La description de la prière sur le défunt",
+          "Celui qui prie sur le défunt fait quatre fois le Takbîr^1^ dans la prière. Après le premier, il récite la sourate : Al-Fâtiḥah (L'Ouverture), et s'il y ajoute une sourate courte ou un ou deux versets, c'est bien ; conformément au hadith authentique rapporté à ce sujet par Ibn 'Abbâs (qu'Allah l'agrée, lui et son père). Ensuite, il fait le second Takbîr et prie sur le Prophète ﷺ comme dans le Tachahhoud ^2^ ; puis, il fait le troisième et dit :",
+          "{{inv:defunt}}",
+          "- Ô Allah ! Pardonne à nos vivants et nos morts, à nos présents et nos absents, à nos jeunes et nos personnes âgées, à nos hommes et nos femmes. Ô Allah ! Celui d’entre nous que Tu maintiens en vie, fais le vivre conformément à l’Islam ; et celui d’entre nous dont Tu reprends l’âme, fais le mourir dans la foi. Ô Allah ! {{p:27}} Pardonne lui, fais lui miséricorde, préserve le, absous le [de ses péchés], honore sa venue et élargis son entrée. Lave le avec de l'eau, de la neige et de la grêle. Purifie le des péchés comme l'on purifie le vêtement blanc de la saleté. Échange lui une demeure meilleure que sa demeure et une famille meilleure que sa famille. Fais le entrer au Paradis, préserve le du châtiment de la tombe et du châtiment de l'Enfer. Élargis sa tombe et illumine la lui. Ô Allah ! Ne nous prive pas de sa récompense et ne nous égare pas après lui. <i>(Allahoumma ghfir liḥayyinâ wa mayyitinâ wa châhidinâ wa ghâ`ibinâ wa ṣaghîrinâ wa kabîrinâ wa dhakarinâ wa ounthânâ ; Allahoumma man aḥiyaytahou minnâ fa aḥiyyhi ‘alâ-l-Islâm wa man tawaffaytahou minnâ fatawaffahou ‘alâ-l-îmân ; Allahoumma ghfir lahou warḥamhou, wa ‘âfihi wa’fou ‘anhou, wa akrim nouzoulah, wa wassi’ moudkhalah, waghsilhou bi-l-mâ`i wa-th-thalji wa-l-barad, wa naqqihi mina-l-khaṭâyâ kamâ younaqqâ-th-thawbou-l-abiaḍou mina-d-danas, wa abdilhou dâran khayran min dârihi, wa ahlan khayran min ahlihi, wa adkhilhou-l-jannah, wa a’idhhou min ‘adhâbi-l-qabri wa ‘adhâbi-n-nâr, wafsaḥ lahou fî qabrihi wa nawwir lahou fîh, Allahoumma lâ taḥrimnâ ajrahou wa lâ touḍillanâ ba’dah).</i>",
+          "Ensuite, il fait le quatrième Takbîr, puis il effectue un seul salut sur sa droite.",
+          "Il est recommandé de lever les mains à chaque Takbîr. Si le défunt est une femme, on dit : {{ar:اللَّهُمَّ اغْفِرْ لَهَا}} « Ô Allah ! Pardonne-lui (à elle)... » etc. Si les défunts sont deux, on dit : {{ar:اللَّهُمَّ اغْفِرْ لَهُما}} « Ô Allah ! Pardonne-leur (à eux deux... » etc. Et s'il y a plus de deux défunts, on dit : {{ar:اللَّهُمَّ اغْفِرْ لَهُمْ}} {{p:28}} « Ô Allah ! Pardonne-leur... » etc. Enfin, si c'est un enfant en bas âge, il est dit à la place de la demande de pardon :",
+          "{{inv:enfant}}",
+          "- Ô Allah ! Fais qu'il soit une avance et une épargne pour ses parents, un intercesseur dont l'intercession est exaucée. Ô Allah ! Alourdis par lui leurs balances et augmente par lui leurs récompenses. Fais le rejoindre les pieux prédécesseurs parmi les croyants et place le sous la tutelle d'Ibrâhîm (que la paix soit sur lui) et préserve le par Ta miséricorde du châtiment de la Fournaise.",
+          "Selon la tradition prophétique, l'imam doit se tenir à la hauteur de la tête de l'homme et, si c'est une femme, au niveau de son bassin ; si la prière est faite sur plusieurs défunts, l'homme sera placé du côté de l'imam, et la femme du côté de la Qiblah.",
+          "S'il y a des enfants avec eux, le garçon est placé [suite à l'homme et] avant la femme, puis la femme, puis la fille. La tête du garçon doit être à la hauteur de la tête de l'homme, et le bassin de la femme à la hauteur de la tête de l'homme. De même, la tête de la fille doit être à la hauteur de la tête de la femme, et son bassin à la hauteur de la tête de l'homme. Tous les fidèles doivent se tenir derrière l'imam, sauf s'il y en a un qui n'a pas trouvé de place derrière l'imam, dans ce cas, il se tient à sa droite."
+        ],
+        notes: [
+          ["p. 26, note 1", "Voir page 11, note n°15."],
+          ["p. 26, note 2", "Voir la prière sur le Prophète ﷺ, comme détaillée depuis le haut de la page 13."]
+        ],
+        correction: "Note de l'application : la note 1 du livre renvoie à la « page 11, note n°15 » ; dans cette édition, l'explication du Takbîr est à la page 12, note 1." },
+      { preuve: "p. 29",
+        lignes: [
+          "# Huitièmement : description de l’enterrement du défunt",
+          "Il est prescrit de creuser la tombe jusqu'à la moitié de la hauteur d'un homme et qu'elle contienne un caveau <i>(Laḥd)</i> du côté de la Qiblah. Le défunt doit être placé dans le caveau sur son côté droit, et les nœuds du linceul doivent être dénoués, mais non retirés ; son visage ne doit pas être découvert, que le défunt soit un homme ou une femme. Ensuite, on dispose des briques séchées sur lui, et on les enduit d'argile pour les fixer et le protéger de la terre. Si les briques ne sont pas disponibles, on peut utiliser d'autres matériaux comme des planches, ou des pierres, ou du bois pour le protéger de la terre. Puis, on le recouvre de terre. À ce moment-là, il est recommandé de dire : {{ar:بِسْمِ الله وَعَلى مِلَّةِ رَسولِ الله}} - Au Nom d’Allah et sur la religion du Messager d’Allah <i>(BismiLlâh, wa 'alâ millati Rasoûli-Llâh !)</i>. La tombe doit être surélevée d'environ un empan. On peut y disposer des cailloux, si possible, puis l'arroser d'eau.",
+          "Il est prescrit aux personnes qui accompagnent le défunt de se tenir auprès de la tombe et d'invoquer Allah en faveur du défunt. Ceci, parce que lorsque le Prophète ﷺ avait terminé l'enterrement, il se tenait debout près de la tombe et disait : <i>« Implorez le pardon pour votre frère, et demandez pour lui l'affermissement, car il est maintenant interrogé. »</i> ^1^"
+        ],
+        notes: [
+          ["p. 29, note 1", "Aboû Dâwoud : Les Funérailles (n°3221)."]
+        ] },
+      { preuve: "p. 30",
+        lignes: [
+          "# Neuvièmement : il est légiféré pour celui qui n'a pas prié sur le défunt de prier sur lui après l'enterrement",
+          "Parce que le Prophète ﷺ a fait cela à condition que cela soit dans la limite d'un mois ou moins. Si la durée est plus longue que cela, la prière sur la tombe n'est pas légiférée, car il n'a pas été rapporté que le Prophète ﷺ ait prié sur une tombe un mois après l'enterrement du défunt."
+        ] },
+      { preuve: "p. 30-31",
+        lignes: [
+          "# Dixièmement : Il n'est pas permis aux proches du défunt de préparer de la nourriture pour les gens",
+          "En raison de la parole de Jarîr ibn ʽAbdiLlâh Al Bajalî, le noble Compagnon (qu'Allah l'agrée) : <i>« Nous considérions le rassemblement chez la famille du défunt et la préparation du repas après l'enterrement comme faisant partie des lamentations. »</i> ^1^",
+          "Concernant la préparation de nourriture pour eux ou pour leurs invités, cela ne pose pas de problème. Il est recommandé à leurs proches et à leurs voisins de leur préparer de la nourriture.",
+          "En effet, lorsque le Prophète ﷺ a appris la mort de Jaʽfar ibn Abî Ṭâlib (qu'Allah l'agrée) en Syrie, il a ordonné à sa famille de préparer de la nourriture pour la famille de Jaʽfar et il a dit : <i>« Il leur est arrivé ce qui les occupe. »</i> ^2^",
+          "Il n’y a pas de gêne pour les proches du défunt d’inviter leurs voisins ou d’autres personnes à manger de la {{p:31}} nourriture qui leur a été offerte, et il n’y a pas de temps limité pour cela selon ce que nous connaissons de la Législation [Islamique]."
+        ],
+        notes: [
+          ["p. 30, note 1", "Rapporté par l'imam Aḥmad avec une bonne chaîne [de transmission]."],
+          ["p. 30, note 2", "At-Tirmidhî : Les funérailles (n°998) ; Aboû Dâwoud : Les funérailles (n°3132); Ibn Mâjah : Ce qui a été rapporté concernant les funérailles (n°1610)."]
+        ] },
+      { preuve: "p. 31",
+        lignes: [
+          "# Onzièmement : Il n'est pas permis à une femme de porter le deuil pour un défunt plus de trois jours, excepté s'il s'agit de son mari ou si elle est enceinte",
+          "Il n'est pas permis à une femme de porter le deuil d'un défunt plus de trois jours, excepté pour son époux, pour lequel elle doit porter le deuil quatre mois et dix jours, sauf si elle est enceinte, auquel cas le deuil dure jusqu'à l'accouchement, conformément à la Tradition authentique du Prophète ﷺ à ce sujet.",
+          "Quant à l'homme, il ne lui est pas permis de porter le deuil pour l'un de ses proches ou autre."
+        ] },
+      { preuve: "p. 31-32",
+        lignes: [
+          "# Douzièmement : Il est prescrit pour les hommes de visiter les tombes de temps à autre pour invoquer [Allah] en faveur des défunts, demander la miséricorde pour eux, se rappeler la mort et ce qu'il y a après elle",
+          "En raison de la parole du Prophète ﷺ : <i>« Visitez les tombes ;</i> <i>en effet, elles vous rappellent l'au-delà. »</i>^1^",
+          "Et le Prophète ﷺ enseignait à ses Compagnons, lorsqu'ils visitaient les cimetières, de dire :",
+          "{{p:32}} {{inv:tombes}}",
+          "- Que la paix soit sur vous, habitants de ces demeures, croyants et musulmans. Et si Allah le veux, nous vous rejoindrons bientôt. Nous demandons à Allah, pour nous ainsi que pour vous, la préservation et le salut. Qu'Allah fasse miséricorde à ceux qui sont morts avant nous et à ceux qui vont les suivre.^1^ <i>(As-salâmou ‘aleikoum ahla-d-diyâri mina-l-mou`minîna wa-l-mouslimîn, wa innâ in châ`a-Llâhou bikoum lâḥiqoûn, nas`alou-Llâha lanâ wa lakoumou-l-‘âfiyah, yarḥamou-Llâhou-l-moustaqdimîna minnâ wa-l-mousta`khirîne.)</i>",
+          "Quant aux femmes, il ne leur est pas permis de visiter les cimetières, car le Messager d'Allah ﷺ a maudit celles qui visitent les tombes. En effet, leur visite pourrait entraîner la tentation et un manque de patience. De même, il ne leur est pas permis de suivre les convois funèbres jusqu'au cimetière, car le Prophète ﷺ leur a interdit cela. Cependant, la prière mortuaire dans la mosquée ou dans le lieu de prière est légiférée pour les hommes et les femmes.",
+          "Ceci est la dernière chose qu'il m'a été facilité de rassembler.",
+          "Que la prière et le salut d’Allah soient sur notre Prophète Mouḥammad, ainsi que sur sa famille et ses Compagnons."
+        ],
+        notes: [
+          ["p. 31, note 1", "Mouslim : Les funérailles (n°976) ; An-Nassâ'î : Les funérailles (n°2034) ; Aboû Dâwoud : Les funérailles (n°3234) ; Ibn Mâjah : Ce qui a été rapporté concernant les funérailles (n°1569) ; Aḥmad (2/441)."],
+          ["p. 32, note 1", "Mouslim : Les funérailles (n°975) ; An-Nassâ'î : Les funérailles (n°2040) ; Ibn Mâjah : Ce qui a été rapporté concernant les funérailles (n°1547) ; Aḥmad (5/353)."]
+        ] }
     ]
   }
 ];
@@ -3684,20 +3922,62 @@ $("#gridDuas").addEventListener("click", (e) => {
 /* ---------- Savoir ---------- */
 const urlsCoran = (c) => c.versets.map((n) => urlVerset({ numSourate: c.sourate, numVerset: n }));
 
+/* Écoute de versets cités : « sourate », « versets » (11 ou 1-4) ; basmala : la joue avant. */
+function ecouteCoran(sourate, versets, texte, basmala = false) {
+  const [a, b = a] = String(versets).split("-").map(Number);
+  const c = { sourate: Number(sourate), versets: Array.from({ length: b - a + 1 }, (_, i) => a + i) };
+  return `<span class="lv-ecoute" data-coran="${c.sourate}:${c.versets.join(",")}"${basmala ? " data-basmala" : ""}>${boutonAudio("savoir", urlsCoran(c)[0], "Écouter " + texte, "small")}<span>${esc(texte)}</span></span>`;
+}
+
+function enLigneLivre(t) {
+  return t
+    .replace(/\{\{p:(\d+)\}\}/g, '<span class="lv-page">p. $1</span>')
+    .replace(/ﷺ/g, "<bdi>ﷺ</bdi>")
+    .replace(/\^(\d)\^/g, "<sup>$1</sup>")
+    .replace(/\{\{ar:(.*?)\}\}/g, '<bdi class="lv-ar" lang="ar" dir="rtl">$1</bdi>')
+    .replace(/\{\{v:(.*?)\|(.*?)\|(.*?)\|(.*?)\}\}/g, (_, texte, s, v, note) => {
+      const vs = v.split(";"), partiel = note === "entier";
+      return `<span class="lv-verset"><span class="ar" lang="ar" dir="rtl">﴿ ${texte} ﴾</span><span class="lv-ecoutes">${s.split(";").map((x, i) => ecouteCoran(x, vs[i], x + ":" + vs[i])).join("")}${partiel ? '<span class="lv-partiel">Le livre cite un passage ; l\'audio lit le verset entier.</span>' : ""}</span></span>`;
+    })
+    .replace(/\{\{inv:(\w+)\}\}/g, (_, nom) => `<span class="lv-inv" dir="rtl" role="img" aria-label="Texte arabe de l'invocation, image du livre ; traduction et translittération juste après">${INV_BAZ[nom].map((l, i) => `<img src="savoir-img/ibn-baz/${nom}-${String(i + 1).padStart(2, "0")}.png" width="${l}" height="${INV_BAZ.hauteur}" alt="" loading="lazy">`).join(" ")}</span>`);
+}
+
+/* Texte sans balises, pour la recherche. */
+const texteLivre = (it) => !it.lignes ? "" : [...it.lignes, ...(it.notes || []).map((n) => n[1])].join(" ")
+  .replace(/\{\{(?:p|inv):.*?\}\}|<\/?[bi]>|\^\d\^|(^| )(?:§\d+|[#%~]+) /g, " ").replace(/\{\{\w+:(.*?)(?:\|.*?)?\}\}/g, "$1").replace(/ +/g, " ");
+
+function itemLivre(it) {
+  const lignes = it.lignes.map((l) => {
+    const m = l.match(/^(#|%%|%|~~|~|§(\d+)) /);
+    const t = enLigneLivre(m ? l.slice(m[0].length) : l);
+    if (!m) return `<p>${t}</p>`;
+    if (m[1] === "#") return `<h3>${t}</h3>`;
+    if (m[2]) return `<p class="lv-num" data-n="${m[2]}">${t}</p>`;
+    return `<p class="${{ "%%": "lv-basmala", "%": "lv-centre", "~": "lv-vers", "~~": "lv-vers droite" }[m[1]]}">${t}</p>`;
+  }).join("");
+  return `
+      <li class="livre-item">
+        ${lignes}
+        ${it.sourates ? `<div class="lv-sourates"><p>Écouter ces sourates, basmala comprise :</p><div>${it.sourates.map(([n, nb, nom]) => ecouteCoran(n, "1-" + nb, n + ". " + nom, n !== 1)).join("")}</div></div>` : ""}
+        ${it.correction ? `<p class="fiche-corr">⚠️ ${arIso(it.correction)}</p>` : ""}
+        ${it.notes ? `<details class="lv-notes"><summary>Notes du livre (${it.notes.length})</summary>${it.notes.map(([ref, n]) => `<p><b>${ref} :</b> ${enLigneLivre(n)}</p>`).join("")}</details>` : ""}
+        <p class="fiche-preuve">📖 ${esc(it.preuve)}</p>
+      </li>`;
+}
+
 function carteSavoir(f) {
   return `
   <article class="card rounded-2xl p-5 flex flex-col gap-3 min-w-0" data-fiche="${f.id}">
     <h2 class="dua-titre">${esc(f.titre)}</h2>
     <div class="sig rounded-2xl" style="padding:16px 18px;min-height:0"><p>${esc(f.intro)}</p></div>
-    <ol>${f.items.map((it, i) => `
+    <ol>${f.items.map((it, i) => f.livre ? itemLivre(it) : `
       <li class="fiche-item">
         <span class="fiche-n num">${i + 1}</span>
         <div class="min-w-0">
           <p class="fiche-nom"><span class="ar" lang="ar">${esc(it.arabe)}</span><span class="ph">${esc(it.phonetique)}</span></p>
-          ${f.livre ? (esc(it.role).split("\n").map((ln) => { const t = ln.replace(/\{\{ar:(.*?)\}\}/g, '<span lang="ar" dir="rtl" style="font-family:\'Amiri\',\'Scheherazade New\',serif;font-size:1.5em">$1</span>').replace(/\{\{img:([^|]+)\|([^}]*)\}\}/g, '<img class="fiche-img" src="savoir-img/ibn-baz/$1.png" alt="$2" loading="lazy">'); return /^(Leçon \d+ :|Avertissement|(Premièrement|Deuxièmement|Troisièmement|Quatrièmement|Cinquièmement|Sixièmement|Septièmement|Huitièmement|Neuvièmement|Dixièmement|Onzièmement|Douzièmement) :)/.test(ln) ? '<p style="font-weight:700;margin:12px 0 4px">' + t + '</p>' : /^\d+\. /.test(ln) ? '<p style="padding-left:1.8em;text-indent:-1.8em;margin:2px 0">' + t + '</p>' : '<p style="margin:8px 0">' + t + '</p>'; }).join("")) : "<p>" + esc(it.role) + "</p>"}
+          <p>${esc(it.role)}</p>
           <p class="fiche-preuve">📖 ${esc(it.preuve)}</p>
           ${it.correction ? `<p class="fiche-corr">⚠️ ${esc(it.correction)}</p>` : ""}
-          ${it.notes ? `<details class="fiche-notes"><summary>Notes du livre</summary>${it.notes.map((n) => `<p>${esc(n)}</p>`).join("")}</details>` : ""}
         </div>
         <span data-item="${i}">${it.coran ? boutonAudio("savoir", urlsCoran(it.coran)[0], "Écouter le verset " + it.coran.sourate + ":" + it.coran.versets.join("-"), "small") : ""}</span>
       </li>`).join("")}
@@ -3712,6 +3992,14 @@ function rendreSavoir() {
 $("#gridSavoir").addEventListener("click", (e) => {
   const btn = e.target.closest("[data-audio]");
   if (!btn) return;
+  const cite = btn.closest("[data-coran]");
+  if (cite) {
+    const [s, vs] = cite.dataset.coran.split(":");
+    const url = urlsCoran({ sourate: Number(s), versets: vs.split(",").map(Number) });
+    if ("basmala" in cite.dataset) url.unshift(urlVerset({ numSourate: 1, numVerset: 1 }));
+    jouer(btn, { url });
+    return;
+  }
   const f = SAVOIR.find((x) => x.id === btn.closest("[data-fiche]").dataset.fiche);
   const it = f.items[Number(btn.closest("[data-item]").dataset.item)];
   jouer(btn, { url: urlsCoran(it.coran), texte: it.arabe });
@@ -5447,7 +5735,7 @@ function resultatsRecherche(q) {
     if (norm(texte).includes(q)) res.push({ cat: "duas", titre: d.titre, phon: d.phonetique, texte: d.francais || d.conclusion || "", go: "duas" });
   }
   for (const f of SAVOIR) {
-    const texte = [f.titre, f.intro, ...f.items.map((it) => [it.arabe, it.phonetique, it.role, it.preuve, it.correction || ""].join(" "))].join(" ");
+    const texte = [f.titre, f.intro, ...f.items.map((it) => [it.arabe, it.phonetique, it.role, texteLivre(it), it.preuve, it.correction || ""].join(" "))].join(" ");
     if (norm(texte).includes(q)) res.push({ cat: "savoir", titre: f.titre, texte: f.intro, go: "savoir", fiche: f.id });
   }
   for (const r of OMRA) {
