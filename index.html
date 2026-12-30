@@ -785,6 +785,16 @@
   </aside>
   <div id="sommaireOmra" class="flex flex-wrap gap-2 mb-6" role="group" aria-label="Rites de la Omra"></div>
   <div id="gridOmra" class="grid gap-6"></div>
+  <section class="mt-14" aria-labelledby="h-lieux-omra">
+    <h2 id="h-lieux-omra" class="dua-titre mb-2">Lieux à visiter pendant l'Omra</h2>
+    <p class="muted text-sm mb-6 max-w-3xl">Deux catégories sont distinguées : « Recommandé par un texte » (une parole du Prophète ﷺ ou un verset encourage cet acte) et « Visite historique » (lieu important de l'histoire, sans acte recommandé par un texte). Les références sont données ; quand une information n'a pas pu être sourcée, c'est indiqué.</p>
+    <div id="gridLieuxOmra" class="grid gap-6 sm:grid-cols-2"></div>
+  </section>
+  <section class="mt-14" aria-labelledby="h-lieux-hajj">
+    <h2 id="h-lieux-hajj" class="dua-titre mb-2">Lieux du Hajj</h2>
+    <p class="muted text-sm mb-6 max-w-3xl">Ces lieux sont ceux où se déroulent les rites du Hajj, à des dates précises. Ce ne sont pas des visites libres : on s'y rend au moment des rites.</p>
+    <div id="gridLieuxHajj" class="grid gap-6 sm:grid-cols-2"></div>
+  </section>
 </main>
 </div>
 
@@ -3470,6 +3480,82 @@ const OMRA = [
     ] }
 ];
 
+/* Lieux de l'Omra et du Hajj. Chaque entrée : statut ("Recommandé par un texte" ou "Visite historique"), faits, références. */
+const LIEUX_OMRA = [
+  { nom: "Mosquée de Quba", ville: "Médine", statut: "Recommandé par un texte",
+    faits: "La première mosquée fondée à Médine. Allah dit : « une mosquée fondée sur la piété dès le premier jour » (Coran 9:108).",
+    sources: "Coran 9:108 ; Sunan Ibn Majah 1412 (hadith de Sahl ibn Hunayf, grade hasan selon Darussalam et 'Alî Za'î)",
+    texte: "Le hadith dit que celui qui se purifie chez lui puis vient prier à la mosquée de Quba a la récompense d'une 'Omra. Le texte ne précise pas le nombre de rak'at." },
+  { nom: "Mont Uhud", ville: "Médine", statut: "Visite historique",
+    faits: "Lieu de la bataille d'Uhud (3 de l'Hégire). Le Prophète ﷺ a dit : « Uhud est une montagne qui nous aime et que nous aimons. »",
+    sources: "Sahih al-Bukhari 4083 (parole sur Uhud) ; Sahih al-Bukhari 4042 (prière du Prophète ﷺ pour les martyrs d'Uhud, huit ans après)",
+    texte: "Il n'y a pas de rite particulier à accomplir sur le mont Uhud. Les textes rapportent la prière du Prophète ﷺ pour les martyrs." },
+  { nom: "Cimetière d'al-Baqi'", ville: "Médine", statut: "Recommandé par un texte",
+    faits: "Cimetière où reposent de nombreux Compagnons. Le Prophète ﷺ y allait et saluait ses habitants.",
+    sources: "Sahih Muslim 974 (salutation aux habitants des tombes)",
+    texte: "Le texte recommande de saluer les morts en disant : « Que la paix soit sur vous, demeure d'un peuple croyant. »" },
+  { nom: "Rawda", ville: "Mosquée du Prophète, Médine", statut: "Recommandé par un texte",
+    faits: "Espace entre la maison du Prophète ﷺ et sa chaire, dans la mosquée du Prophète.",
+    sources: "Sahih al-Bukhari 1196 ; Sahih Muslim 1391",
+    texte: "Le Prophète ﷺ a dit : « Ce qui est entre ma maison et ma chaire est un jardin parmi les jardins du Paradis. » Le texte décrit le lieu ; il n'y a pas de rite particulier à y accomplir selon ce hadith." },
+  { nom: "Badr", ville: "Près de Médine", statut: "Visite historique",
+    faits: "Lieu de la bataille de Badr, la première grande bataille de l'islam.",
+    sources: "Coran 3:123 (« Allah vous a soutenus à Badr alors que vous étiez faibles »)",
+    texte: "Le verset rappelle ce secours divin. Aucun texte ne recommande d'acte précis sur ce lieu." },
+  { nom: "Grotte de Hira, mont de la Révélation (Jabal an-Nour)", ville: "La Mecque", statut: "Visite historique",
+    faits: "Sur le mont Jabal an-Nour, la grotte de Hira est le lieu où fut révélé le premier verset du Coran. Elle se trouve au sommet, environ 5 km au nord-est de la Grande Mosquée.",
+    sources: "Sahih al-Bukhari 3 (récit d'Aïcha sur le début de la révélation)",
+    texte: "Je n'ai pas trouvé de texte qui recommande d'y monter comme acte d'adoration." },
+  { nom: "Puits de Rawha", ville: "Route de Médine", statut: "Visite historique",
+    faits: "Puits situé près de la colline de Rawha, sur la route de Médine.",
+    sources: "Aucun hadith authentique sur un acte recommandé au puits (hadithanswers.com, qui signale des chaînes faibles pour les récits sur la colline et la mosquée de Rawha)",
+    texte: "À visiter comme lieu historique seulement. Aucun acte recommandé n'est sourcé." },
+  { nom: "Musée du Messager et Musée de la Révélation", ville: "Médine et La Mecque", statut: "Visite historique",
+    faits: "Musées consacrés à la vie du Prophète ﷺ et à la révélation.",
+    sources: "Non sourcé : je n'ai pas pu vérifier les détails des musées.",
+    texte: "Visite culturelle, sans rite. À compléter avec les horaires et la présentation officielle." },
+  { nom: "Vallée de Nou'man (Wadi an-Nu'man)", ville: "Près de La Mecque", statut: "Visite historique",
+    faits: "Vallée près de La Mecque, au sud d'Arafat, selon un article de presse saoudien.",
+    sources: "Non sourcé : aucun hadith trouvé ; source de localisation : article d'al-Madina (presse, sans référence d'ouvrage).",
+    texte: "Visite historique seulement. Aucun acte recommandé sourcé." }
+];
+
+const LIEUX_HAJJ = [
+  { nom: "Mina", ville: "Près de La Mecque", statut: "Recommandé par un texte",
+    faits: "Lieu où les pèlerins passent les nuits des jours de Tashriq, et où se fait la lapidation des Jamarât (la grande Jamra le jour de l'Aïd).",
+    sources: "Sahih Muslim 1218 (description du Hajj du Prophète ﷺ, hadith de Jabir)",
+    texte: "Le hadith décrit la lapidation des Jamarât et le séjour à Mina pendant les jours du Hajj." },
+  { nom: "'Arafat", ville: "Près de La Mecque", statut: "Recommandé par un texte",
+    faits: "Plaine où se tient la station d'Arafat, le 9 de Dhû l-Hijja.",
+    sources: "Jami' at-Tirmidhi 889 (« Le Hajj, c'est 'Arafat ») ; Sunan Abî Dâwûd 1949",
+    texte: "La station à 'Arafat est le pilier principal du Hajj. Le pèlerin y invoque Allah jusqu'au coucher du soleil." },
+  { nom: "Muzdalifa (Mash'ar al-Haram)", ville: "Entre 'Arafat et Mina", statut: "Recommandé par un texte",
+    faits: "Lieu où les pèlerins passent la nuit du 9 au 10 de Dhû l-Hijja, après 'Arafat.",
+    sources: "Coran 2:198 (« invoquez Allah auprès du Mash'ar al-Haram ») ; Sahih Muslim 1218",
+    texte: "Le verset ordonne d'invoquer Allah auprès du Mash'ar al-Haram, c'est-à-dire à Muzdalifa." },
+  { nom: "Jamarât", ville: "Mina", statut: "Recommandé par un texte",
+    faits: "Trois piliers (petite, moyenne et grande Jamra) symbolisant la lapidation de Satan.",
+    sources: "Sahih Muslim 1218 (description de la lapidation par le Prophète ﷺ)",
+    texte: "Les pèlerins lancent sept cailloux sur chaque pilier pendant les jours de Tashriq, selon la description du hadith." }
+];
+
+function carteLieu(l) {
+  return `
+  <article class="card rounded-2xl p-5 flex flex-col gap-3 min-w-0">
+    <p class="theme-tag">${esc(l.statut)}</p>
+    <h3 class="dua-titre">${esc(l.nom)}</h3>
+    <p class="muted text-sm">${esc(l.ville)}</p>
+    <p class="text-sm">${esc(l.faits)}</p>
+    <p class="text-sm">${esc(l.texte)}</p>
+    <p class="dua-note mt-1">Sources : ${esc(l.sources)}</p>
+  </article>`;
+}
+
+function rendreLieux() {
+  $("#gridLieuxOmra").innerHTML = LIEUX_OMRA.map(carteLieu).join("");
+  $("#gridLieuxHajj").innerHTML = LIEUX_HAJJ.map(carteLieu).join("");
+}
+
 /* Récitateurs disponibles (fichiers mp3 verset par verset sur everyayah.com). */
 const RECITATEURS = [
   { nom: "Abdul Rahman Al-Sudais",        base: "https://everyayah.com/data/Abdurrahmaan_As-Sudais_192kbps/" },
@@ -5705,6 +5791,7 @@ function carteOmra(r, ri) {
 function rendreOmra() {
   $("#sommaireOmra").innerHTML = OMRA.map((r) => `<button class="chip rounded-full px-3 py-1.5 text-sm" type="button" data-omra="${r.id}">${esc(r.court)}</button>`).join("");
   $("#gridOmra").innerHTML = OMRA.map(carteOmra).join("");
+  rendreLieux();
 }
 
 $("#sommaireOmra").addEventListener("click", (e) => {
