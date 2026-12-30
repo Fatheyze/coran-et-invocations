@@ -1,7 +1,7 @@
 /* Son des mots du vocabulaire et des racines. Clé : mot affiché, voyelles comprises. Valeur :
    « sourate_verset_position » = le même mot, récité seul (quran.com) ; « xxx.mp3 » = voix enregistrée d'Iqra (alphabet/audio/homme et femme).
-   « x/xx/fichier.wav » = voix d'un locuteur arabe, Wikimedia Commons (page du fichier : commons.wikimedia.org/wiki/File:fichier.wav), licence CC BY-SA, projet Lingua Libre :
-   Zinou2go, Spotless Mind1988, Fjmustak, Rashed Aljahdali, Al-jahbaḏ, Fenakhay, Zakaria Mimouni, Kareem et Raghda (Akbarali), Shahjina, Khalil.rantissi.
+   « x/xx/fichier.wav » = voix d'un locuteur arabe, Wikimedia Commons (page du fichier : commons.wikimedia.org/wiki/File:fichier.wav), licence CC BY-SA ou CC BY selon le fichier, projet Lingua Libre :
+   Zinou2go, Spotless Mind1988, Fjmustak, Rashed Aljahdali, Al-jahbaḏ, Fenakhay, Zakaria Mimouni, Kareem (Akbarali), Shahjina ; et deux fichiers « Ar-… » (Nhaily Mustapha et Vion Nicolas ; Kyrillosmorgan).
    Exceptions voulues : كُلّ, دُنْيَا et آخِرَة gardent leur récitation d'origine, dans une forme voisine du mot.
    N'ajouter un mot que si l'enregistrement dit exactement ce mot, finale comprise. Mot absent d'ici : voix de l'appareil. */
 const MOTS_AUDIO = {
@@ -476,7 +476,7 @@ const MOTS_AUDIO = {
 "قَدَرَ": "d/dc/LL-Q13955_(ara)-Zinou2go-قَدَرَ.wav",
 "مَلَكَ": "2/23/LL-Q13955_(ara)-Zinou2go-مَلَكَ.wav",
 "رَدَّ": "b/b5/LL-Q13955_(ara)-Spotless_Mind1988-رَدَّ.wav",
-"مَاتَ": "2/26/LL-Q13955_(ara)-Zinou2go-مَاتَ.wav",
+"مَاتَ": "b/b6/LL-Q13955_(ara)-Spotless_Mind1988-مَاتَ.wav",
 "جَرَى": "a/ab/LL-Q13955_(ara)-Spotless_Mind1988-جَرَى.wav",
 "أَدْخَلَ": "c/cf/LL-Q13955_(ara)-Spotless_Mind1988-أَدْخَلَ.wav",
 "أَنْزَلَ": "9/9f/LL-Q13955_(ara)-Spotless_Mind1988-أَنْزَلَ.wav",
@@ -492,10 +492,8 @@ const MOTS_AUDIO = {
 "رَكَّبَ": "e/e7/LL-Q13955_(ara)-Spotless_Mind1988-رَكَّبَ.wav",
 "تَرْكِيب": "0/00/LL-Q13955_(ara)-Zinou2go-تَرْكِيب.wav",
 "قَاتِل": "2/2e/LL-Q13955_(ara)-Zinou2go-قَاتِل.wav",
-"قَتِيل": "f/f1/LL-Q13955_(ara)-Zinou2go-قَتِيْل.wav",
 "قَتَّلَ": "4/4b/LL-Q13955_(ara)-Zinou2go-قَتَّلَ.wav",
 "تَقَاتَلَ": "3/32/LL-Q13955_(ara)-Spotless_Mind1988-تَقَاتَلَ.wav",
-"مَلِك": "4/40/LL-Q13955_(ara)-Zinou2go-مَلِك.wav",
 "عَاقِل": "8/85/LL-Q13955_(ara)-Spotless_Mind1988-عَاقِل.wav",
 "مَعْقُول": "5/52/LL-Q13955_(ara)-Zinou2go-مَعْقُوْل.wav",
 "مَرِضَ": "9/9f/LL-Q13955_(ara)-Zinou2go-مَرِضَ.wav",
@@ -518,7 +516,6 @@ const MOTS_AUDIO = {
 "سَارَ": "b/bd/LL-Q13955_(ara)-Spotless_Mind1988-سَارَ.wav",
 "مَدْخَل": "1/17/LL-Q13955_(ara)-Al-jahbaḏ-مَدْخَل.wav",
 "وَلَّدَ": "2/2b/LL-Q13955_(ara)-Spotless_Mind1988-وَلَّدَ.wav",
-"خَبَر": "3/38/LL-Q13955_(ara)-Zinou2go-خَبَر.wav",
 "خَبِير": "9/9b/LL-Q13955_(ara)-Zinou2go-خَبِيْر.wav",
 "أَخْبَرَ": "1/19/LL-Q13955_(ara)-Spotless_Mind1988-أَخْبَرَ.wav",
 "أَخْبَار": "e/e1/LL-Q13955_(ara)-Zakaria_Mimouni-أَخْبَار.wav",
@@ -530,8 +527,6 @@ const MOTS_AUDIO = {
 "تَظَاهَرَ": "0/00/LL-Q13955_(ara)-Zinou2go-تَظَاهَرَ.wav",
 "نَظَّرَ": "1/1a/LL-Q13955_(ara)-Zinou2go-نَظَّرَ.wav",
 "نَظَرِيَّة": "7/7c/LL-Q13955_(ara)-Zinou2go-نَظَرِيَّة.wav",
-"صِدْق": "7/78/LL-Q13955_(ara)-Zinou2go-صِدْق.wav",
-"صَادَقَ": "0/05/LL-Q13955_(ara)-Zinou2go-صَادَقَ.wav",
 "أَعْرَبَ": "d/d3/LL-Q13955_(ara)-Spotless_Mind1988-أَعْرَبَ.wav",
 "فِعْل": "5/54/Ar-فِعْل.ogg",
 "فَاعِل": "0/09/LL-Q13955_(ara)-Spotless_Mind1988-فَاعِل.wav",
@@ -553,7 +548,6 @@ const MOTS_AUDIO = {
 "تَبَادُل": "c/c5/LL-Q13955_(ara)-Al-jahbaḏ-تَبَادُل.wav",
 "مَنْطِق": "a/af/LL-Q13955_(ara)-Zinou2go-مَنْطِق.wav",
 "سَابِق": "b/ba/LL-Q13955_(ara)-Al-jahbaḏ-سَابِق.wav",
-"مَجَاز": "5/5c/LL-Q13955_(ara)-Zinou2go-مَجَاز.wav",
 "حَصَلَ": "f/fc/LL-Q13955_(ara)-Spotless_Mind1988-حَصَلَ.wav",
 "حَاصِل": "2/22/LL-Q13955_(ara)-Spotless_Mind1988-حَاصِل.wav",
 "وَعَى": "e/e6/LL-Q13955_(ara)-Spotless_Mind1988-وَعَى.wav",
@@ -567,7 +561,6 @@ const MOTS_AUDIO = {
 "مُحَاسَبَة": "9/99/LL-Q13955_(ara)-Zinou2go-مُحَاسَبَة.wav",
 "قَطَعَ": "e/e4/LL-Q13955_(ara)-Zinou2go-قَطَعَ.wav",
 "وَرَاء": "b/bd/LL-Q13955_(ara)-Rashed_Aljahdali-وراء.wav",
-"حَوْل": "d/d0/LL-Q13955_(ara)-Zinou2go-حول.wav",
 "ذَات": "7/7b/LL-Q13955_(ara)-Zinou2go-ذات.wav",
 "آل": "5/5b/LL-Q13955_(ara)-Zakaria_Mimouni-آل.wav",
 "حِين": "7/72/LL-Q13955_(ara)-Zinou2go-حين.wav",
@@ -604,7 +597,6 @@ const MOTS_AUDIO = {
 "نِسْبَة": "c/c7/LL-Q13955_(ara)-Zinou2go-نسبة.wav",
 "اِنْتِحَار": "f/f1/LL-Q13955_(ara)-Fjmustak-انتحار.wav",
 "مَغِيب": "2/2e/LL-Q13955_(ara)-Shahjina-مغيب.wav",
-"حُرْمَة": "e/ec/LL-Q13955_(ara)-Raghda_(Akbarali)-حرمة.wav",
 "مُحَادَثَات": "e/ed/LL-Q13955_(ara)-Zinou2go-محادثات.wav",
 "أَعْلَنَ": "d/de/LL-Q13955_(ara)-Zinou2go-أعلن.wav",
 "حُضُور": "1/19/LL-Q13955_(ara)-Fjmustak-حضور.wav",
@@ -650,14 +642,11 @@ const MOTS_AUDIO = {
 "مَوْسُوعَة": "f/fd/LL-Q13955_(ara)-Fjmustak-موسوعة.wav",
 "شَرِكَة": "8/81/LL-Q13955_(ara)-Zinou2go-شركة.wav",
 "حَبِيب": "1/12/LL-Q13955_(ara)-Zinou2go-حبيب.wav",
-"مِنْطَقَة": "8/81/LL-Q13955_(ara)-Zinou2go-منطقة.wav",
 "خُرُوج": "4/46/LL-Q13955_(ara)-Fjmustak-خروج.wav",
 "فَرِيد": "6/6f/LL-Q13955_(ara)-Rashed_Aljahdali-فريد.wav",
-"أَسْكَنَ": "1/1e/LL-Q13955_(ara)-Fenakhay-أسكن.wav",
 "إِدَارَة": "5/50/LL-Q13955_(ara)-Zinou2go-إدارة.wav",
 "كَامِل": "b/b3/LL-Q13955_(ara)-Fjmustak-كامل.wav",
 "مَسْؤُول": "a/a2/LL-Q13955_(ara)-Zinou2go-مسؤول.wav",
-"عَاشَ": "5/5f/LL-Q13955_(ara)-Khalil.rantissi-عاش.wav",
 "حِمَايَة": "c/c8/LL-Q13955_(ara)-Zinou2go-حماية.wav",
 "نِظَام": "6/60/LL-Q13955_(ara)-Zinou2go-نظام.wav",
 "تَنْظِيم": "4/4d/LL-Q13955_(ara)-Zinou2go-تنظيم.wav",
