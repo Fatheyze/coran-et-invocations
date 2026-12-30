@@ -180,12 +180,12 @@ const Vocab = (() => {
     const run = S.playAll = { stop: false };
     btn.classList.add('on');
     btn.lastChild.textContent = 'Arrêter la lecture';
-    const cards = $$('.vb-card');
-    for (let k = 0; k < S.theme.words.length; k++) {
+    const cards = $$('.vb-card'), words = S.theme.words; // gardés : S.theme est vidé si l'on quitte le thème pendant l'écoute
+    for (let k = 0; k < words.length; k++) {
       if (run.stop) break;
       const el = cards[k];
       if (el) { el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); el.classList.add('playing'); }
-      await sayWord(S.theme.words[k], el);
+      await sayWord(words[k], el);
       if (el) el.classList.remove('playing');
       await sleep(450);
     }

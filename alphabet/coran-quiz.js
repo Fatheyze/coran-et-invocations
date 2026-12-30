@@ -37,7 +37,9 @@ const CoranQuiz = {
     const r = this.run;
     if (r.q && r.q.i === r.i) return r.q;
     const v = r.picks[r.i];
-    const others = shuffle(r.data.filter(x => x !== v)).slice(0, this.OPTIONS - 1);
+    // Un verset répété (refrain) ne doit pas donner deux propositions identiques
+    const vus = new Set([v.fr]);
+    const others = shuffle(r.data).filter(x => !vus.has(x.fr) && vus.add(x.fr)).slice(0, this.OPTIONS - 1);
     r.q = { i: r.i, verset: v, options: shuffle([v, ...others]) };
     return r.q;
   },
@@ -70,7 +72,7 @@ const CoranQuiz = {
   show(opts = {}) {
     const app = $('#app');
     app.replaceChildren();
-    const back = h('a', { class: 'lf-back', href: '#/coran/' + opts.n + '' }, '← Sourate');
+    const back = h('a', { class: 'lf-back', href: '#/coran/' + (opts.n || this.run.n) }, '← Sourate');
     if (opts.loading) { put(app, h('div', { class: 'cq-page' }, back, h('p', null, 'Chargement…'))); return; }
     if (opts.error) {
       put(app, h('div', { class: 'cq-page' }, back, h('p', null, opts.few ? 'Pas assez de versets pour ce quiz.' : 'Impossible de charger cette sourate.')));
