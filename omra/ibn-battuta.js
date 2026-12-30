@@ -24,15 +24,17 @@
     { id: "damas", partie: "mecque", date: "9 août 1326", lieu: "Damas", titre: "Ramadan à Damas",
       texte: "Il arrive à Damas, où il passe le mois de Ramadan à étudier auprès des savants de la ville. Puis il rejoint la grande caravane syrienne du pèlerinage, qui descend vers le Hedjaz à travers le désert." },
     { id: "medine", partie: "mecque", date: "Automne 1326", lieu: "Médine", titre: "Quatre jours à Médine",
-      texte: "La caravane fait halte à Médine. Il passe quatre jours dans la mosquée du Prophète ﷺ, à prier et à rendre visite à sa tombe et à celles de ses compagnons." },
+      texte: "La caravane fait halte à Médine. Il passe quatre jours dans la mosquée du Prophète ﷺ, à prier et à rendre visite à sa tombe et à celles de ses compagnons.",
+      omra: { vers: "lieuxOmra", label: "Voir les lieux de Médine" } },
     { id: "ihram", partie: "mecque", date: "1326", lieu: "Dhû l-Hulayfa", titre: "L'ihram au miqât des gens de Médine",
       texte: "En quittant Médine, la caravane s'arrête à Dhû l-Hulayfa, le miqât de ceux qui viennent de Médine. Il y retire ses vêtements cousus, fait ses ablutions, revêt les deux pièces de l'ihram et commence la talbiya, qu'il répète jusqu'à La Mecque.",
       omra: { rite: "ihram", label: "Voir le rite 1 : Al-Ihram" } },
     { id: "kaaba", partie: "mecque", date: "1326", lieu: "La Mecque", titre: "Devant la Ka'ba",
       texte: "Entré à La Mecque, il accomplit les rites décrits dans cet onglet : les sept tours autour de la Ka'ba en commençant par la Pierre noire, la prière derrière le Maqâm Ibrâhîm, l'eau de Zamzam, puis les sept trajets entre Safa et Marwa. Sa Rihla décrit longuement la Ka'ba, la Mosquée sacrée et ses portes.",
       omra: { rite: "tawaf", label: "Voir le rite 2 : At-Tawaf et le sa'y" } },
-    { id: "hajj", partie: "mecque", date: "Novembre 1326", lieu: "'Arafa, Mina", titre: "Son premier pèlerinage",
-      texte: "Il accomplit le Hajj avec la station à 'Arafa, la nuit à Muzdalifa et les jours de Mina. Le but de son voyage est atteint : il a 22 ans. Mais il ne rentre pas : il part avec la caravane d'Irak." },
+    { id: "hajj", partie: "mecque", date: "Novembre 1326", lieu: "'Arafat, Minâ", titre: "Son premier pèlerinage",
+      texte: "Il accomplit le Hajj avec la station à 'Arafat, la nuit à Muzdalifa et les jours de Minâ. Le but de son voyage est atteint : il a 22 ans. Mais il ne rentre pas : il part avec la caravane d'Irak.",
+      omra: { vers: "lieuxHajj", label: "Voir les lieux du Hajj" } },
     { id: "perse", partie: "monde", date: "1326-1327", lieu: "Irak et Perse", titre: "Bagdad, Ispahan, Chiraz",
       texte: "Il traverse l'Irak (Najaf, Bassora, Bagdad) et la Perse (Ispahan, Chiraz, Tabriz), puis revient à La Mecque pour un deuxième pèlerinage en 1327." },
     { id: "sejour", partie: "monde", date: "1327-1330", lieu: "La Mecque", titre: "Vivre près de la Maison sacrée",
@@ -99,7 +101,7 @@
       const pied = el("div", "flex flex-wrap justify-end items-center gap-2 mt-4");
       if (e.omra) {
         pied.append(bouton("🕋 " + e.omra.label, () => {
-          document.querySelector(`#gridOmra [data-fiche="${e.omra.rite}"]`)?.scrollIntoView({ block: "start", behavior: "smooth" });
+          (e.omra.vers ? document.getElementById(e.omra.vers) : document.querySelector(`#gridOmra [data-fiche="${e.omra.rite}"]`))?.scrollIntoView({ block: "start", behavior: "smooth" });
         }));
       }
       pied.append(bouton("▶ Écouter", (ev) => parler(ev.currentTarget, e.titre + ". " + e.texte)));
@@ -146,9 +148,7 @@
     const lien = el("button", "chip rounded-full px-3 py-1.5 text-sm", "🧭 Le voyage d'Ibn Battûta");
     lien.type = "button";
     lien.addEventListener("click", () => sec.scrollIntoView({ block: "start", behavior: "smooth" }));
-    const zoneLien = el("div", "flex flex-wrap gap-2 -mt-3 mb-6");
-    zoneLien.append(lien);
-    $("#sommaireOmra")?.after(zoneLien);
+    $("#sommaireOmra")?.append(lien);
 
     rendreParties();
     rendreEtapes();
