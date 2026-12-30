@@ -142,6 +142,10 @@
   .bt-etape::before { content: ""; position: absolute; left: -21px; top: 24px; width: 12px; height: 12px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px var(--bg); }
   .bt-date { font-size: 12px; font-weight: 700; color: var(--gold-strong); border: 1px solid var(--gold); background: var(--gold-soft); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
   #battuta, #lieuxOmra, #lieuxHajj, .lieu, #gridOmra > article { scroll-margin-top: 90px; }
+  .lieu-defile { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+  .lieu-photo { flex: 0 0 100%; min-width: 0; margin: 0; scroll-snap-align: start; }
+  .lieu-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 14px; background: var(--surface-2); }
+  .lieu-photo figcaption { font-size: 12px; line-height: 1.45; color: var(--muted); margin-top: 6px; overflow-wrap: anywhere; }
   .lieu-statut { font-size: 12px; font-weight: 700; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
   .lieu-statut.texte { color: var(--gold-strong); border-color: var(--gold); background: var(--gold-soft); }
   .fiche-corr { font-size: 13px; margin-top: 6px; padding: 6px 10px; border-radius: 10px; background: var(--gold-soft); color: var(--ink); }
@@ -3574,9 +3578,99 @@ const LIEUX_HAJJ = [
     sources: [["Muslim 1218a", HADITH + "muslim:1218a"], ["Wikipédia : Hajj", "https://en.wikipedia.org/wiki/Hajj"]] }
 ];
 
+const PHOTOS_LIEUX = {
+  "quba": [
+    {"f": "f53", "legende": "La mosquée entière, de jour.", "auteur": "Kaliper1", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Quba_Mosque_Full_Picture_(2024).jpg"},
+    {"f": "f48", "legende": "La mosquée de nuit.", "auteur": "Diego Delso", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Mezquita_de_Quba,_Medina,_Arabia_Saudita,_2025-05-22,_DD_16-18_HDR.jpg"}
+  ],
+  "rawda": [
+    {"f": "f71", "legende": "L'intérieur de la Rawda : l'inscription reprend le hadith « entre ma maison et ma chaire ».", "auteur": "بلال الدويك", "licence": "CC BY-SA 3.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:Al-Rawda.JPG"},
+    {"f": "f22", "legende": "Le dôme vert et un minaret.", "auteur": "Haseeb Malik 07", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Green_Dome_at_the_Prophet%27s_Mosque,_Medina.jpg"},
+    {"f": "f46", "legende": "Le dôme vert, vue rapprochée.", "auteur": "TheHadiRahim", "licence": "CC0", "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Medium_shot_of_the_Green_Dome_at_The_Prophet%27s_Mosque_(Al_Masjid-e-Nabawi).jpg"},
+    {"f": "f38", "legende": "Des fidèles à l'intérieur de la mosquée.", "auteur": "MohmmadRjab", "licence": "CC0", "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:The_Prophet%E2%80%99s_Mosque_from_the_inside.jpg"}
+  ],
+  "baqi": [
+    {"f": "f42", "legende": "Les tombes, avec les minarets de la mosquée du Prophète ﷺ au fond.", "auteur": "Saleh Al Hussain", "licence": "CC BY 4.0", "licenceUrl": "https://creativecommons.org/licenses/by/4.0", "page": "https://commons.wikimedia.org/wiki/File:Al-Baqi_Cemetery_2021.jpg"}
+  ],
+  "uhud": [
+    {"f": "f47", "legende": "Une montagne et la place des visiteurs, à Uhud.", "auteur": "Diego Delso", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Monte_Uhud,_Medina,_Arabia_Saudita,_2025-05-22,_DD_06.jpg"},
+    {"f": "f59", "legende": "L'enclos des martyrs, au pied du mont Uhud.", "auteur": "AbuSayeed", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Graveyards_of_70_Martyr_in_the_Battle_of_Uhud.jpg"}
+  ],
+  "musee-prophete": [
+    {"f": "f51", "legende": "L'entrée du musée et son enseigne.", "auteur": "Oxorca", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Sign_of_the_museum,_right_above_the_visitor_enterance,_The_International_Fair_and_Museum_of_the_Prophet%27s_Biography_and_Islamic_Civilization.jpg", "cadre": "50% 25%"}
+  ],
+  "badr": [
+    {"f": "f57", "legende": "Le site de la bataille et ses tombes.", "auteur": "Richard Mortel", "licence": "CC BY 2.0", "licenceUrl": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:General_view_of_the_battlefield_and_burial_ground_of_Badr,_Saudi_Arabia,_site_of_the_historic_battle_between_the_Prophet_Muhammad_and_the_Quraysh_in_624_(7).jpg"}
+  ],
+  "rawha": [
+    {"f": "f70", "legende": "La région d'ar-Rawhâ'. Le puits n'apparaît pas sur la photo.", "auteur": "Imam Khairul Annas", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D8%B1%D9%88%D8%AD%D8%A7%D8%A1.JPG"}
+  ],
+  "hira": [
+    {"f": "f31", "legende": "Le Jabal an-Nûr au-dessus de La Mecque.", "auteur": "saudipics.com", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:%D8%AC%D8%A8%D9%84_%D8%A7%D9%84%D9%86%D9%88%D8%B1_%D9%85%D9%83%D8%A9.jpg"},
+    {"f": "f32", "legende": "L'entrée de la grotte de Hirâ'.", "auteur": "saudipics", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Hira_Cave.jpg"},
+    {"f": "f33", "legende": "Des visiteurs devant la grotte.", "auteur": "saudipics", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Hiraa_cave1.jpg"},
+    {"f": "f49", "legende": "La grotte, vue depuis le sentier.", "auteur": "Mardetanha", "licence": "CC BY-SA 3.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:Entrance_of_Hira_cave.jpg"}
+  ],
+  "numan": [
+    {"f": "f18", "legende": "Le canal de Zubayda, près de 'Arafat (pas la vallée elle-même).", "auteur": "Tahir mq", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Nahar_Zubaida.jpg"}
+  ],
+  "mina": [
+    {"f": "f27", "legende": "Les tentes de Minâ, de jour.", "auteur": "Seeley International", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Haji_pilgrimage_mina_tent_city.jpg"},
+    {"f": "f1", "legende": "La plaine de Minâ vue d'en haut.", "auteur": "Mubeen Rahman", "licence": "CC BY 3.0", "licenceUrl": "https://creativecommons.org/licenses/by/3.0", "page": "https://commons.wikimedia.org/wiki/File:Mina_Overview.JPG"},
+    {"f": "f12", "legende": "Les tentes de Minâ, de nuit.", "auteur": "Arisdp", "licence": "CC BY-SA 3.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:Mina%27s_tents.JPG"}
+  ],
+  "arafat": [
+    {"f": "f34", "legende": "Le mont de la Miséricorde couvert de pèlerins.", "auteur": "saudipics", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Mount_Arafat3.jpg"},
+    {"f": "f44", "legende": "Le mont de la Miséricorde, hors du Hajj.", "auteur": "Edibiz", "licence": "CC0", "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Mount_Arafat(Jabal_ar-Ra%E1%B8%A5mah).jpg"}
+  ],
+  "muzdalifa": [
+    {"f": "f35", "legende": "Les pèlerins à Muzdalifa, à l'aube.", "auteur": "Arisdp", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Fajr_in_Muzdalifah.jpg"}
+  ],
+  "jamarat": [
+    {"f": "f8", "legende": "Le pont des Jamarât vu du ciel.", "auteur": "Al Jazeera English", "licence": "CC BY-SA 2.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0", "page": "https://commons.wikimedia.org/wiki/File:The_sprawling_Jamarat_bridge_-_Flickr_-_Al_Jazeera_English.jpg"},
+    {"f": "f16", "legende": "Le mur de la grande Jamra (Jamrat al-'Aqaba).", "auteur": "Imam Khairul Annas", "licence": "CC BY-SA 3.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:Jumrah_Kubra.jpg"}
+  ],
+  "kaaba-hajj": [
+    {"f": "f29", "legende": "La Ka'ba pendant le Hajj 2018.", "auteur": "Adli Wahid", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:The_Kaaba_during_Hajj.jpg"},
+    {"f": "f43", "legende": "La Ka'ba et la Mosquée sacrée, en 2022.", "auteur": "مريم محمد الغلبان", "licence": "CC0", "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Masjid_al-Haram_2022.jpg"}
+  ],
+  "rite-ihram": [
+    {"f": "f36", "legende": "Le minaret de la mosquée du mîqât.", "auteur": "Yasser.Bakhsh", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:%D9%85%D9%8A%D9%82%D8%A7%D8%AA_%D8%B0%D9%8A_%D8%AD%D9%84%D9%8A%D9%81%D8%A9.jpg"},
+    {"f": "f37", "legende": "Une galerie de la mosquée du mîqât.", "auteur": "Aymanzaid2", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Masjid-u-Shajarah_-_Abiar_Ali_Mosque_-_Miqats.jpg"}
+  ],
+  "rite-tawaf": [
+    {"f": "f39", "legende": "La Ka'ba, sa porte et le Maqâm Ibrâhîm.", "auteur": "Richard Mortel", "licence": "CC BY 2.0", "licenceUrl": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:The_Ka%27ba,_Great_Mosque_of_Mecca,_Saudi_Arabia_(4).jpg"},
+    {"f": "f25", "legende": "Des pèlerins pendant le tawâf.", "auteur": "Mohammad Hossein Velayati", "licence": "CC BY 4.0", "licenceUrl": "https://creativecommons.org/licenses/by/4.0", "page": "https://commons.wikimedia.org/wiki/File:Tawaf_around_Kaaba_02.jpg"}
+  ],
+  "rite-saï": [
+    {"f": "f24", "legende": "Le sa'y entre Safa et Marwa, au niveau des lumières vertes.", "auteur": "Mohammad Hossein Velayati", "licence": "CC BY 4.0", "licenceUrl": "https://creativecommons.org/licenses/by/4.0", "page": "https://commons.wikimedia.org/wiki/File:Sa%27y_between_Safa_and_Marwa_01.jpg"},
+    {"f": "f30", "legende": "Le couloir du sa'y presque vide.", "auteur": "Tahir mq", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Mas%27aa3.jpg"},
+    {"f": "f10", "legende": "Le mont Safa, dans la Mosquée sacrée.", "auteur": "Swerveut", "licence": "CC BY-SA 3.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:Mount_Safa_Mecca.jpg"}
+  ]
+};
+/* Photos libres de Wikimedia Commons, par fiche : auteur et licence sont affichés sous chaque image. */
+function photoLieu(id) {
+  const liste = PHOTOS_LIEUX[id];
+  if (!liste) return "";
+  const plusieurs = liste.length > 1;
+  return `<div class="lieu-photos min-w-0">
+      <div class="lieu-defile"${plusieurs ? ` tabindex="0" role="group" aria-label="${liste.length} photos"` : ""}>${liste.map((p, i) => `
+        <figure class="lieu-photo">
+          <img src="omra/photos/${p.f}.jpg" alt="${esc(p.legende)}" width="1000" height="667" loading="lazy" decoding="async"${p.cadre ? ` style="object-position:${p.cadre}"` : ""}>
+          <figcaption>${plusieurs ? `<strong>${i + 1}/${liste.length}</strong> ` : ""}${esc(p.legende)} Photo : <a class="underline" href="${esc(p.page)}" target="_blank" rel="noopener">${esc(p.auteur)}</a>, ${p.licenceUrl ? `<a class="underline" href="${esc(p.licenceUrl)}" target="_blank" rel="noopener">${esc(p.licence)}</a>` : esc(p.licence)}, recadrée.</figcaption>
+        </figure>`).join("")}
+      </div>${plusieurs ? `
+      <div class="flex justify-end gap-2 mt-1">
+        <button class="chip rounded-full px-3 py-1 text-sm" type="button" data-defile="-1" aria-label="Photo précédente">‹</button>
+        <button class="chip rounded-full px-3 py-1 text-sm" type="button" data-defile="1" aria-label="Photo suivante">›</button>
+      </div>` : ""}
+    </div>`;
+}
+
 function carteLieu(l) {
   return `
   <article class="card lieu rounded-2xl p-5 flex flex-col gap-3 min-w-0" data-fiche="lieu-${l.id}">
+    ${photoLieu(l.id)}
     <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
       ${l.quand ? `<span class="bt-date">${esc(l.quand)}</span>` : `<span class="lieu-statut${l.statut === "Visite historique" ? "" : " texte"}">${esc(l.statut)}</span>`}
       <span class="theme-tag">${esc(l.ville)}</span>
@@ -5809,6 +5903,7 @@ function carteOmra(r, ri) {
       <h2 class="dua-titre mt-1">${esc(r.titre)}</h2>
       <p class="muted text-sm mt-2">${esc(r.intro)}</p>
     </div>
+    ${photoLieu("rite-" + r.id)}
     ${r.etapes.map((e, si) => `
       <section class="omra-step flex flex-col gap-3 min-w-0">
         <h3 class="font-semibold" style="color: var(--sig)">${esc(e.titre)}</h3>
@@ -5837,6 +5932,12 @@ function rendreOmra() {
 
 /* Boutons qui mènent à une autre partie de l'onglet : une section (id) ou une fiche (data-fiche). */
 $("#vueOmra").addEventListener("click", (e) => {
+  const fleche = e.target.closest("[data-defile]");
+  if (fleche) {
+    const zone = fleche.closest(".lieu-photos").querySelector(".lieu-defile");
+    zone.scrollBy({ left: Number(fleche.dataset.defile) * (zone.clientWidth + 10), behavior: "smooth" });
+    return;
+  }
   const cible = e.target.closest("[data-vers]")?.dataset.vers;
   if (!cible) return;
   if (cible.startsWith("battuta-")) $("#battutaParties button")?.click(); // l'étape peut être masquée par un filtre
