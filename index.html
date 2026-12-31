@@ -2540,6 +2540,14 @@ const INVOCATIONS = [
     ],
     remarque: "Les formules 1 et 2 sont celles de la fiche « Invocation après la prière ». Les nombres (×33, ×1 pour compléter 100) sont ceux du hadith de Muslim 597. Compter sur les doigts ou avec un chapelet.",
     source: "Sahîh Muslim 591 et 597 · Sunan Abî Dâwûd 1523 · Sunan an-Nasâ'î 1336 · Hisn al-Muslim 71 (Âyat al-Kursî)" },
+  { id: "houda-touqa", theme: "Demander le bien", titre: "Quatre choses demandées à Allah",
+    arabe: "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى",
+    phonetique: "Allâhumma innî as'aluka l-hudâ wa t-tuqâ, wa l-'afâfa wa l-ghinâ.",
+    francais: "Ô Allah, je Te demande la bonne guidance, la piété, la pudeur et la suffisance (la richesse du cœur).",
+    source: "Sahîh Muslim 2721 (rapporté par Ibn Mas'ûd, à vérifier sur sunnah.com)",
+    note: "Vidéo : la récitation est lue lentement, mot par mot, puis reprise en entier. Le Prophète ﷺ demandait ces quatre choses à Allah.",
+    audio: "audio/invocations/hisn/houda-touqa.mp3",
+    video: "videos/invocations/houda-touqa.mp4" },
   { id: "witr-chaf", theme: "Foi et prière", titre: "Le Chaf' et le Witr : la manière simple",
     sousTitre: "Après la prière de 'Icha et avant le Fajr, de préférence au dernier tiers de la nuit",
     etapes: [
@@ -4027,6 +4035,7 @@ function carteDua(d) {
     ${!urls && d.arabe ? `<p class="muted text-xs">Pas d'enregistrement identique à ce texte : le bouton utilise la voix de votre appareil.</p>` : ""}
     ${d.repetition ? `<p><span class="rep rounded-full px-3 py-1">${esc(d.repetition)}</span></p>` : ""}
     ${d.arabe ? `<p class="dua-ar" lang="ar">${d.coran ? `<span class="orn">﴿</span> ${esc(d.arabe)} <span class="orn">﴾</span>` : esc(d.arabe)}</p>` : ""}
+    ${d.video ? `<video class="w-full rounded-xl mt-2" controls playsinline preload="none" src="${esc(d.video)}" aria-label="Vidéo : ${esc(d.titre)}"></video>` : ""}
     ${d.sousTitre ? `<p class="muted text-sm">${esc(d.sousTitre)}</p>` : ""}
     ${d.etapes ? `<ol class="flex flex-col gap-3 m-0 p-0" style="list-style:none">${d.etapes.map((e, i) => `
       <li class="flex items-start gap-3 min-w-0">
